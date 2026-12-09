@@ -17,6 +17,7 @@ namespace FeverDream.UI
         [SerializeField] private Text descriptionText;
         [Tooltip("Speed, power, reach and air, as fill images (fill amount = stat / 5).")]
         [SerializeField] private Image[] statFills = new Image[4];
+        [Tooltip("Optional tag shown while this weapon is equipped.")]
         [SerializeField] private GameObject equippedBadge;
         [Tooltip("{0} is the price.")]
         [SerializeField] private string buyFormat = "SATIN AL · {0}";
@@ -60,7 +61,10 @@ namespace FeverDream.UI
         {
             bool owned = catalog.IsOwned(weapon);
             bool equipped = catalog.Equipped == weapon;
-            equippedBadge.SetActive(equipped);
+            if (equippedBadge != null)
+            {
+                equippedBadge.SetActive(equipped);
+            }
             if (equipped)
             {
                 buttonLabel.text = equippedText;
