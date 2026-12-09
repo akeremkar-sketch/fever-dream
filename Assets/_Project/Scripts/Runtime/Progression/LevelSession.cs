@@ -18,6 +18,12 @@ namespace FeverDream.Progression
         [SerializeField] private LevelDefinition level;
         [SerializeField] private LevelCatalog catalog;
         [SerializeField] private WeaponCatalog weapons;
+        [Header("Intro")]
+        [Tooltip("Shown in the middle of the screen when the level starts. {0} chapter, {1} name, {2} Aura for three stars.")]
+        [SerializeField] private string introFormat = "BÖLÜM {0} · {1}\n3 YILDIZ İÇİN {2} AURA";
+        [Tooltip("Seconds after the level starts. The HUD clears its message on its own Start, so this must be above 0.")]
+        [SerializeField, Min(0.1f)] private float introDelay = 0.6f;
+        [SerializeField, Min(0.5f)] private float introSeconds = 3.2f;
 
         private PlayerContext player;
         private float startTime;
@@ -73,6 +79,10 @@ namespace FeverDream.Progression
         private void Start()
         {
             startTime = Time.time;
+            if (level != null && !string.IsNullOrEmpty(introFormat))
+            {
+                Invoke(nameof(Announce), introDelay);
+            }
             player = PlayerContext.Current;
             if (player == null)
             {
@@ -85,6 +95,14 @@ namespace FeverDream.Progression
             if (weapon != null && weapon.form != null)
             {
                 player.Weapon.Equip(weapon.form, weapon.viewPrefab);
+            }
+        }
+
+        private void Announce()
+        {
+            if (!IsFinished)
+            {
+                GameMessages.Post(string.Format(introFormat, level.chapter, level.displayName, level.ThresholdFor(level.MaxStars)), introSeconds);
             }
         }
 
