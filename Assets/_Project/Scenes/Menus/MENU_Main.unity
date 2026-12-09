@@ -9476,6 +9476,7 @@ GameObject:
   - component: {fileID: 1123961347}
   - component: {fileID: 1123961346}
   - component: {fileID: 1123961345}
+  - component: {fileID: 1123961349}
   m_Layer: 0
   m_Name: Canvas_MainMenu
   m_TagString: Untagged
@@ -9593,6 +9594,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1123961349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123961343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b372aacc99b588c429af37a077620780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.UI.UiSelectionKeeper
 --- !u!1 &1137341613
 GameObject:
   m_ObjectHideFlags: 0
@@ -11904,10 +11917,10 @@ RectTransform:
   - {fileID: 788204556}
   m_Father: {fileID: 132493818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -137}
+  m_SizeDelta: {x: 480, y: 78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1369714313
 MonoBehaviour:
@@ -13849,10 +13862,10 @@ RectTransform:
   - {fileID: 1835995421}
   m_Father: {fileID: 132493818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -235}
+  m_SizeDelta: {x: 480, y: 78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1519878785
 MonoBehaviour:
@@ -14833,10 +14846,10 @@ RectTransform:
   - {fileID: 1277387850}
   m_Father: {fileID: 132493818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -39}
+  m_SizeDelta: {x: 480, y: 78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1636254670
 MonoBehaviour:
@@ -16401,10 +16414,10 @@ RectTransform:
   - {fileID: 1502022124}
   m_Father: {fileID: 132493818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -333}
+  m_SizeDelta: {x: 480, y: 78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1788843949
 MonoBehaviour:

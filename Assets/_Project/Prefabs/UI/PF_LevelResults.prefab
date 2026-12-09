@@ -771,6 +771,7 @@ GameObject:
   - component: {fileID: 4750859747402095223}
   - component: {fileID: 426558245610875432}
   - component: {fileID: 6013510057827509938}
+  - component: {fileID: 568561455194848885}
   m_Layer: 5
   m_Name: PF_LevelResults
   m_TagString: Untagged
@@ -897,6 +898,18 @@ MonoBehaviour:
   openDelay: 2.5
   countDuration: 1.1
   inputDelay: 0.6
+--- !u!114 &568561455194848885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2697281802669363208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b372aacc99b588c429af37a077620780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.UI.UiSelectionKeeper
 --- !u!1 &3111649207813846635
 GameObject:
   m_ObjectHideFlags: 0
