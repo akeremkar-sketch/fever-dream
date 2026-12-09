@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a94a5ff7dfb044a9c655340aa8f400, type: 3}
+  m_Name: SO_Weapon_DevasaKilic
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.WeaponDefinition
+  id: devasa_kilic
+  displayName: "DEVASA KILI\xC7"
+  description: "Yava\u015F ama her darbesi deprem. Az vuru\u015F, \xE7ok Aura. Bitirici
+    iki vuru\u015Ftan sonra gelir."
+  price: 5000
+  form: {fileID: 11400000, guid: 521fbdc92310eef4cb7cc70380407d6d, type: 2}
+  viewPrefab: {fileID: 7507288692651583398, guid: e47372956d660b74194283cac407185d, type: 3}
+  icon: {fileID: 21300000, guid: 98bb0dbc9d807214fbe3cf87a4a732d2, type: 3}
+  accent: {r: 1, g: 0.35, b: 0.6, a: 1}
+  speed: 1
+  power: 5
+  reach: 3
+  air: 2

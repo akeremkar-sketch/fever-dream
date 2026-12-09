@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d0d07ab3435ef64383973f5b860c225, type: 3}
+  m_Name: SO_LevelCatalog
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.LevelCatalog
+  levels:
+  - {fileID: 11400000, guid: daa4436fe56f0374eb0c77c1da82c72e, type: 2}
+  - {fileID: 11400000, guid: b276d65ecdf91354989398fd8a243fbe, type: 2}
+  - {fileID: 11400000, guid: 62468ed3e4b1809468d9542c247b6fb1, type: 2}
+  - {fileID: 11400000, guid: 8184ee51f77f7844f87f7e114b5aee87, type: 2}
+  - {fileID: 11400000, guid: 88a06b59c5d4491418dab4ac2fb3312d, type: 2}
