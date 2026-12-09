@@ -2304,6 +2304,9 @@ MonoBehaviour:
   equipText: "KU\u015EAN"
   equippedText: "KU\u015EANILDI"
   missingFormat: "{0} AURA EKS\u0130K"
+  equippedColor: {r: 0.3, g: 0.92, b: 1, a: 1}
+  equippedSelectedColor: {r: 0.66, g: 0.98, b: 1, a: 1}
+  equippedLabelColor: {r: 0.07, g: 0.03, b: 0.13, a: 1}
 --- !u!1 &223630308
 GameObject:
   m_ObjectHideFlags: 0
@@ -6827,6 +6830,9 @@ MonoBehaviour:
   equipText: "KU\u015EAN"
   equippedText: "KU\u015EANILDI"
   missingFormat: "{0} AURA EKS\u0130K"
+  equippedColor: {r: 0.3, g: 0.92, b: 1, a: 1}
+  equippedSelectedColor: {r: 0.66, g: 0.98, b: 1, a: 1}
+  equippedLabelColor: {r: 0.07, g: 0.03, b: 0.13, a: 1}
 --- !u!1 &600940449
 GameObject:
   m_ObjectHideFlags: 0
@@ -9921,6 +9927,9 @@ MonoBehaviour:
   equipText: "KU\u015EAN"
   equippedText: "KU\u015EANILDI"
   missingFormat: "{0} AURA EKS\u0130K"
+  equippedColor: {r: 0.3, g: 0.92, b: 1, a: 1}
+  equippedSelectedColor: {r: 0.66, g: 0.98, b: 1, a: 1}
+  equippedLabelColor: {r: 0.07, g: 0.03, b: 0.13, a: 1}
 --- !u!1 &889618588
 GameObject:
   m_ObjectHideFlags: 0
@@ -12115,7 +12124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3333158725109526717, guid: 920b99a2e4c640448a437ca4587b3dee, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 600
+      value: 640
       objectReference: {fileID: 0}
     - target: {fileID: 3333158725109526717, guid: 920b99a2e4c640448a437ca4587b3dee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20287,6 +20296,9 @@ MonoBehaviour:
   equipText: "KU\u015EAN"
   equippedText: "KU\u015EANILDI"
   missingFormat: "{0} AURA EKS\u0130K"
+  equippedColor: {r: 0.3, g: 0.92, b: 1, a: 1}
+  equippedSelectedColor: {r: 0.66, g: 0.98, b: 1, a: 1}
+  equippedLabelColor: {r: 0.07, g: 0.03, b: 0.13, a: 1}
 --- !u!1 &1722063336
 GameObject:
   m_ObjectHideFlags: 0
