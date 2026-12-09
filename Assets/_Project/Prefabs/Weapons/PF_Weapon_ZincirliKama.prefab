@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1300697681192867457}
+  - component: {fileID: 4915270648706067284}
   m_Layer: 0
   m_Name: PF_Weapon_ZincirliKama
   m_TagString: Untagged
@@ -33,6 +34,19 @@ Transform:
   - {fileID: 1847578337165319006}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4915270648706067284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5430737326949744814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397381514c5eae04d8eeb5756e8ca5d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Combat.WeaponGrip
+  idleEuler: {x: -70, y: 0, z: -25}
 --- !u!1 &8622336276362659499
 GameObject:
   m_ObjectHideFlags: 0
@@ -59,7 +73,7 @@ Transform:
   m_GameObject: {fileID: 8622336276362659499}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.45, z: 0.38}
+  m_LocalPosition: {x: 0, y: -0.45, z: 0.38}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -214,7 +228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -222,19 +236,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.000000030908623
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.000000030908623
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: -0.000000061817246
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071068
+      value: -0.000000061817246
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 386e10b10af3e1b4190a5a817776b5d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
