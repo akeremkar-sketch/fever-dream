@@ -134,10 +134,14 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
 
 ## Sanat içe aktarma
 
-- Modeller `Art/Models/` altında türüne göre (`Characters/`, `Props/`, `Weapons/`) `SM_` önekiyle durur. Dosya adı
-  oyundaki adı taşır (`SM_Enemy_AlarmClockWorker`), kaynak dosyanın adını değil.
+- Modeller `Art/Models/` altında türüne göre (`Characters/`, `Props/`, `Weapons/`) durur: statik olanlar `SM_`,
+  iskeletli ve animasyonlu olanlar `SK_` önekiyle. Dosya adı oyundaki adı taşır (`SK_Enemy_AlarmClockWorker`), kaynak
+  dosyanın adını (`Enemy_Piyade`) değil.
 - `Scripts/Editor/Import/ModelImportRules.cs`, `Art/Models/` altına ilk kez giren her modeli aynı ayarlarla içe aktarır:
-  kamera ve ışık yok, animasyon yok, birim metre, eksen dönüşümü kalıcı, çarpıştırıcı yok. Dosyadaki `FD_X` adlı
+  kamera ve ışık yok, birim metre, eksen dönüşümü kalıcı, çarpıştırıcı yok. `SM_` modelleri animasyonsuz gelir. `SK_`
+  modelleri Generic iskelet ve kendi avatarıyla gelir; dosyadaki her çekim (take) bir klip olur, adı Blender'ın
+  `Rig|` önekinden arındırılır (`Piyade_Walk`), Idle/Walk/Run/Float/Fly klipleri döngüdedir. Klipler FBX'in içinde
+  kalır; onları oynatan Animator Controller'lar `Art/Animations/AC_...` olarak durur. Dosyadaki `FD_X` adlı
   materyaller `Art/Materials/Palette/M_FD_X` ile değiştirilir; kitin bütün modelleri bu tek paleti paylaşır. Ayarlar
   yalnızca ilk içe aktarmada yazılır, sonra Inspector'da yapılan değişiklikler korunur.
 - `Scripts/Editor/Import/ModelGeometryCuts.cs`, kitin modelde bıraktığı ama oyunda prefab'ın başka bir şeyle değiştirdiği
