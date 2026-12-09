@@ -210,6 +210,7 @@ namespace FeverDream.UI
             // Below the minimum the combo would pay nothing, so do not promise Aura yet.
             comboPointsText.text = combo.QualifiesForPayout
                 ? $"+{combo.PendingAward} AURA   x{combo.Multiplier:0.0}"
+                    + (combo.Boost > 1f ? $"   <color=#FF6BAD>ŞEKER x{combo.Boost:0.0}</color>" : "")
                 : $"<color=#9AA0A6>en az {combo.Settings.minHitsToAward} vuruş</color>";
             comboTimerFill.localScale = new Vector3(combo.TimeLeftNormalized, 1f, 1f);
         }
