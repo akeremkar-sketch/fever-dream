@@ -137,8 +137,9 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
   - Nişangâh ve kanca işaretçisi çizilmiş ikonlardır; kanca işaretçisi hedefin üstünde döner.
 - Oyun duraklayınca HUD gizlenir; menünün arkasından görünmez.
 
-### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `GamePause`, `SceneFlow`)
-- **Ana menü (`MENU_Main`):** Oyna, Kontroller, Çıkış. Arkada kitten kurulmuş bir rüya odası: ortada dev tuvalet, sağ
+### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `CreditsPanel`, `GamePause`, `SceneFlow`)
+- **Ana menü (`MENU_Main`):** Oyna, Silahlar, Kontroller, Emeği Geçenler, Çıkış. Emeği Geçenler kartı ekibi rolüne
+  göre listeler (Game Design, Developer, 3D Art). Arkada kitten kurulmuş bir rüya odası: ortada dev tuvalet, sağ
   duvarda apartman kapıları. Build listesinde ilk sahnedir.
 - **Duraklatma (`PF_PauseMenu`):** Esc / Start açar. Devam Et, Kontroller, Yeniden Başla, Ana Menü, Çıkış. Açıkken zaman
   durur (`TimeEffects` üzerinden, vuruş duraksamasıyla çakışmaz), imleç serbest kalır ve oyun girdisi yok sayılır. Devam
