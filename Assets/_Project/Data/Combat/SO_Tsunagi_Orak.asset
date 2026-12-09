@@ -1,0 +1,186 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2475f95c3041e9449640af31f960a18, type: 3}
+  m_Name: SO_Tsunagi_Orak
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Combat.TsunagiFormData
+  formName: Orak
+  groundChain:
+  - id: orak_reap_1
+    displayName: "Bi\xE7me"
+    swing: 0
+    flags: 0
+    damage: 12
+    knockback: 3
+    launchForce: 0
+    startup: 0.1
+    recovery: 0.24
+    chainWindow: 0.5
+    range: 3
+    radius: 1.6
+    lunge: 0.35
+    hitStop: 0.05
+    cameraShake: 0.7
+    auraValue: 12
+  - id: orak_reap_2
+    displayName: "Ters Bi\xE7me"
+    swing: 1
+    flags: 0
+    damage: 12
+    knockback: 3
+    launchForce: 0
+    startup: 0.1
+    recovery: 0.24
+    chainWindow: 0.5
+    range: 3
+    radius: 1.6
+    lunge: 0.35
+    hitStop: 0.05
+    cameraShake: 0.7
+    auraValue: 12
+  - id: orak_spin
+    displayName: "Hasat D\xF6n\xFC\u015F\xFC"
+    swing: 6
+    flags: 0
+    damage: 15
+    knockback: 5
+    launchForce: 0
+    startup: 0.13
+    recovery: 0.3
+    chainWindow: 0.5
+    range: 2.6
+    radius: 2.2
+    lunge: 0.4
+    hitStop: 0.07
+    cameraShake: 1
+    auraValue: 16
+  launcher:
+    id: orak_launcher
+    displayName: "Ay Ora\u011F\u0131"
+    swing: 3
+    flags: 3
+    damage: 13
+    knockback: 0.5
+    launchForce: 13.5
+    startup: 0.15
+    recovery: 0.3
+    chainWindow: 0.5
+    range: 2.9
+    radius: 1.5
+    lunge: 0.3
+    hitStop: 0.08
+    cameraShake: 1.1
+    auraValue: 14
+  finisher:
+    id: orak_finisher
+    displayName: "\xD6l\xFCm Hasad\u0131"
+    swing: 6
+    flags: 9
+    damage: 34
+    knockback: 12
+    launchForce: 0
+    startup: 0.2
+    recovery: 0.5
+    chainWindow: 0.3
+    range: 3
+    radius: 2.8
+    lunge: 0.6
+    hitStop: 0.13
+    cameraShake: 1.8
+    auraValue: 28
+  finisherAfterLightHits: 3
+  airChain:
+  - id: orak_air_1
+    displayName: "Hava Bi\xE7mesi"
+    swing: 0
+    flags: 0
+    damage: 11
+    knockback: 1.2
+    launchForce: 0
+    startup: 0.07
+    recovery: 0.18
+    chainWindow: 0.5
+    range: 3
+    radius: 1.5
+    lunge: 0
+    hitStop: 0.05
+    cameraShake: 0.6
+    auraValue: 13
+  - id: orak_air_2
+    displayName: "Ters Hava Bi\xE7mesi"
+    swing: 1
+    flags: 0
+    damage: 11
+    knockback: 1.2
+    launchForce: 0
+    startup: 0.07
+    recovery: 0.18
+    chainWindow: 0.5
+    range: 3
+    radius: 1.5
+    lunge: 0
+    hitStop: 0.05
+    cameraShake: 0.6
+    auraValue: 13
+  - id: orak_air_3
+    displayName: "Hava D\xF6n\xFC\u015F\xFC"
+    swing: 6
+    flags: 0
+    damage: 12
+    knockback: 1.5
+    launchForce: 0
+    startup: 0.08
+    recovery: 0.2
+    chainWindow: 0.5
+    range: 2.6
+    radius: 2
+    lunge: 0
+    hitStop: 0.05
+    cameraShake: 0.7
+    auraValue: 15
+  - id: orak_air_4
+    displayName: "G\xF6k Hasad\u0131"
+    swing: 2
+    flags: 0
+    damage: 16
+    knockback: 5
+    launchForce: 0
+    startup: 0.1
+    recovery: 0.26
+    chainWindow: 0.5
+    range: 3
+    radius: 1.6
+    lunge: 0
+    hitStop: 0.07
+    cameraShake: 1
+    auraValue: 18
+  airSlam:
+    id: orak_slam
+    displayName: "Orak Ya\u011Fmuru"
+    swing: 5
+    flags: 17
+    damage: 22
+    knockback: 9
+    launchForce: 0
+    startup: 0.16
+    recovery: 0.36
+    chainWindow: 0.2
+    range: 0
+    radius: 4.2
+    lunge: 0
+    hitStop: 0.09
+    cameraShake: 1.6
+    auraValue: 20
+  slamDiveSpeed: 22
+  hitStopTimeScale: 0.05
+  cameraShakeDuration: 0.12
+  lungeDuration: 0.08
+  inputBufferTime: 0.28

@@ -193,6 +193,21 @@ namespace FeverDream.Combat
             return new Vector3(Mathf.Cos(bobPhase) * bobAmount, Mathf.Abs(Mathf.Sin(bobPhase)) * bobAmount, 0f);
         }
 
+        /// <summary>
+        /// Replaces the weapon model under this holder with an instance of the prefab and takes over its TrailRenderer.
+        /// </summary>
+        public void ReplaceView(GameObject viewPrefab)
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Destroy(transform.GetChild(i).gameObject);
+            }
+            var view = Instantiate(viewPrefab, transform, false);
+            view.name = viewPrefab.name;
+            trail = view.GetComponentInChildren<TrailRenderer>(true);
+            SetTrail(false);
+        }
+
         private void SetTrail(bool emitting)
         {
             if (trail != null)
