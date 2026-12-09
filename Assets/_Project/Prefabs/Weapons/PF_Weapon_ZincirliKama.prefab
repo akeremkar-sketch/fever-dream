@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 397381514c5eae04d8eeb5756e8ca5d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Combat.WeaponGrip
-  idleEuler: {x: -70, y: 0, z: -25}
+  idleEuler: {x: -55, y: 0, z: -10}
 --- !u!1 &8622336276362659499
 GameObject:
   m_ObjectHideFlags: 0

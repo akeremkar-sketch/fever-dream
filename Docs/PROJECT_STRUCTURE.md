@@ -310,8 +310,8 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 - **Silahlar:** `Data/Progression/SO_Weapon_<Ad>` (`WeaponDefinition`): fiyat, hareket seti (`Data/Combat/SO_Tsunagi_<Ad>`),
   birinci şahıs görünümü (`Prefabs/Weapons/PF_Weapon_<Ad>`: `Model` ve uçta `TrailTip` iz; savuruşlar keskin tarafın
   görünümün -Y yönüne baktığı varsayımıyla yazılmıştır, model buna göre döndürülür; dururken başka açıda daha iyi
-  duran silahın kökündeki `WeaponGrip` o açıyı verir: `PF_Weapon_Orak` bıçağı yatık, `PF_Weapon_ZincirliKama`
-  dik ve bıçağı içe dönük; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
+  duran silahın kökündeki `WeaponGrip` o açıyı verir: kancalı silahlar (`PF_Weapon_Orak`,
+  `PF_Weapon_ZincirliKama`) aynı açıyla sağda dik durur, bıçakları içe döner; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
   (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
   ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
