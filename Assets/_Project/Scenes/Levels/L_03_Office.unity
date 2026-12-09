@@ -759,6 +759,9 @@ MonoBehaviour:
   level: {fileID: 11400000, guid: 62468ed3e4b1809468d9542c247b6fb1, type: 2}
   catalog: {fileID: 11400000, guid: 6bc7c8f5e68847649a3ed9808effdf92, type: 2}
   weapons: {fileID: 11400000, guid: 873186311016aab449057cac1259a7e8, type: 2}
+  introFormat: "B\xD6L\xDCM {0} \xB7 {1}\n3 YILDIZ \u0130\xC7\u0130N {2} AURA"
+  introDelay: 0.6
+  introSeconds: 3.2
 --- !u!1001 &156630225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3709,8 +3712,8 @@ Transform:
   m_GameObject: {fileID: 870906173}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 10.1, z: 64.2}
-  m_LocalScale: {x: 7, y: 1, z: 11.599998}
+  m_LocalPosition: {x: 0, y: 10.1, z: 64.197495}
+  m_LocalScale: {x: 7, y: 1, z: 11.604999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 925972607}
@@ -5777,8 +5780,8 @@ Transform:
   m_GameObject: {fileID: 1504944195}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 5.3, z: 58.9}
-  m_LocalScale: {x: 7, y: 10.6, z: 1}
+  m_LocalPosition: {x: 0, y: 5.2975, z: 58.9}
+  m_LocalScale: {x: 7.01, y: 10.595, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 925972607}
@@ -6398,8 +6401,8 @@ Transform:
   m_GameObject: {fileID: 1607577612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 42.1}
-  m_LocalScale: {x: 7, y: 0.02, z: 0.2}
+  m_LocalPosition: {x: 0, y: 2, z: 42.0975}
+  m_LocalScale: {x: 7.01, y: 0.02, z: 0.205}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 925972607}

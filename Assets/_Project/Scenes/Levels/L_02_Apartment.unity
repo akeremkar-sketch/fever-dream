@@ -339,6 +339,9 @@ MonoBehaviour:
   level: {fileID: 11400000, guid: b276d65ecdf91354989398fd8a243fbe, type: 2}
   catalog: {fileID: 11400000, guid: 6bc7c8f5e68847649a3ed9808effdf92, type: 2}
   weapons: {fileID: 11400000, guid: 873186311016aab449057cac1259a7e8, type: 2}
+  introFormat: "B\xD6L\xDCM {0} \xB7 {1}\n3 YILDIZ \u0130\xC7\u0130N {2} AURA"
+  introDelay: 0.6
+  introSeconds: 3.2
 --- !u!1 &184180591
 GameObject:
   m_ObjectHideFlags: 0
@@ -1071,8 +1074,8 @@ Transform:
   m_GameObject: {fileID: 293769639}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 10.2, z: 156.1}
-  m_LocalScale: {x: 8, y: 0.02, z: 0.2}
+  m_LocalPosition: {x: 0, y: 10.2, z: 156.0975}
+  m_LocalScale: {x: 8.01, y: 0.02, z: 0.205}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2077456513}
@@ -2819,8 +2822,8 @@ Transform:
   m_GameObject: {fileID: 759091096}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 12.4, z: 160.1}
-  m_LocalScale: {x: 8, y: 0.02, z: 0.2}
+  m_LocalPosition: {x: 0, y: 12.4, z: 160.0975}
+  m_LocalScale: {x: 8.01, y: 0.02, z: 0.205}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2077456513}
@@ -4871,8 +4874,8 @@ Transform:
   m_GameObject: {fileID: 1169335699}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5, z: 38.5}
-  m_LocalScale: {x: 6, y: 7, z: 1}
+  m_LocalPosition: {x: 0, y: 3.4975, z: 38.5}
+  m_LocalScale: {x: 6.0200005, y: 6.995, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 853241815}
@@ -8393,7 +8396,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8072481555944579177, guid: 0fd47e30cc5c1f24b893d6129533573a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7
+      value: 6.995
       objectReference: {fileID: 0}
     - target: {fileID: 8072481555944579177, guid: 0fd47e30cc5c1f24b893d6129533573a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9178,8 +9181,8 @@ Transform:
   m_GameObject: {fileID: 2074510361}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 6.5, z: 45}
-  m_LocalScale: {x: 6, y: 1, z: 14}
+  m_LocalPosition: {x: 0, y: 6.5, z: 44.9975}
+  m_LocalScale: {x: 6.01, y: 1, z: 14.005}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 853241815}

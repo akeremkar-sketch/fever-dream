@@ -502,6 +502,9 @@ MonoBehaviour:
   level: {fileID: 11400000, guid: daa4436fe56f0374eb0c77c1da82c72e, type: 2}
   catalog: {fileID: 11400000, guid: 6bc7c8f5e68847649a3ed9808effdf92, type: 2}
   weapons: {fileID: 11400000, guid: 873186311016aab449057cac1259a7e8, type: 2}
+  introFormat: "B\xD6L\xDCM {0} \xB7 {1}\n3 YILDIZ \u0130\xC7\u0130N {2} AURA"
+  introDelay: 0.6
+  introSeconds: 3.2
 --- !u!1001 &145231143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4510,8 +4513,8 @@ Transform:
   m_GameObject: {fileID: 981517047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 133}
-  m_LocalScale: {x: 8, y: 1, z: 14}
+  m_LocalPosition: {x: 0, y: 0.5, z: 133.0025}
+  m_LocalScale: {x: 8, y: 1, z: 14.005}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1712903133}

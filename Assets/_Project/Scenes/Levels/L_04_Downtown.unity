@@ -801,6 +801,9 @@ MonoBehaviour:
   level: {fileID: 11400000, guid: 8184ee51f77f7844f87f7e114b5aee87, type: 2}
   catalog: {fileID: 11400000, guid: 6bc7c8f5e68847649a3ed9808effdf92, type: 2}
   weapons: {fileID: 11400000, guid: 873186311016aab449057cac1259a7e8, type: 2}
+  introFormat: "B\xD6L\xDCM {0} \xB7 {1}\n3 YILDIZ \u0130\xC7\u0130N {2} AURA"
+  introDelay: 0.6
+  introSeconds: 3.2
 --- !u!1001 &152186230
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4219,7 +4222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3729740063939833297, guid: ca7f233f6a6f7c644aa57e95bf846316, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -0.495
       objectReference: {fileID: 0}
     - target: {fileID: 3729740063939833297, guid: ca7f233f6a6f7c644aa57e95bf846316, type: 3}
       propertyPath: m_LocalPosition.z
