@@ -150,6 +150,14 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
   Unity içinden taşınır ya da yeniden adlandırılırsa kesim çalışmaya devam eder. Listeye satır eklenince ya da kutu
   değişince `GetVersion` bir artırılır ki modeller herkeste yeniden içe aktarılsın. Sanatçı parçayı modelden
   kaldırınca içe aktarma "nothing left to cut" uyarısı verir; o zaman satır silinir.
+- `Scripts/Editor/Import/ModelCoplanarFaces.cs`, aynı düzlemde üst üste binen farklı materyalli yüzeyleri her içe
+  aktarmada ayırır: kit, detayı süslediği yüzeyin tam üstüne koyar (direkteki ışık şeritleri, tezgâhın koyu taban
+  şeridi, katananın tsubası) ve iki yüzey aynı pikseller için çekişip tırtıklı titreşir. Düzlemde daha az yer kaplayan
+  materyal 4 mm normali yönünde kaldırılır (detayın üstündeki detay 8 mm); bir mesh içinde de, aynı modelin parçaları
+  arasında da çalışır. FBX değişmez. Kural değişince `GetVersion` artırılır.
+- Sahnede de iki farklı materyalli yüzey aynı düzlemde bırakılmaz (zemin ile duvarın üst yüzü, çıkıntı ile kenar
+  şeridi). Küçük olan 5 mm öne alınır; başka bir yüzey onu tamamen örtüyorsa 5 mm içeri çekilir. Aynı materyalli
+  yüzeyler (iki duvarın köşede birleşen üstleri) sorun değildir: Forward+ ikisini aynı gölgelendirir.
 - Kit modelleri -Z yönüne bakar. Karakter prefab'larında model 180° döndürülür (düşmanlar +Z'ye bakar); modelin kendi
   kök dönüşü korunur, üstüne eklenir.
 - Dekor prefab'ları `Prefabs/Environment/PF_Prop_...` adını taşır: kök `Environment` katmanındadır, model görsel olarak
@@ -299,7 +307,9 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   en uzun komboyu ve düşüşleri sayar; hedefe varılınca Aura'yı yıldıza çevirip cüzdana ekler. Yeni bölüm sahnesi en
   kolay `L_01_DreamHome` çoğaltılıp bölüme özel içerik silinerek kurulur; build listesine eklenmeyi unutma.
 - **Silahlar:** `Data/Progression/SO_Weapon_<Ad>` (`WeaponDefinition`): fiyat, hareket seti (`Data/Combat/SO_Tsunagi_<Ad>`),
-  birinci şahıs görünümü (`Prefabs/Weapons/PF_Weapon_<Ad>`: `Model` ve uçta `TrailTip` iz), mağaza simgesi
+  birinci şahıs görünümü (`Prefabs/Weapons/PF_Weapon_<Ad>`: `Model` ve uçta `TrailTip` iz; savuruşlar keskin tarafın
+  görünümün -Y yönüne baktığı varsayımıyla yazılmıştır, model buna göre döndürülür; dururken başka türlü daha iyi
+  duran silah kökteki `WeaponGrip` ile kendi ekseninde döner, `PF_Weapon_Orak` gibi), mağaza simgesi
   (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
   ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
