@@ -155,6 +155,11 @@ altındadır.
 - **`PF_Goal_AuraElevator`**: bölüm sonu asansörü; kapılar bağlı arena temizlenince açılır. Ön yüzü -Z'dedir, kabin +Z'ye
   uzanır (18 m geniş, 8.4 m derin).
 - **`PF_Pickup_EnergyDrink`**: zor bir arenanın girişine veya ortasına bir tane koy; büyük arenalara iki.
+- **`PF_Pickup_ZincirliKama`**: yalnızca Zincirli Kama'yı teslim eden bölüme (Bölüm 1), ilk kanca noktasından önce konur.
+  Sahnede olduğu sürece kanca kilitlidir. Diğer bölümlere konmaz; orada kanca baştan açıktır.
+- **İpuçları (`TutorialHints` alt grubu):** her biri tetikleyici bir `BoxCollider` ve `TutorialHint` taşıyan boş nesnedir
+  (`Hint_<Sıra>_<Hareket>`). Oyuncu kutuya ilk girişinde HUD'un üstünde tuş ve kısa metin çıkar; başlangıç kutusu oyuncu
+  içinde doğsa da çalışır. Kutuyu hareketin gerektiği engelden birkaç metre önce, geçidi tam kaplayacak boyda koy.
 
 ## Düşman arenaları
 
@@ -166,6 +171,8 @@ altındadır.
   4 m'den fazla ya da o düşmandan yatayda 22 m'den (palyaço 26 m) fazla uzaklaşınca bırakırlar. Aynı anda en fazla
   2 düşman saldırır. Saldırgan sınırı ve 4 m payı `EnemyArena` üzerinden, algılama mesafesi `Data/Enemies/` altındaki
   dosyalardan ayarlanır.
+- Kalıcılık: ölen düşman ölü kalır. Oyuncu ölünce ayakta kalan her düşman başladığı yere döner ve canı dolar (boşluğa
+  düşmek bunu yapmaz).
 - Düşmanlar yol bulma kullanmaz: oyuncuya düz yürür ve ~1 m'den derin düşüşlerin kenarında durur. Arenanın ortasını
   açık bırak, büyük engelleri kenarlara koy. Basamak çıkmaları da muhtemelen takılır (oyunda denenmedi): arena zeminini
   tek seviyede tut, gerekirse rampa kullan.

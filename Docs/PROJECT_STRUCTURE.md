@@ -291,7 +291,8 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   - UI Cancel (Esc, gamepad B) yalnızca seçili nesneye gider; `UiMenuButton` bunu üstündeki menüye iletir.
   - Bir sayfanın düğmesi, yerine geçtiği sayfadaki bir düğmeyle aynı yere konmaz: ikinci tıklama alttakine gider.
 - **Kontrol listesi:** `Prefabs/UI/PF_ControlsPanel` tek kaynaktır; ana menü ve duraklatma menüsü aynı prefab'ı gösterir.
-  Satırlar prefab'da elle düzenlenir ve `IA_Player` ile uyumlu tutulur. Oyun ekranında (HUD) kontrol listesi yoktur.
+  Satırlar prefab'da elle düzenlenir ve `IA_Player` ile uyumlu tutulur. Oyun ekranında (HUD) kontrol listesi yoktur;
+  bölümler hareketleri sırayla `TutorialHint` tetikleyicileriyle öğretir. İpuçlarındaki tuş adları bu listedeki gibidir.
 - **Renkler:** mürekkep `#1F1238` (panel), erik `#5C339E` (düğme), pembe `#FF6BAD` (vurgu, can, seçili düğme), macenta
   `#D12485` (sert gölge), camgöbeği `#4DEBFF` (Aura, ikinci gölge), krem `#FAF2FF` (yazı), koyu `#120821` (dış çizgi).
 
@@ -325,7 +326,9 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
   arenanın son düşmanı düşene kadar geçidi kapalı tutar, sonra kanatları açar veya şeritleri indirir. `PF_Goal_AuraElevator`:
   kapıları arena temizlenince açılan, içinde bölüm sonu tetikleyicisi olan asansör. `PF_Pickup_EnergyDrink`: canın %40'ını
-  doldurur ve 12 sn boyunca kombo Aura'sını 1.5 ile çarpar. Ekrana kısa duyuru için `Core/GameMessages.Post`.
+  doldurur ve 12 sn boyunca kombo Aura'sını 1.5 ile çarpar. `PF_Pickup_ZincirliKama` (`ChainSicklePickup`): Zincirli Kama
+  teslimi; sahnede durduğu sürece kanca kilitlidir, alınınca açılır, duyuru ve kanca ipucu çıkar. Ekrana kısa duyuru için
+  `Core/GameMessages.Post`, hareket ipucu için `Core/GameHints.Show` (tuş ve metin; HUD'daki `HintPanel` gösterir).
 - **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, 5 `LevelCard`), `WeaponShop` (`WeaponShopView`,
   4 `WeaponCard`), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
   isimler prefab'daki metinlerdir), `Wallet` (`WalletLabel`, her sayfada sağ üstte). Kartlar `PF_PauseMenu`'deki kart, başlık ve düğme
@@ -341,6 +344,7 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   çizilir; ışık haritası ya da başka bir şey üretilmez. Sonrasında sahne kaydedilir.
 - Prefab'lar ve sahneler elle düzenlenir; artık kodla üretilmezler.
 - Yeni bir sahne oynanabilir olunca build profile'ın sahne listesine eklenir. `MENU_Main` listede ilk sahnedir; menüler
-  sahneleri adlarıyla yükler (`SceneFlow`).
+  sahneleri adlarıyla yükler (`SceneFlow`). Her sahne değişimi `SceneTransition` ile kısa bir mor perdeden geçer (perde
+  oyun sırasında kodla kurulur, sahnelere konmaz).
 
 Bölüm blockout'u ProBuilder ile yapılır. Kurallar ve oyuncunun ölçüleri `Docs/LEVEL_BLOCKOUT.md`'dedir.

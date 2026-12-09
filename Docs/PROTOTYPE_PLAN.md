@@ -25,7 +25,8 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 
 - **Üçüncü düşman tipi:** GDD iki tip sayıyor (alarm saatli ofis çalışanı, klozet kapaklı kalkan). Üçüncüsü palyaço
   korkusu motifinden **turta atan palyaço** (menzilli) olarak eklendi; oyuncuyu kanca ve parkurla mesafe kapatmaya zorlar.
-- **Zincirli Kama:** GDD'de Aura ile açılıyor; prototipte baştan açık ve yalnızca parkur kancası olarak çalışıyor.
+- **Zincirli Kama:** GDD'de Aura ile açılıyor; prototipte Bölüm 1'de, ilk kanca noktasından önce yerden alınır (alma
+  noktası, kilit açma, kısa mesaj ve kanca ipucu). Sonraki bölümlerde kanca baştan açıktır.
 - **Tsunagi formları:** Bölüm içinde formlar arası geçiş (ve geçiş bonusu) henüz yok; oyuncu bölüme tek bir formla girer.
 - **Aura ölçümü (GDD açık sorusu):** vuruş başına puan + hamle çeşitliliği çarpanı + havada vuruş, fırlatma, bitirici,
   öldürme ve son an kaçınma bonusları. Tüm değerler `SO_Aura_Default` üzerinden ayarlanır.
@@ -67,6 +68,7 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - Kanca: görüş alanındaki en uygun kanca noktası işaretlenir, E ile çekilir. Çekilirken başka bir noktaya bakıp
   tekrar E'ye basmak doğrudan o noktaya zincirler; başka nokta yokken E veya zıpla bırakır.
 - Ölüm ve boşluk: seviyenin altındaki ölüm alanı (y≈-15) son kontrol noktasına döndürür. Ölünce 1.2 sn kontrol yoktur.
+  Ölünce ayakta kalan düşmanlar başladıkları yere döner ve canları dolar; ölenler ölü kalır.
 
 ### Dövüş (`TsunagiWeapon`, veri `SO_Tsunagi_Katana`)
 - Yer: hafif zincir (3 vuruş). Ağır = **Fırlatma** (düşmanı havaya kaldırır). 3 hafiften sonra ağır = **Bitirici**.
@@ -126,6 +128,9 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 ### HUD (`HudView`, `PF_HUD`)
 - Can çubuğu, nişangâh, kanca işaretçisi, kombo sayacı ve süre çubuğu, bekleyen Aura ve çarpan, toplam Aura,
   alter ego altyazısı, bölüm sonu mesajı. Kontrol listesi oyun ekranında yazmaz; menülerdedir.
+- İpucu kartı (`HintPanel`, `HudHintPanel`): üst ortada camgöbeği tuş etiketi ve tek satır metin. Bölüm 1 hareketleri
+  sırayla tanıtır: yürü, zıpla, koş, kay, duvarda koş, tırman, kombo ve fırlatma, kaçınma, kanca, duvardan sıçrama, havada
+  çakılma, silah inceleme. Kart metne göre genişler, birkaç saniye sonra yukarı kayarak kaybolur.
 - Görünüm manga/anime aksiyon stilindedir (bkz. `PROJECT_STRUCTURE.md`, "Arayüz stili"):
   - Can: atan bir kalp ve eğik çerçevede 10 bölme. Hasar alınca çubuk sarsılır, can %30'un altındayken bölmeler
     kırmızıya yanıp söner.
@@ -137,7 +142,9 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
   - Nişangâh ve kanca işaretçisi çizilmiş ikonlardır; kanca işaretçisi hedefin üstünde döner.
 - Oyun duraklayınca HUD gizlenir; menünün arkasından görünmez.
 
-### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `CreditsPanel`, `GamePause`, `SceneFlow`)
+### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `CreditsPanel`, `GamePause`, `SceneFlow`, `SceneTransition`)
+- **Sahne geçişi:** her sahne değişiminde ekran 0.2 sn'de gece morusuna kararır, yeni sahne arkada yüklenir ve 0.35 sn'de
+  açılır. Perde açıkken tıklamalar alttaki menüye geçmez.
 - **Ana menü (`MENU_Main`):** Oyna, Silahlar, Kontroller, Emeği Geçenler, Çıkış. Emeği Geçenler kartı ekibi rolüne
   göre listeler (Game Design, Developer, 3D Art). Arkada kitten kurulmuş bir rüya odası: ortada dev tuvalet, sağ
   duvarda apartman kapıları. Build listesinde ilk sahnedir.
@@ -189,7 +196,7 @@ Tek seviye, her mekaniği sırayla öğretir. v0.2'de rüyadaki dev bir apartman
 2. **Parkur 1:** kanepe engelinin altından kayma → boşluk üstünde sağ duvarda koşma → 2.2 m'lik kenara tırmanma.
 3. **Arena A (mutfak ve çamaşır köşesi):** 3 alarm saatli ofis çalışanı + 1 klozet kapaklı kalkan. Tezgâh, çamaşır
    makineleri, buzdolabı.
-4. **Parkur 2:** çamaşır ipleri altındaki boşlukta iki kanca noktası → iniş platformu → duvardan sıçrama bacası ve
+4. **Parkur 2:** Arena A çıkışındaki köprüde Zincirli Kama yerden alınır ve kanca açılır; çamaşır ipleri altındaki boşlukta iki kanca noktası → iniş platformu → duvardan sıçrama bacası ve
    tırmanma. Arena B, platformdan 6 m yukarıdadır: arka duvardan tek sıçrama yetmez, en az bir yan duvar sıçraması gerekir.
 5. **Arena B (oturma odası):** 2 ofis çalışanı, 1 kalkan, çamaşır makinelerinin üstünde 2 palyaço; dev kanepe, posta
    kutuları; arenanın üstünde kanca noktası.
@@ -198,7 +205,8 @@ Tek seviye, her mekaniği sırayla öğretir. v0.2'de rüyadaki dev bir apartman
 7. **Banyo (yeni):** ışıklı banyo kapısı, ayna, duş perdesi ve hedef: rüyadaki dev tuvalet. Bölüm sonu mesajı, toplam
    Aura ve bölüm sonu menüsü.
 
-Her parkur bölümünden sonra kontrol noktası var; boşluğa düşen oyuncu son kontrol noktasına döner.
+Her parkur bölümünden sonra kontrol noktası var; boşluğa düşen oyuncu son kontrol noktasına döner. Hareketler ilk
+gerektikleri yerden hemen önce ekranın üstündeki ipucu kartıyla tanıtılır (`TutorialHints`, 11 ipucu ve kama alma anı).
 
 Görsel: rüya gecesi. Odaların tavanı yoktur; üstte yıldızlı mor gökyüzü, pembe ufuk ve hilal ay görünür (ay ana ışığın
 yönündedir). Zemin dama desenli, duvarlar çizgili duvar kâğıdı, duvar koşusu yüzeyleri parlayan camgöbeği çizgilidir.
