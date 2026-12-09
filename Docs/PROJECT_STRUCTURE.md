@@ -261,7 +261,8 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 - **Efekt bileşenleri (`Scripts/Runtime/UI/`):** `UiSkew` (eğim), `UiGradient` (dikey renk geçişi),
   `UiPunchOnChange` (izlediği metin değişince zıplatır), `UiIdleFloat` (yavaş süzülme; LayoutGroup içindeki öğelerde
   kullanılmaz, düzeni bozar), `UiPulse` (nabız ve dönme), `UiSegmentedBar` (bölmeli çubuk: değer düşünce sarsılır, azken
-  yanıp söner), `UiMenuButton` (fareyle üstüne gelmek düğmeyi seçer; seçili düğme büyür ve işaretçisini gösterir).
+  yanıp söner), `UiStatBar` (mağaza kartındaki 5 üzerinden değer: çerçeveli yuvada ayrı bölmeler, dolu bölmeler
+  silahın renginde, boşlar soluk), `UiMenuButton` (fareyle üstüne gelmek düğmeyi seçer; seçili düğme büyür ve işaretçisini gösterir).
   `UiPulse` ile `UiPunchOnChange` aynı nesnede birlikte kullanılmaz; ikisi de ölçeği yazar.
   `UiRollingCounter` (hane hane dönen sayaç: dönerken yalnızca değişen haneler parlar ve zıplar; haneler dönerken sabit
   ızgarada, dururken yazı tipinin kendi aralığında durur), `UiFlyInLabel` (yerinde belirip kısa bir an bekleyen, sonra
@@ -308,8 +309,9 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   kolay `L_01_DreamHome` çoğaltılıp bölüme özel içerik silinerek kurulur; build listesine eklenmeyi unutma.
 - **Silahlar:** `Data/Progression/SO_Weapon_<Ad>` (`WeaponDefinition`): fiyat, hareket seti (`Data/Combat/SO_Tsunagi_<Ad>`),
   birinci şahıs görünümü (`Prefabs/Weapons/PF_Weapon_<Ad>`: `Model` ve uçta `TrailTip` iz; savuruşlar keskin tarafın
-  görünümün -Y yönüne baktığı varsayımıyla yazılmıştır, model buna göre döndürülür; dururken başka türlü daha iyi
-  duran silah kökteki `WeaponGrip` ile kendi ekseninde döner, `PF_Weapon_Orak` gibi), mağaza simgesi
+  görünümün -Y yönüne baktığı varsayımıyla yazılmıştır, model buna göre döndürülür; dururken başka açıda daha iyi
+  duran silahın kökündeki `WeaponGrip` o açıyı verir: `PF_Weapon_Orak` bıçağı yatık, `PF_Weapon_ZincirliKama`
+  dik ve bıçağı içe dönük; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
   (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
   ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı

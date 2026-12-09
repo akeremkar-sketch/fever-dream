@@ -15,8 +15,8 @@ namespace FeverDream.UI
         [SerializeField] private Image icon;
         [SerializeField] private Text nameText;
         [SerializeField] private Text descriptionText;
-        [Tooltip("Speed, power, reach and air, as fill images (fill amount = stat / 5).")]
-        [SerializeField] private Image[] statFills = new Image[4];
+        [Tooltip("Speed, power, reach and air, in the weapon's accent colour.")]
+        [SerializeField] private UiStatBar[] statBars = new UiStatBar[4];
         [Tooltip("Optional tag shown while this weapon is equipped.")]
         [SerializeField] private GameObject equippedBadge;
         [Tooltip("{0} is the price.")]
@@ -50,9 +50,9 @@ namespace FeverDream.UI
             }
             accent.color = weapon.accent;
             int[] stats = { weapon.speed, weapon.power, weapon.reach, weapon.air };
-            for (int i = 0; i < statFills.Length && i < stats.Length; i++)
+            for (int i = 0; i < statBars.Length && i < stats.Length; i++)
             {
-                statFills[i].fillAmount = stats[i] / 5f;
+                statBars[i].Show(stats[i], weapon.accent);
             }
             Refresh();
         }
