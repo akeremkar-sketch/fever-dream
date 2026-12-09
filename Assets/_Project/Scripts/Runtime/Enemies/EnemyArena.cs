@@ -27,6 +27,23 @@ namespace FeverDream.Enemies
         /// <summary>True when the arena has no enemies at all.</summary>
         public bool IsEmpty => enemies.Length == 0;
 
+        /// <summary>Enemies of this arena still standing.</summary>
+        public int Remaining
+        {
+            get
+            {
+                int count = 0;
+                foreach (var enemy in enemies)
+                {
+                    if (enemy != null && !enemy.IsDead)
+                    {
+                        count++;
+                    }
+                }
+                return count;
+            }
+        }
+
         public float DisengageMargin => disengageMargin;
 
         private void Awake()

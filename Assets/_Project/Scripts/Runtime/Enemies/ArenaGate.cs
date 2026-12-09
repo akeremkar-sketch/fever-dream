@@ -24,10 +24,16 @@ namespace FeverDream.Enemies
         [SerializeField] private GameObject[] openOnly = new GameObject[0];
         [SerializeField, Min(0.05f)] private float openDuration = 0.8f;
         [SerializeField] private string openMessage = "YOL AÇIK!";
+        [Tooltip("Shown when the player walks up to the shut gate. {0} is how many enemies are left.")]
+        [SerializeField] private string lockedMessage = "KAPI KİLİTLİ · {0} DÜŞMAN KALDI";
+        [Tooltip("How close (metres) the player must come for the locked message.")]
+        [SerializeField, Min(0.5f)] private float lockedHintRadius = 4.5f;
+        [SerializeField, Min(0.5f)] private float lockedHintCooldown = 4f;
 
         private Vector3[] closedPositions;
         private Quaternion[] closedRotations;
         private float openStart = -1f;
+        private float nextLockedHint;
 
         public bool IsOpen { get; private set; }
 
@@ -89,6 +95,11 @@ namespace FeverDream.Enemies
 
         private void Update()
         {
+            if (!IsOpen)
+            {
+                HintWhileLocked();
+                return;
+            }
             if (openStart < 0f)
             {
                 return;
@@ -106,6 +117,28 @@ namespace FeverDream.Enemies
             {
                 openStart = -1f;
             }
+        }
+
+        /// <summary>A shut gate looks like a wall; walking up to it says why it is shut and how many enemies are left.</summary>
+        private void HintWhileLocked()
+        {
+            if (Time.time < nextLockedHint || arena == null || string.IsNullOrEmpty(lockedMessage))
+            {
+                return;
+            }
+            var player = FeverDream.Player.PlayerContext.Current;
+            if (player == null)
+            {
+                return;
+            }
+            Vector3 offset = player.transform.position - transform.position;
+            offset.y = 0f;
+            if (offset.sqrMagnitude > lockedHintRadius * lockedHintRadius)
+            {
+                return;
+            }
+            nextLockedHint = Time.time + lockedHintCooldown;
+            GameMessages.Post(string.Format(lockedMessage, Mathf.Max(1, arena.Remaining)), 2.2f);
         }
 
         private void SetShown(bool open)
