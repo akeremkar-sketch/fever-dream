@@ -16,6 +16,8 @@ namespace FeverDream.Progression
         [Tooltip("Colour of the level card and its accents in the menus.")]
         public Color accent = new Color(0.55f, 0.35f, 1f);
         public Sprite preview;
+        [Tooltip("Shown in the middle of the screen when the goal is reached.")]
+        public string goalMessage = "TUVALET BULUNDU!";
 
         [Header("Stars (level Aura)")]
         [Tooltip("Aura needed for one, two and three stars, ascending.")]

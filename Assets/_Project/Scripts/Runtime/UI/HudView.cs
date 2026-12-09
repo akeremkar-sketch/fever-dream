@@ -86,6 +86,7 @@ namespace FeverDream.UI
             }
 
             AlterEgoCommentator.Registered += BindCommentator;
+            GameMessages.Posted += ShowMessage;
             BindCommentator(commentator != null ? commentator : AlterEgoCommentator.Current);
         }
 
@@ -96,6 +97,7 @@ namespace FeverDream.UI
             LevelGoal.Reached -= HandleLevelGoal;
             auraCounter.Landed -= HandleAuraLanded;
             AlterEgoCommentator.Registered -= BindCommentator;
+            GameMessages.Posted -= ShowMessage;
             Unbind();
             UnbindCommentator();
         }
@@ -293,6 +295,12 @@ namespace FeverDream.UI
             auraChangeHideTime = hudTime + 1.8f;
         }
 
+        private void ShowMessage(string text, float seconds)
+        {
+            centerMessageText.text = text;
+            centerMessageHideTime = hudTime + seconds;
+        }
+
         private void HandleDowned(RespawnReason reason)
         {
             if (levelComplete)
@@ -313,7 +321,10 @@ namespace FeverDream.UI
         private void ShowLevelComplete()
         {
             int total = player != null ? player.Wallet.Total : 0;
-            centerMessageText.text = $"TUVALET BULUNDU!\nToplam Aura: {total}";
+            var session = FeverDream.Progression.LevelSession.Current;
+            string goal = session != null && session.Level != null && !string.IsNullOrEmpty(session.Level.goalMessage)
+                ? session.Level.goalMessage : "TUVALET BULUNDU!";
+            centerMessageText.text = $"{goal}\nToplam Aura: {total}";
             centerMessageHideTime = float.PositiveInfinity;
         }
     }

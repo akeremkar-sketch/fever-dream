@@ -50,6 +50,17 @@ namespace FeverDream.Core
             return true;
         }
 
+        /// <summary>Adds health up to the maximum. Does nothing to the dead.</summary>
+        public void Heal(float amount)
+        {
+            if (IsDead || amount <= 0f)
+            {
+                return;
+            }
+            Current = Mathf.Min(maxHealth, Current + amount);
+            Changed?.Invoke(Current);
+        }
+
         public void Restore()
         {
             Current = maxHealth;

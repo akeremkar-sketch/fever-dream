@@ -18,6 +18,14 @@ namespace FeverDream.Enemies
 
         private BoxCollider area;
         private int activeAttackers;
+        private EnemyBase[] enemies = new EnemyBase[0];
+
+        /// <summary>Raised once, when the last enemy of the arena is down.</summary>
+        public event System.Action Cleared;
+
+        public bool IsCleared { get; private set; }
+        /// <summary>True when the arena has no enemies at all.</summary>
+        public bool IsEmpty => enemies.Length == 0;
 
         public float DisengageMargin => disengageMargin;
 
@@ -25,6 +33,35 @@ namespace FeverDream.Enemies
         {
             area = GetComponent<BoxCollider>();
             area.isTrigger = true;
+            enemies = GetComponentsInChildren<EnemyBase>(true);
+            IsCleared = enemies.Length == 0;
+        }
+
+        private void OnEnable()
+        {
+            EnemyBase.AnyKilled += HandleKilled;
+        }
+
+        private void OnDisable()
+        {
+            EnemyBase.AnyKilled -= HandleKilled;
+        }
+
+        private void HandleKilled(EnemyBase enemy)
+        {
+            if (IsCleared || System.Array.IndexOf(enemies, enemy) < 0)
+            {
+                return;
+            }
+            foreach (var other in enemies)
+            {
+                if (other != null && !other.IsDead)
+                {
+                    return;
+                }
+            }
+            IsCleared = true;
+            Cleared?.Invoke();
         }
 
         private void Reset()

@@ -25,6 +25,8 @@ namespace FeverDream.Aura
         private AuraWallet wallet;
         private float lastActivityTime;
         private int perfectDodges;
+        private float boost = 1f;
+        private float boostEndTime;
 
         /// <summary>Hits or pending points changed.</summary>
         public event Action Changed;
@@ -39,8 +41,19 @@ namespace FeverDream.Aura
         public bool IsActive => Hits > 0 || PendingPoints > 0f;
         /// <summary>Whether the running combo would pay anything if it ended now (minimum hits, or a perfect dodge).</summary>
         public bool QualifiesForPayout => Hits >= settings.minHitsToAward || perfectDodges > 0;
-        public float Multiplier => Mathf.Min(settings.maxMultiplier, 1f + settings.varietyPerUniqueMove * Mathf.Max(0, uniqueMoves.Count - 1));
+        public float Multiplier => Mathf.Min(settings.maxMultiplier, 1f + settings.varietyPerUniqueMove * Mathf.Max(0, uniqueMoves.Count - 1)) * Boost;
         public int PendingAward => Mathf.RoundToInt(PendingPoints * Multiplier);
+        /// <summary>Temporary Aura multiplier (energy drink), 1 when none runs. On top of the variety multiplier.</summary>
+        public float Boost => Time.time < boostEndTime ? boost : 1f;
+        public float BoostTimeLeft => Mathf.Max(0f, boostEndTime - Time.time);
+
+        /// <summary>Multiplies every combo's Aura for a while. A stronger or longer boost replaces a weaker one.</summary>
+        public void AddAuraBoost(float multiplier, float seconds)
+        {
+            boost = Mathf.Max(Boost, multiplier);
+            boostEndTime = Mathf.Max(boostEndTime, Time.time + seconds);
+            Changed?.Invoke();
+        }
         public float TimeLeftNormalized => IsActive ? Mathf.Clamp01(1f - (Time.time - lastActivityTime) / settings.comboTimeout) : 0f;
 
         private void Awake()
