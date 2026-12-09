@@ -330,7 +330,7 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   teslimi; sahnede durduğu sürece kanca kilitlidir, alınınca açılır, duyuru ve kanca ipucu çıkar. Ekrana kısa duyuru için
   `Core/GameMessages.Post`, hareket ipucu için `Core/GameHints.Show` (tuş ve metin; HUD'daki `HintPanel` gösterir).
 - **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, 5 `LevelCard`), `WeaponShop` (`WeaponShopView`,
-  4 `WeaponCard`), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
+  4 `WeaponCard`; kuşanılan silahın düğmesi koyu yazılı camgöbeğidir, satın al ve kuşan düğmeleri mor), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
   isimler prefab'daki metinlerdir), `Wallet` (`WalletLabel`, her sayfada sağ üstte). Kartlar `PF_PauseMenu`'deki kart, başlık ve düğme
   stilinden kopyalandı. HUD'da Aura sayacının altında `StarMeter` (`HudStarMeter`) bölümün yıldız ilerlemesini gösterir.
 
