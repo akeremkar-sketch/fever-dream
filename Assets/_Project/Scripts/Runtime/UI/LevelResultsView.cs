@@ -51,6 +51,8 @@ namespace FeverDream.UI
         private float openTime = -1f;
         private float shownTime = -1f;
         private bool starsStarted;
+        private Vector2 retryPosition;
+        private Vector2 mainMenuPosition;
 
         public bool IsOpen => panel.activeSelf;
 
@@ -59,6 +61,8 @@ namespace FeverDream.UI
             nextButton.onClick.AddListener(() => SceneFlow.Load(next.sceneName));
             retryButton.onClick.AddListener(SceneFlow.ReloadActive);
             mainMenuButton.onClick.AddListener(() => SceneFlow.Load(mainMenuScene));
+            retryPosition = ((RectTransform)retryButton.transform).anchoredPosition;
+            mainMenuPosition = ((RectTransform)mainMenuButton.transform).anchoredPosition;
             panel.SetActive(false);
         }
 
@@ -123,6 +127,10 @@ namespace FeverDream.UI
             statsText.text = string.Format(statsFormat, FormatTime(result.Time), result.Kills, result.BestCombo, result.Downs);
             bankText.text = string.Format(bankFormat, result.Aura, result.BankAfter);
             nextButton.gameObject.SetActive(next != null);
+            // Without Next (the last level) the two remaining buttons move to the middle of the row.
+            float shift = next == null ? (((RectTransform)nextButton.transform).anchoredPosition.x - retryPosition.x) * 0.5f : 0f;
+            ((RectTransform)retryButton.transform).anchoredPosition = retryPosition + new Vector2(shift, 0f);
+            ((RectTransform)mainMenuButton.transform).anchoredPosition = mainMenuPosition + new Vector2(shift, 0f);
             auraText.text = "0";
             stars.Set(0);
             newBestBadge.SetActive(false);

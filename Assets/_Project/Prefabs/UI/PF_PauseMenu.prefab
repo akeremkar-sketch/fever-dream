@@ -1020,10 +1020,6 @@ MonoBehaviour:
   mainMenuScene: MENU_Main
   pausedTitle: DURAKLATILDI
   pausedSubtitle: "R\xDCYA BEKL\u0130YOR. MESANEN BEKLEM\u0130YOR."
-  levelCompleteTitle: "B\xD6L\xDCM TAMAMLANDI"
-  levelCompleteSubtitle: 'TOPLAM AURA: {0}'
-  levelCompleteDelay: 4
-  autoOpenInputDelay: 0.5
 --- !u!1 &4348704448462841407
 GameObject:
   m_ObjectHideFlags: 0
