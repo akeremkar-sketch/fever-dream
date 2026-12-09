@@ -30,7 +30,7 @@ Assets/
       SFX/                  SFX_
       VO/                   VO_
     Data/                   SO_ (ScriptableObject verileri)
-      Player/  Combat/  Aura/  Enemies/  AlterEgo/
+      Player/  Combat/  Aura/  Enemies/  AlterEgo/  Progression/
     Input/                  IA_ (Input Actions)
     Prefabs/                PF_
       Characters/  Enemies/  Weapons/  Environment/  Gameplay/  UI/
@@ -40,7 +40,7 @@ Assets/
       Sandbox/              SB_ (deneme sahneleri, build'e girmez)
     Scripts/
       Runtime/              FeverDream.Runtime assembly
-        Core/  Player/  Combat/  Aura/  Enemies/  AlterEgo/  UI/  VFX/
+        Core/  Player/  Combat/  Aura/  Enemies/  AlterEgo/  UI/  VFX/  Progression/
       Editor/               FeverDream.Editor assembly
         Import/  Setup/
     UI/                     UI sprite ve fontları (UI_)
@@ -58,7 +58,10 @@ Docs/                       GDD, yapı, plan ve blockout belgeleri (Assets dış
 ## Asset adlandırma
 
 `Önek_Alan_Ad_Varyant`, PascalCase, boşluksuz, Türkçe karaktersiz. Örnek: `PF_Enemy_ToiletLidShield`,
-`M_Proto_WallRun`, `SO_Enemy_ClownThrower`, `L_Proto_Dream`.
+`M_Proto_WallRun`, `SO_Enemy_ClownThrower`, `L_01_DreamHome`.
+
+Bölüm sahneleri oynanış sırasıyla numaralanır: `L_<NN>_<Ad>` (`L_01_DreamHome` … `L_05_GiantToilet`). Menüler
+sahneyi `SO_Level_<NN>_<Ad>` içindeki adla yükler; sahne yeniden adlandırılırsa o alan da güncellenir.
 
 | Tür | Önek | Tür | Önek |
 | --- | --- | --- | --- |
@@ -107,8 +110,8 @@ Her sahnede kök seviyede yalnızca şu grup nesneleri bulunur (transform'ları 
 - Dosya başına bir üst seviye tür; dosya adı = tür adı.
 - Ayarlanabilir oynanış değerleri ScriptableObject'lerde (`Data/` altında) tutulur ki tasarımcılar koda dokunmadan ayar
   yapabilsin: `SO_PlayerMovement_Default`, `SO_PlayerCamera_Default`,
-  `SO_PlayerCombat_Default` (can, kaçınma, hasar, yeniden doğma), `SO_Aura_Default`, `SO_Tsunagi_Katana`,
-  `SO_Enemy_*` (palyaço turtasının uçuşu dahil), `SO_AlterEgo_Pigeon`.
+  `SO_PlayerCombat_Default` (can, kaçınma, hasar, yeniden doğma), `SO_Aura_Default`,
+  `SO_Tsunagi_<Ad>` ve `SO_Motion_<Ad>` (silah başına), `SO_Enemy_*` (palyaço turtasının uçuşu dahil), `SO_AlterEgo_Pigeon`.
   Prefab bileşenlerinde yalnızca referanslar ve görsel ayarlar (renkler, pozlar) kalır. Sahneye özgü ayarlar
   (`EnemyArena` üzerindeki saldırgan sınırı ve savaşı bırakma payı) sahnede durur.
 - Bir ayar dosyası atanmamışsa bileşen konsola hata yazar ve kendini kapatır (sessiz `NullReference` yerine).
@@ -131,10 +134,14 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
 
 ## Sanat içe aktarma
 
-- Modeller `Art/Models/` altında türüne göre (`Characters/`, `Props/`, `Weapons/`) `SM_` önekiyle durur. Dosya adı
-  oyundaki adı taşır (`SM_Enemy_AlarmClockWorker`), kaynak dosyanın adını değil.
+- Modeller `Art/Models/` altında türüne göre (`Characters/`, `Props/`, `Weapons/`) durur: statik olanlar `SM_`,
+  iskeletli ve animasyonlu olanlar `SK_` önekiyle. Dosya adı oyundaki adı taşır (`SK_Enemy_AlarmClockWorker`), kaynak
+  dosyanın adını (`Enemy_Piyade`) değil.
 - `Scripts/Editor/Import/ModelImportRules.cs`, `Art/Models/` altına ilk kez giren her modeli aynı ayarlarla içe aktarır:
-  kamera ve ışık yok, animasyon yok, birim metre, eksen dönüşümü kalıcı, çarpıştırıcı yok. Dosyadaki `FD_X` adlı
+  kamera ve ışık yok, birim metre, eksen dönüşümü kalıcı, çarpıştırıcı yok. `SM_` modelleri animasyonsuz gelir. `SK_`
+  modelleri Generic iskelet ve kendi avatarıyla gelir; dosyadaki her çekim (take) bir klip olur, adı Blender'ın
+  `Rig|` önekinden arındırılır (`Piyade_Walk`), Idle/Walk/Run/Float/Fly klipleri döngüdedir. Klipler FBX'in içinde
+  kalır; onları oynatan Animator Controller'lar `Art/Animations/AC_...` olarak durur. Dosyadaki `FD_X` adlı
   materyaller `Art/Materials/Palette/M_FD_X` ile değiştirilir; kitin bütün modelleri bu tek paleti paylaşır. Ayarlar
   yalnızca ilk içe aktarmada yazılır, sonra Inspector'da yapılan değişiklikler korunur.
 - `Scripts/Editor/Import/ModelGeometryCuts.cs`, kitin modelde bıraktığı ama oyunda prefab'ın başka bir şeyle değiştirdiği
@@ -143,6 +150,14 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
   Unity içinden taşınır ya da yeniden adlandırılırsa kesim çalışmaya devam eder. Listeye satır eklenince ya da kutu
   değişince `GetVersion` bir artırılır ki modeller herkeste yeniden içe aktarılsın. Sanatçı parçayı modelden
   kaldırınca içe aktarma "nothing left to cut" uyarısı verir; o zaman satır silinir.
+- `Scripts/Editor/Import/ModelCoplanarFaces.cs`, aynı düzlemde üst üste binen farklı materyalli yüzeyleri her içe
+  aktarmada ayırır: kit, detayı süslediği yüzeyin tam üstüne koyar (direkteki ışık şeritleri, tezgâhın koyu taban
+  şeridi, katananın tsubası) ve iki yüzey aynı pikseller için çekişip tırtıklı titreşir. Düzlemde daha az yer kaplayan
+  materyal 4 mm normali yönünde kaldırılır (detayın üstündeki detay 8 mm); bir mesh içinde de, aynı modelin parçaları
+  arasında da çalışır. FBX değişmez. Kural değişince `GetVersion` artırılır.
+- Sahnede de iki farklı materyalli yüzey aynı düzlemde bırakılmaz (zemin ile duvarın üst yüzü, çıkıntı ile kenar
+  şeridi). Küçük olan 5 mm öne alınır; başka bir yüzey onu tamamen örtüyorsa 5 mm içeri çekilir. Aynı materyalli
+  yüzeyler (iki duvarın köşede birleşen üstleri) sorun değildir: Forward+ ikisini aynı gölgelendirir.
 - Kit modelleri -Z yönüne bakar. Karakter prefab'larında model 180° döndürülür (düşmanlar +Z'ye bakar); modelin kendi
   kök dönüşü korunur, üstüne eklenir.
 - Dekor prefab'ları `Prefabs/Environment/PF_Prop_...` adını taşır: kök `Environment` katmanındadır, model görsel olarak
@@ -170,6 +185,9 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
   Materyalin çizim sırası 2999'dur (Sorting Priority -1): opak aynanın üstünde durduğu için öteki saydamlardan
   (cam raf, zerrecikler) önce çizilir, rafın arkasından bakınca rafın önüne geçmez.
   Sanatçıya not: yazı modelden kaldırılmalı (`BathroomMirror_Clutter` içindeki `FD_Magenta` çubuklar).
+- Kitin duvar panelleri (`TileWall`, `HospitalWall`, `ToiletMirror`, `ApartmentDoor`, `ShopWindow`) ve `Sink` önlerini
+  modelin -Z yönüne verir. Sol duvara Y -90, sağ duvara Y 90 döndürülerek konur; panelin arka yüzü (yerel z 0.4) duvar
+  yüzüne oturur. `MarketShelf` ise ürünlü yüzünü +Z'ye verir.
 - Sanatçıya not: Blender'dan FBX alırken "Apply Transform" kapalı olsun. Açıkken bazı alt parçaların dönüşü iki kez
   uygulanıyor (`SM_Prop_ApartmentDoor`'daki kapılar, `SM_Prop_BathroomDoor`'daki havlu askısı); bu parçalar şimdilik
   prefab'da düzeltildi.
@@ -183,7 +201,7 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
 
 ## Dünya görseli
 
-Rüya gecesi: mor-mavi tonlar, pembe ufuk, hilal ay. Yeni bir sahne aynı parçaları kullanır; en kolayı `L_Proto_Dream`'i
+Rüya gecesi: mor-mavi tonlar, pembe ufuk, hilal ay. Yeni bir sahne aynı parçaları kullanır; en kolayı `L_01_DreamHome`'i
 çoğaltmaktır.
 
 - **Gökyüzü:** `Art/Materials/World/M_Sky_Dream` (`SH_Sky_Dream`, "FeverDream/Dream Sky"); Lighting > Environment >
@@ -204,7 +222,7 @@ Rüya gecesi: mor-mavi tonlar, pembe ufuk, hilal ay. Yeni bir sahne aynı parça
   (Lighting > Environment > Environment Reflections: Custom). Dokuyu **Fever Dream > Setup > Bake Sky Reflection** açık
   sahne için üretir ve sahneye atar. Gökyüzü materyali ya da `Light_Moon`'un yönü değişince yeniden çalıştırılır.
   `M_Sky_Dream` sahneler arasında ortaktır, doku ise sahneye özeldir: materyal değişince komut onu kullanan her
-  sahnede (`L_Proto_Dream`, `MENU_Main`, çoğaltılan bölümler) ayrı ayrı çalıştırılır. Üretilen `T_Env_<Sahne>.exr` ve
+  sahnede (`L_01_DreamHome`, `MENU_Main`, çoğaltılan bölümler) ayrı ayrı çalıştırılır. Üretilen `T_Env_<Sahne>.exr` ve
   `.meta` dosyası sahneyle aynı commit'e girer. Çoğaltılan bir sahne, kendi dokusu üretilene kadar kaynağının dokusunu
   kullanır; sıfırdan kurulan bir sahnede komut çalıştırılmazsa yansımalarda Unity'nin varsayılan gündüz gökyüzü görünür.
 - **Post-processing:** `Art/PostProcessing/VP_Dream` (bloom, vinyet, renk, split toning, hafif renk sapması, ACES).
@@ -243,7 +261,8 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 - **Efekt bileşenleri (`Scripts/Runtime/UI/`):** `UiSkew` (eğim), `UiGradient` (dikey renk geçişi),
   `UiPunchOnChange` (izlediği metin değişince zıplatır), `UiIdleFloat` (yavaş süzülme; LayoutGroup içindeki öğelerde
   kullanılmaz, düzeni bozar), `UiPulse` (nabız ve dönme), `UiSegmentedBar` (bölmeli çubuk: değer düşünce sarsılır, azken
-  yanıp söner), `UiMenuButton` (fareyle üstüne gelmek düğmeyi seçer; seçili düğme büyür ve işaretçisini gösterir).
+  yanıp söner), `UiStatBar` (mağaza kartındaki 5 üzerinden değer: çerçeveli yuvada ayrı bölmeler, dolu bölmeler
+  silahın renginde, boşlar soluk), `UiMenuButton` (fareyle üstüne gelmek düğmeyi seçer; seçili düğme büyür ve işaretçisini gösterir).
   `UiPulse` ile `UiPunchOnChange` aynı nesnede birlikte kullanılmaz; ikisi de ölçeği yazar.
   `UiRollingCounter` (hane hane dönen sayaç: dönerken yalnızca değişen haneler parlar ve zıplar; haneler dönerken sabit
   ızgarada, dururken yazı tipinin kendi aralığında durur), `UiFlyInLabel` (yerinde belirip kısa bir an bekleyen, sonra
@@ -272,9 +291,48 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   - UI Cancel (Esc, gamepad B) yalnızca seçili nesneye gider; `UiMenuButton` bunu üstündeki menüye iletir.
   - Bir sayfanın düğmesi, yerine geçtiği sayfadaki bir düğmeyle aynı yere konmaz: ikinci tıklama alttakine gider.
 - **Kontrol listesi:** `Prefabs/UI/PF_ControlsPanel` tek kaynaktır; ana menü ve duraklatma menüsü aynı prefab'ı gösterir.
-  Satırlar prefab'da elle düzenlenir ve `IA_Player` ile uyumlu tutulur. Oyun ekranında (HUD) kontrol listesi yoktur.
+  Satırlar prefab'da elle düzenlenir ve `IA_Player` ile uyumlu tutulur. Oyun ekranında (HUD) kontrol listesi yoktur;
+  bölümler hareketleri sırayla `TutorialHint` tetikleyicileriyle öğretir. İpuçlarındaki tuş adları bu listedeki gibidir.
 - **Renkler:** mürekkep `#1F1238` (panel), erik `#5C339E` (düğme), pembe `#FF6BAD` (vurgu, can, seçili düğme), macenta
   `#D12485` (sert gölge), camgöbeği `#4DEBFF` (Aura, ikinci gölge), krem `#FAF2FF` (yazı), koyu `#120821` (dış çizgi).
+
+## İlerleme, bölümler ve silahlar
+
+- **Kayıt:** `Progression/GameProgress` oyuncunun ilerlemesini JSON olarak `Application.persistentDataPath` altındaki
+  `fever_dream_save.json` dosyasında tutar: cüzdandaki Aura Puanı, her bölümün en iyi Aura'sı, yıldızı ve süresi, satın
+  alınan ve kuşanılan silah. Sıfırlamak için dosya silinir (Windows: `%USERPROFILE%/AppData/LocalLow/DefaultCompany/FeverDream`).
+- **Bölümler:** `Data/Progression/SO_Level_<NN>_<Ad>` (`LevelDefinition`): kayıt anahtarı (`id`, yayımlandıktan sonra
+  değişmez), sahne adı, bölüm numarası, menü adı ve tanıtım cümlesi, renk, hedef mesajı ve 1-2-3 yıldız için gereken
+  Aura. Oynanış sırası `SO_LevelCatalog`'dadır; bir bölüm, bir öncekini bir kez bitirince açılır.
+- **Her bölüm sahnesinde** `--- GAMEPLAY ---` altında bir `LevelSession` (bölüm, katalog ve silah kataloğu bağlı) ve
+  `--- UI ---` altında `PF_LevelResults` bulunur. `LevelSession` bölüm başında kuşanılan silahı verir, süreyi, öldürmeleri,
+  en uzun komboyu ve düşüşleri sayar; hedefe varılınca Aura'yı yıldıza çevirip cüzdana ekler. Yeni bölüm sahnesi en
+  kolay `L_01_DreamHome` çoğaltılıp bölüme özel içerik silinerek kurulur; build listesine eklenmeyi unutma.
+- **Silahlar:** `Data/Progression/SO_Weapon_<Ad>` (`WeaponDefinition`): fiyat, hareket seti (`Data/Combat/SO_Tsunagi_<Ad>`),
+  birinci şahıs görünümü (`Prefabs/Weapons/PF_Weapon_<Ad>`: `Model` ve uçta `TrailTip` iz; savuruşlar keskin tarafın
+  görünümün -Y yönüne baktığı varsayımıyla yazılmıştır, model buna göre döndürülür; dururken başka açıda daha iyi
+  duran silahın kökündeki `WeaponGrip` o açıyı verir: kancalı silahlar (`PF_Weapon_Orak`,
+  `PF_Weapon_ZincirliKama`) aynı açıyla sağda dik durur, bıçakları içe döner; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
+  (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
+  ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
+- **Silah hareketleri:** her hareket setinin `motion` alanı `Data/Combat/SO_Motion_<Ad>` (`WeaponMotion`) dosyasını gösterir.
+  Dosyada setin kullandığı her savuruş türü (`SwingType`) için bir hazırlık pozu ve vuruştan sonra geçilen pozlar, bir de
+  silaha bakma (inceleme) anahtarları vardır. Pozlar kamera uzayındadır ve modelin takılış açısına göre yazılır. Bıçak
+  kameraya doğru uzanırsa ucundan görünür ve kaybolur; bıçak ekranı çaprazlamasına kesmelidir. Silahlar birbirinden
+  ayrışır: Katana hızlı yatay kesikler ve fırıldak gibi dönen bir gösteri; Devasa Kılıç ağır çapraz yarma, yere çakma,
+  gösteride göz hizasında kaldırılıp yere saplanır; Orak geniş biçme yayları ve başın üstünde dönüş, gösteride kendi
+  ekseninde döner; Zincirli Kama zincirle uzağa fırlatılıp geri sarılır, gösteride zincirinde fırıldak gibi döner.
+  Setin kullandığı bir savuruş türü dosyada yoksa silah o hamlede kıpırdamaz ve konsola uyarı düşer.
+- **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
+  arenanın son düşmanı düşene kadar geçidi kapalı tutar, sonra kanatları açar veya şeritleri indirir. `PF_Goal_AuraElevator`:
+  kapıları arena temizlenince açılan, içinde bölüm sonu tetikleyicisi olan asansör. `PF_Pickup_EnergyDrink`: canın %40'ını
+  doldurur ve 12 sn boyunca kombo Aura'sını 1.5 ile çarpar. `PF_Pickup_ZincirliKama` (`ChainSicklePickup`): Zincirli Kama
+  teslimi; sahnede durduğu sürece kanca kilitlidir, alınınca açılır, duyuru ve kanca ipucu çıkar. Ekrana kısa duyuru için
+  `Core/GameMessages.Post`, hareket ipucu için `Core/GameHints.Show` (tuş ve metin; HUD'daki `HintPanel` gösterir).
+- **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, 5 `LevelCard`), `WeaponShop` (`WeaponShopView`,
+  4 `WeaponCard`; kuşanılan silahın düğmesi koyu yazılı camgöbeğidir, satın al ve kuşan düğmeleri mor), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
+  isimler prefab'daki metinlerdir), `Wallet` (`WalletLabel`, her sayfada sağ üstte). Kartlar `PF_PauseMenu`'deki kart, başlık ve düğme
+  stilinden kopyalandı. HUD'da Aura sayacının altında `StarMeter` (`HudStarMeter`) bölümün yıldız ilerlemesini gösterir.
 
 ## Editör araçları
 
@@ -286,6 +344,7 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   çizilir; ışık haritası ya da başka bir şey üretilmez. Sonrasında sahne kaydedilir.
 - Prefab'lar ve sahneler elle düzenlenir; artık kodla üretilmezler.
 - Yeni bir sahne oynanabilir olunca build profile'ın sahne listesine eklenir. `MENU_Main` listede ilk sahnedir; menüler
-  sahneleri adlarıyla yükler (`SceneFlow`).
+  sahneleri adlarıyla yükler (`SceneFlow`). Her sahne değişimi `SceneTransition` ile kısa bir mor perdeden geçer (perde
+  oyun sırasında kodla kurulur, sahnelere konmaz).
 
 Bölüm blockout'u ProBuilder ile yapılır. Kurallar ve oyuncunun ölçüleri `Docs/LEVEL_BLOCKOUT.md`'dedir.

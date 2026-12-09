@@ -1,10 +1,11 @@
-# Fever Dream: Prototip Planı (v0.2)
+# Fever Dream: Prototip Planı (v0.3)
 
 **Kanıtlanacak şey (GDD):** Parkur ve dövüş akıcı biçimde birleşiyor mu?
 
 Bu prototip çekirdek mekanikleri oynanabilir hâle getirir. v0.1 yer tutucu geometriyle başladı; v0.2'de düşmanlar,
 Katana, kontrol noktası, hedef tuvalet ve dekor için ilk sanat kiti (rüyadaki dev apartman) geldi ve bir ana menü ile
-duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_STRUCTURE.md`).
+duraklatma menüsü eklendi. v0.3'te oyun beş bölüme, yıldızlara, kalıcı bir Aura cüzdanına ve silah mağazasına
+kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_STRUCTURE.md`).
 
 ## Verilen kararlar
 
@@ -15,13 +16,18 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 | Aura | Kombo boyunca birikir, kombo bitince toplu verilir, hasar/boşluk komboyu sıfırlar. Ekranda gösterilir, harcama yok | Proje sahibi + GDD 1.4 |
 | Klasör yapısı | Tür bazlı, `_Project/` altında, önekli | Proje sahibi |
 | Alter ego | Yalnızca altyazı (metin). Tonu toplam Aura'ya göre alaycı → tedirgin → panik | GDD 1.2 + tek sayfa özet |
+| Bölümler | 5 lineer bölüm: Rüya Evi, Apartman, Ofis, Çarşı, Dev Tuvalet; sırayla açılır | GDD 1.2 + proje sahibi (v0.3) |
+| Yıldızlar | Bölümde kazanılan Aura üç eşikle 0-3 yıldıza çevrilir (GDD'deki "skor yok" kuralının yerine) | Proje sahibi (v0.3) |
+| Aura harcama | Bölüm sonunda kazanılan Aura kalıcı cüzdana eklenir; ana menüdeki mağazada harcanır (kontrol noktası dükkânı yerine) | Proje sahibi (v0.3) |
+| Silahlar | Tsunagi'nin Zincirli Kama, Orak ve Devasa Kılıç formları mağazadan alınır; bölüme kuşanılan form ile girilir | GDD (Tsunagi formları) + proje sahibi (v0.3) |
 
 ## Varsayımlar (onay bekliyor, kolayca değiştirilebilir)
 
 - **Üçüncü düşman tipi:** GDD iki tip sayıyor (alarm saatli ofis çalışanı, klozet kapaklı kalkan). Üçüncüsü palyaço
   korkusu motifinden **turta atan palyaço** (menzilli) olarak eklendi; oyuncuyu kanca ve parkurla mesafe kapatmaya zorlar.
-- **Zincirli Kama:** GDD'de Aura ile açılıyor; prototipte baştan açık ve yalnızca parkur kancası olarak çalışıyor.
-- **Tsunagi formları:** Prototipte yalnızca Katana formu dövüşüyor. Diğer formlar sonraki adım.
+- **Zincirli Kama:** GDD'de Aura ile açılıyor; prototipte Bölüm 1'de, ilk kanca noktasından önce yerden alınır (alma
+  noktası, kilit açma, kısa mesaj ve kanca ipucu). Sonraki bölümlerde kanca baştan açıktır.
+- **Tsunagi formları:** Bölüm içinde formlar arası geçiş (ve geçiş bonusu) henüz yok; oyuncu bölüme tek bir formla girer.
 - **Aura ölçümü (GDD açık sorusu):** vuruş başına puan + hamle çeşitliliği çarpanı + havada vuruş, fırlatma, bitirici,
   öldürme ve son an kaçınma bonusları. Tüm değerler `SO_Aura_Default` üzerinden ayarlanır.
 - **Kenara tutunma:** Prototipte "tutun ve otomatik tırman" (mantle). Asılı kalma ve kenarda yan yürüme sonraki adım.
@@ -62,6 +68,7 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 - Kanca: görüş alanındaki en uygun kanca noktası işaretlenir, E ile çekilir. Çekilirken başka bir noktaya bakıp
   tekrar E'ye basmak doğrudan o noktaya zincirler; başka nokta yokken E veya zıpla bırakır.
 - Ölüm ve boşluk: seviyenin altındaki ölüm alanı (y≈-15) son kontrol noktasına döndürür. Ölünce 1.2 sn kontrol yoktur.
+  Ölünce ayakta kalan düşmanlar başladıkları yere döner ve canları dolar; ölenler ölü kalır.
 
 ### Dövüş (`TsunagiWeapon`, veri `SO_Tsunagi_Katana`)
 - Yer: hafif zincir (3 vuruş). Ağır = **Fırlatma** (düşmanı havaya kaldırır). 3 hafiften sonra ağır = **Bitirici**.
@@ -71,9 +78,10 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 - Vuruş yönü her zaman oyuncudan hedefe doğrudur (kalkanın önden bloğu ve geri itme gerçek konuma göre çalışır).
 - **Kaçınma:** kısa dash, dokunulmazlık penceresi. Saldırı son anda (ilk 0.15 sn) savuşturulursa **son an kaçınma**:
   kısa ağır çekim ve Aura bonusu. Kaçınma ve hasar ayarları `SO_PlayerCombat_Default`, kamera ayarları `SO_PlayerCamera_Default`.
-- **Silah inceleme:** Y (gamepad D-pad yukarı) ile Tsunagi 2.9 sn'lik bir gösteri yapar: fırıldak gibi döner, dik
-  yakalanır, iki yüzünü gösterir, savrulup yerine oturur. Yalnızca görseldir (`WeaponInspect`; pozlar ve süreler
-  `PF_Player` içindeki `WeaponHolder` üzerindedir). Silahı tek bir bileşen (`WeaponSwingAnimator`) hareket ettirir;
+- **Silah inceleme:** Y (gamepad D-pad yukarı) ile kuşanılan silah kendine özgü bir gösteri yapar. Katana fırıldak gibi
+  döner, dik yakalanır, iki yüzünü gösterir; Devasa Kılıç göz hizasına kaldırılıp yere saplanır; Orak kendi ekseninde
+  döner; Zincirli Kama zincirinde fırıldak gibi döner. Yalnızca görseldir (`WeaponInspect`; pozlar ve süreler silahın
+  `SO_Motion_<Ad>` dosyasındadır, saldırı savuruşlarıyla birlikte). Silahı tek bir bileşen (`WeaponSwingAnimator`) hareket ettirir;
   inceleme ona yalnızca poz verir. Saldırı, kaçınma, kanca, tırmanma, hasar ve ölüm incelemeyi anında keser, ilk
   saldırı gecikmez. Oyun duraklatılmışken başlamaz; sürerken tekrar Y'ye basmak yok sayılır. Tuş basılı tutulursa
   gösteri bitince baştan başlar (Counter-Strike'taki gibi döngü); tuş bırakılınca o tur tamamlanır ve biter. Kesilen
@@ -104,6 +112,13 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 - Düşmanlar kenardan düşmez (önlerinde zemin yoksa durur). Boşluğa düşen düşman yenilmiş sayılır.
 - Düşmana özgü ayarlar (alarm saatinin sersemleme çarpanı, kalkanın kırılma süresi ve ön açısı, palyaçonun yan adım
   ve nişan öngörüsü) `EnemySettings` içindedir.
+- **Animasyonlar:** Üç düşman iskeletli modelleriyle (`SK_Enemy_...`, kaynak `Enemy_Piyade/Kalkanli/Ucan`) gelir ve
+  `Art/Animations/AC_Enemy_...` kontrolcüleriyle oynar. Yürüme/koşma (palyaçoda süzülme/uçma) gövdenin hızından
+  karışır. Saldırı klibi, vuruş anı (`EnemyFeedback.attackStrikeTime`) saldırı hazırlığının sonuna, yani hasarın
+  verildiği ana denk gelecek hızda oynar. Darbe, ölüm (palyaçoda balonun patlaması), kalkanın engellemesi ve kırılması
+  ile palyaçonun havada düşüşü kendi kliplerini oynatır. Düşman yeniden yürümeye başlayınca saldırı, darbe ve engelleme
+  klipleri yürümeye bırakır (yerde kaymasın diye). Ölüm klibi `deathHold` kadar oynar, sonra gövde küçülerek kaybolur.
+  Kontrolcüleri `EnemyFeedback` sürer; kontrolcüde olmayan parametreler atlanır.
 
 ### Alter ego (`AlterEgoCommentator`, replikler `SO_AlterEgo_Pigeon`)
 - Olaylara altyazıyla tepki: bölüm başı, küçük/büyük/dev kombo, kombo bozulması, boşluğa düşme, ölüm, son an kaçınma,
@@ -113,6 +128,9 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 ### HUD (`HudView`, `PF_HUD`)
 - Can çubuğu, nişangâh, kanca işaretçisi, kombo sayacı ve süre çubuğu, bekleyen Aura ve çarpan, toplam Aura,
   alter ego altyazısı, bölüm sonu mesajı. Kontrol listesi oyun ekranında yazmaz; menülerdedir.
+- İpucu kartı (`HintPanel`, `HudHintPanel`): üst ortada camgöbeği tuş etiketi ve tek satır metin. Bölüm 1 hareketleri
+  sırayla tanıtır: yürü, zıpla, koş, kay, duvarda koş, tırman, kombo ve fırlatma, kaçınma, kanca, duvardan sıçrama, havada
+  çakılma, silah inceleme. Kart metne göre genişler, birkaç saniye sonra yukarı kayarak kaybolur.
 - Görünüm manga/anime aksiyon stilindedir (bkz. `PROJECT_STRUCTURE.md`, "Arayüz stili"):
   - Can: atan bir kalp ve eğik çerçevede 10 bölme. Hasar alınca çubuk sarsılır, can %30'un altındayken bölmeler
     kırmızıya yanıp söner.
@@ -124,8 +142,11 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
   - Nişangâh ve kanca işaretçisi çizilmiş ikonlardır; kanca işaretçisi hedefin üstünde döner.
 - Oyun duraklayınca HUD gizlenir; menünün arkasından görünmez.
 
-### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `GamePause`, `SceneFlow`)
-- **Ana menü (`MENU_Main`):** Oyna, Kontroller, Çıkış. Arkada kitten kurulmuş bir rüya odası: ortada dev tuvalet, sağ
+### Menüler (`MainMenuView`, `PauseMenuView`, `ControlsPanel`, `CreditsPanel`, `GamePause`, `SceneFlow`, `SceneTransition`)
+- **Sahne geçişi:** her sahne değişiminde ekran 0.2 sn'de gece morusuna kararır, yeni sahne arkada yüklenir ve 0.35 sn'de
+  açılır. Perde açıkken tıklamalar alttaki menüye geçmez.
+- **Ana menü (`MENU_Main`):** Oyna, Silahlar, Kontroller, Emeği Geçenler, Çıkış. Emeği Geçenler kartı ekibi rolüne
+  göre listeler (Game Design, Developer, 3D Art). Arkada kitten kurulmuş bir rüya odası: ortada dev tuvalet, sağ
   duvarda apartman kapıları. Build listesinde ilk sahnedir.
 - **Duraklatma (`PF_PauseMenu`):** Esc / Start açar. Devam Et, Kontroller, Yeniden Başla, Ana Menü, Çıkış. Açıkken zaman
   durur (`TimeEffects` üzerinden, vuruş duraksamasıyla çakışmaz), imleç serbest kalır ve oyun girdisi yok sayılır. Devam
@@ -135,7 +156,38 @@ duraklatma menüsü eklendi. Ses yok. Yapı baştan üretim temizliğindedir (bk
 - **Bölüm sonu:** tuvalete ulaştıktan 4 sn sonra aynı menü "Bölüm tamamlandı" başlığı ve toplam Aura ile, Devam Et
   olmadan açılır. Kendi açıldığı için ilk 0.5 sn girdi almaz: o anda yapılan saldırı tıklaması bir düğmeye basmaz.
 
-## Test seviyesi: `L_Proto_Dream`
+## İlerleme (v0.3)
+
+- **Yıldızlar:** her bölümün üç Aura eşiği `SO_Level_<NN>_<Ad>` içindedir (bölüm 1: 350 / 900 / 1700, bölüm 5: 750 /
+  1800 / 3200; düşman sayısıyla büyür, oynayarak ayarlanacak). HUD'da Aura sayacının altında kazanılan yıldızlar ve bir
+  sonrakine kalan çubuk görünür.
+- **Bölüm sonu:** hedefe varınca 2.5 sn sonra sonuç ekranı açılır: Aura sayarak dolar, yıldızlar tek tek yanar, rekor
+  işaretlenir; süre, öldürme, en uzun kombo, düşüş sayısı ve cüzdana eklenen Aura yazar. Sonraki Bölüm, Tekrar, Ana Menü.
+- **Cüzdan:** her bitiriş bölümün bütün Aura'sını cüzdana ekler (tekrar oynamak hem yıldız hem para kazandırır).
+- **Mağaza (ana menü > Silahlar):** Katana (baştan), Zincirli Kama 1200, Orak 2800, Devasa Kılıç 5000 Aura. Alınan silah
+  kuşanılır; sahip olunanlar arasında geçiş ücretsizdir.
+
+| Form | Karakter |
+| --- | --- |
+| Katana | Dengeli: 3'lü hafif zincir, fırlatma, bitirici, 3'lü hava zinciri |
+| Zincirli Kama | 4.3-5.2 m menzil, hızlı 4'lü zincir, güçlü havalandırma; vuruş başına az hasar ve Aura |
+| Orak | Geniş biçmeler grupları yakalar, 4'lü hava zinciri en çok Aura'yı verir |
+| Devasa Kılıç | Yavaş, 2 vuruştan sonra bitirici; vuruş başına çok hasar ve Aura, 5.5 m'lik çakılma |
+
+- **Enerji içeceği:** canın %40'ı ve 12 sn boyunca kombo Aura'sı x1.5.
+- **Kapılar:** turnike, güvenlik bariyeri ve Aura asansörü arenanın son düşmanı düşünce açılır.
+
+## Bölümler
+
+| # | Sahne | Akış | Düşman |
+| --- | --- | --- | --- |
+| 1 | `L_01_DreamHome` | Aşağıdaki test seviyesi | 9 |
+| 2 | `L_02_Apartment` | Lobi → 7 m baca, kayma, sol duvar koşusu → çamaşırhane arenası → ışık kuyusunda iki kanca → çıkıntılar → çatı salonu arenası → Aura asansörü | 11 |
+| 3 | `L_03_Office` | Lobi arenası, turnike → dosya dolabı merdiveni → kablo kanalında iki kanca → toplantı odası camında duvar koşusu, kayma → açık ofis arenası, turnike → personel tuvaleti | 11 |
+| 4 | `L_04_Downtown` | Vitrinli cadde → reyonlarda çift duvar koşusu → market arenası, güvenlik bariyeri → yürüyen merdiven → hastane yatağı adaları → koğuş arenası, bariyer → müşteri tuvaleti | 14 |
+| 5 | `L_05_GiantToilet` | Fayanslı giriş → dev rulolar altında üç kanca → lavabo meydanı arenası → 8 m boru bacası, duvar koşusu → büyük banyo (son dövüş), bariyer → dev tuvalet | 17 |
+
+## Test seviyesi: `L_01_DreamHome`
 
 Tek seviye, her mekaniği sırayla öğretir. v0.2'de rüyadaki dev bir apartmana dönüştü: oyuncu fare boyunda, eşyalar
 4-5 kat büyük. Seviye artık elle düzenlenir (kodla üretilmez).
@@ -144,7 +196,7 @@ Tek seviye, her mekaniği sırayla öğretir. v0.2'de rüyadaki dev bir apartman
 2. **Parkur 1:** kanepe engelinin altından kayma → boşluk üstünde sağ duvarda koşma → 2.2 m'lik kenara tırmanma.
 3. **Arena A (mutfak ve çamaşır köşesi):** 3 alarm saatli ofis çalışanı + 1 klozet kapaklı kalkan. Tezgâh, çamaşır
    makineleri, buzdolabı.
-4. **Parkur 2:** çamaşır ipleri altındaki boşlukta iki kanca noktası → iniş platformu → duvardan sıçrama bacası ve
+4. **Parkur 2:** Arena A çıkışındaki köprüde Zincirli Kama yerden alınır ve kanca açılır; çamaşır ipleri altındaki boşlukta iki kanca noktası → iniş platformu → duvardan sıçrama bacası ve
    tırmanma. Arena B, platformdan 6 m yukarıdadır: arka duvardan tek sıçrama yetmez, en az bir yan duvar sıçraması gerekir.
 5. **Arena B (oturma odası):** 2 ofis çalışanı, 1 kalkan, çamaşır makinelerinin üstünde 2 palyaço; dev kanepe, posta
    kutuları; arenanın üstünde kanca noktası.
@@ -153,7 +205,8 @@ Tek seviye, her mekaniği sırayla öğretir. v0.2'de rüyadaki dev bir apartman
 7. **Banyo (yeni):** ışıklı banyo kapısı, ayna, duş perdesi ve hedef: rüyadaki dev tuvalet. Bölüm sonu mesajı, toplam
    Aura ve bölüm sonu menüsü.
 
-Her parkur bölümünden sonra kontrol noktası var; boşluğa düşen oyuncu son kontrol noktasına döner.
+Her parkur bölümünden sonra kontrol noktası var; boşluğa düşen oyuncu son kontrol noktasına döner. Hareketler ilk
+gerektikleri yerden hemen önce ekranın üstündeki ipucu kartıyla tanıtılır (`TutorialHints`, 11 ipucu ve kama alma anı).
 
 Görsel: rüya gecesi. Odaların tavanı yoktur; üstte yıldızlı mor gökyüzü, pembe ufuk ve hilal ay görünür (ay ana ışığın
 yönündedir). Zemin dama desenli, duvarlar çizgili duvar kâğıdı, duvar koşusu yüzeyleri parlayan camgöbeği çizgilidir.
@@ -170,8 +223,8 @@ Havada ışık zerrecikleri süzülür. Ayrıntılar `Docs/PROJECT_STRUCTURE.md`
 
 ## Kapsam dışı (sonraki adımlar)
 
-Tsunagi'nin diğer formları ve form geçiş bonusu (modelleri `Art/Models/Weapons/` altında hazır), Aura harcama (kontrol
-noktası dükkânı), düşman animasyonları (modeller parçalı ve iskelet hiyerarşili, animasyon eklenebilir), ses ve
+Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack ve alter
+ego modelleri (`Char_Jack` ve `Char_AlterEgo` dosyalarında iskelet ve animasyon yok), ses ve
 seslendirme, ayarlar menüsü, kaydetme, tuvalet arayışının hikâye akışı.
 
 ## Test durumu (v0.1)
@@ -231,7 +284,7 @@ Play modunda doğrulananlar:
 - Oyun duraklayınca HUD gizleniyor; can çubuğu %25'te 2.5 bölme gösterip yanıp sönüyor.
 - Rüya gecesi görseli gerçek oyun ekranından alınan görüntülerle kontrol edildi: yatak odası, duvar koşusu, iki arena,
   merdiven holü, banyo, ana menü. Ay ana ışığın yönünde duruyor, gölgeler ona uyuyor.
-- Banyo aynası rüya gökyüzünü yansıtıyor (ortam yansıması `T_Env_L_Proto_Dream`).
+- Banyo aynası rüya gökyüzünü yansıtıyor (ortam yansıması `T_Env_L_01_DreamHome`).
 - Zerrecikler: ışınlanma ve yeniden doğmadan sonra bulut yeni yerde hemen doluyor; parçacık sayısı sınırın altında
   kalıyor (yaklaşık 2700 / 3300).
 - Kontroller kartındaki ekran tonu kartın içinde kesiliyor; keskin kenar kalmadı.
@@ -256,3 +309,9 @@ tetiklenerek denendi), yeni ışıkta dövüşün okunabilirliği (düşmanları
 - [ ] Kombo bitince Aura toplu ekleniyor, hasar alınca kombo bozuluyor.
 - [ ] Alter ego olaylara tepki veriyor, Aura arttıkça tonu değişiyor.
 - [ ] Tuvalete ulaşınca bölüm sonu mesajı çıkıyor.
+- [ ] Sonuç ekranı yıldızları, rekoru ve cüzdana eklenen Aura'yı doğru gösteriyor; Sonraki Bölüm bir sonraki sahneyi açıyor.
+- [ ] Ana menüde bitirilen bölümün yıldızları görünüyor, sonraki bölüm açılıyor.
+- [ ] Mağazada yeterli Aura ile silah alınıyor ve kuşanılıyor; bölümde o silahla dövüşülüyor.
+- [ ] Turnike, bariyer ve asansör arena temizlenince açılıyor.
+- [ ] Enerji içeceği canı dolduruyor ve Aura çarpanını gösteriyor.
+- [ ] Bölüm 2-5 baştan sona oynanabiliyor.

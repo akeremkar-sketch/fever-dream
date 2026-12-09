@@ -6,10 +6,10 @@ kurallar ve oyuncunun gerçek ölçüleri var.
 
 ## Başlamadan önce
 
-- **Kendi bölümünü kendi sahnende yap.** `L_Proto_Dream` örnek ve test seviyesidir; ölçüler için açıp bakabilirsin.
+- **Kendi bölümünü kendi sahnende yap.** `L_01_DreamHome` örnek ve test seviyesidir; ölçüler için açıp bakabilirsin.
 - Yeni bölüm `Assets/_Project/Scenes/Levels/` altında `L_<BolumAdi>` sahnesidir (PascalCase, boşluksuz, Türkçe
   karaktersiz; ör. `L_Dream_Kitchen`). Denemeler `Scenes/Sandbox/` altında `SB_<Ad>` olur; bunlar build'e girmez.
-- En hızlı başlangıç: Project penceresinde `L_Proto_Dream`'i seç, **Ctrl+D** ile çoğalt ve yeniden adlandır (F2).
+- En hızlı başlangıç: Project penceresinde `L_01_DreamHome`'i seç, **Ctrl+D** ile çoğalt ve yeniden adlandır (F2).
   Işık, sis, oyuncu, alter ego, HUD, duraklatma menüsü ve EventSystem hazır gelir. Boş bir sahneden başlarsan bunları
   da ekle: menüler `PF_PauseMenu` ve tıklanabilmesi için bir `EventSystem` ister. Sonra:
   - `--- ENVIRONMENT ---` ve `--- ENEMIES ---` altını kendi bölümüne göre değiştir.
@@ -48,7 +48,7 @@ kurallar ve oyuncunun gerçek ölçüleri var.
 | `M_Proto_SlideUnder` (turuncu) | Altından kayılacak engel |
 
 - Blockout oynanır hale gelince zemin, duvar ve duvar koşusu yüzeyleri `Art/Materials/World/` altındaki
-  `M_World_Floor`, `M_World_Wall` ve `M_World_WallRun` ile değiştirilir (`L_Proto_Dream` böyledir; istersen baştan
+  `M_World_Floor`, `M_World_Wall` ve `M_World_WallRun` ile değiştirilir (`L_01_DreamHome` böyledir; istersen baştan
   bunlarla da çalışabilirsin). Desenleri dünya konumundan hesaplanır: UV açmak gerekmez, şekli ölçeklemek deseni
   bozmaz. Parlayan camgöbeği çizgiler "bu duvarda koşulur" demektir. Sarı ve turuncu işaretler `M_Proto_` olarak kalır.
 - Ayı (`--- SETUP ---/Light_Moon`) döndürürsen veya gökyüzünü değiştirirsen **Fever Dream > Setup > Bake Sky
@@ -83,13 +83,13 @@ boşluğun yalnızca duvar koşusu veya kancayla geçilmesini istiyorsan onu bun
 - Kenarın ön yüzü dik ve dolu olmalı: tırmanma yüzü ayakların ~0.7 m üstünde arar. Havada duran ince platformlara
   tırmanmak zordur (1 m kalınlıkta iyi çalışır), ~0.2 m'den incelere hiç tırmanılamaz, üstlerine ancak zıplayıp inilir.
 - Kenarın üstünde en az 1 m derinlik ve ~1.9 m boş yükseklik olmalı.
-- Örnek: `L_Proto_Dream`'deki 2.2 m'lik `Ledge_Step_01`.
+- Örnek: `L_01_DreamHome`'deki 2.2 m'lik `Ledge_Step_01`.
 
 ### Kayma ve alçak geçitler
 
 - Koşarken (en az 7.5 m/s) Ctrl veya C **basılı tutularak** kayılır: en fazla ~1.1 sn'de ~10 m. Tuş erken bırakılırsa
   kayma ~3.5 m'de biter.
-- Altından kayılacak engelin alt kenarı yerden 1.1-1.7 m yukarıda olsun; ayakta geçilemez. Örnek: `L_Proto_Dream`'deki
+- Altından kayılacak engelin alt kenarı yerden 1.1-1.7 m yukarıda olsun; ayakta geçilemez. Örnek: `L_01_DreamHome`'deki
   kanepe, 1.1 m.
 - Alçak geçidi 8 m'den uzun yapma: kayma bitince oyuncu kalanını çömelerek, yavaş yürür.
 - Alçak geçidin zemini düz olsun: çömelmiş ve kayan oyuncu 5 cm'den yüksek eşiği aşamaz
@@ -118,7 +118,7 @@ boşluğun yalnızca duvar koşusu veya kancayla geçilmesini istiyorsan onu bun
 - Baca: karşılıklı iki duvar arasında sırayla sıçrayarak tırmanılır. İç genişlik 3-4 m olsun. 5-6 m'de yalnızca
   duvara varmadan basılan sıçramalarla yükselinir, zordur. Genişlik tırmanmayı engellemez: karşı duvara dönüp ileri
   basan oyuncu 7 m'lik bacayı da çıkar. Tırmanılmasını istemediğin yerde karşılıklı dik duvar bırakma.
-- Örnek: `L_Proto_Dream` bacası, 4 m genişlik, 6 m tırmanış.
+- Örnek: `L_01_DreamHome` bacası, 4 m genişlik, 6 m tırmanış.
 
 ### Kanca (Zincirli Kama)
 
@@ -147,6 +147,20 @@ altındadır.
 - **`PF_Goal_DreamToilet`**: bölüm sonu. Tuvaletin kendisi katıdır; 3.6×3×2.6 m'lik tetikleyici tuvaletin önündedir
   (modelin -Z tarafı). Prefab'ı tuvaletin önü oyuncunun geldiği yöne bakacak şekilde döndür.
 
+- **`LevelSession`** ve **`PF_LevelResults`**: her bölümde bir tane; ayrıntılar `Docs/PROJECT_STRUCTURE.md` > "İlerleme,
+  bölümler ve silahlar".
+- **`PF_Gate_Turnstile`** (20.6 m geniş, üç şerit) ve **`PF_Gate_SecurityBarrier`** (14.9 m geniş): arenanın çıkışına konur,
+  `ArenaGate` > `Arena` alanına o arena bağlanır. Arenanın kalan genişliğini yanlardan duvarla kapat; geçidin direkleri
+  12 m yükseğe kadar katıdır.
+- **`PF_Goal_AuraElevator`**: bölüm sonu asansörü; kapılar bağlı arena temizlenince açılır. Ön yüzü -Z'dedir, kabin +Z'ye
+  uzanır (18 m geniş, 8.4 m derin).
+- **`PF_Pickup_EnergyDrink`**: zor bir arenanın girişine veya ortasına bir tane koy; büyük arenalara iki.
+- **`PF_Pickup_ZincirliKama`**: yalnızca Zincirli Kama'yı teslim eden bölüme (Bölüm 1), ilk kanca noktasından önce konur.
+  Sahnede olduğu sürece kanca kilitlidir. Diğer bölümlere konmaz; orada kanca baştan açıktır.
+- **İpuçları (`TutorialHints` alt grubu):** her biri tetikleyici bir `BoxCollider` ve `TutorialHint` taşıyan boş nesnedir
+  (`Hint_<Sıra>_<Hareket>`). Oyuncu kutuya ilk girişinde HUD'un üstünde tuş ve kısa metin çıkar; başlangıç kutusu oyuncu
+  içinde doğsa da çalışır. Kutuyu hareketin gerektiği engelden birkaç metre önce, geçidi tam kaplayacak boyda koy.
+
 ## Düşman arenaları
 
 - Her arena `--- ENEMIES ---` altında `Arena_<Harf>` grubudur: transform sıfırda, katman `Ignore Raycast`, üstünde
@@ -157,6 +171,8 @@ altındadır.
   4 m'den fazla ya da o düşmandan yatayda 22 m'den (palyaço 26 m) fazla uzaklaşınca bırakırlar. Aynı anda en fazla
   2 düşman saldırır. Saldırgan sınırı ve 4 m payı `EnemyArena` üzerinden, algılama mesafesi `Data/Enemies/` altındaki
   dosyalardan ayarlanır.
+- Kalıcılık: ölen düşman ölü kalır. Oyuncu ölünce ayakta kalan her düşman başladığı yere döner ve canı dolar (boşluğa
+  düşmek bunu yapmaz).
 - Düşmanlar yol bulma kullanmaz: oyuncuya düz yürür ve ~1 m'den derin düşüşlerin kenarında durur. Arenanın ortasını
   açık bırak, büyük engelleri kenarlara koy. Basamak çıkmaları da muhtemelen takılır (oyunda denenmedi): arena zeminini
   tek seviyede tut, gerekirse rampa kullan.
@@ -197,6 +213,26 @@ oyuncu yanlarında fare boyunda kalır. Çarpıştırıcıları hazırdır ve `E
 
 `PF_Prop_BathroomMirror`, `PF_Prop_CurtainRail` ve `PF_Prop_Clothesline` yalnızca görseldir, çarpıştırıcıları yoktur.
 Perde ve çamaşır ipinin pivotu tepededir; asıldıkları yükseklikten aşağı sarkarlar.
+
+## Bölüm 2-5 kiti
+
+| Prefab | Üst yüzey / ölçü | Not |
+| --- | --- | --- |
+| `PF_Prop_FilingCabinets` | 3.8, 5.5, 7.1, 8.8, 10.6 m basamaklar | Merdiven gibi tırmanılır; ilk basamağın önüne 2 m'lik bir çıkıntı koy |
+| `PF_Prop_OfficeDesk` | Masa 3.8 m, monitörler 6 m | Siper ve platform |
+| `PF_Prop_Copier` | 5.8 m | Üstüne palyaço konur (palyaço y = zemin + 5.8) |
+| `PF_Prop_GlassMeetingWall` | Cam 17.6×13.5 m | Duvar koşusu yüzeyi; arkasındaki oda süs |
+| `PF_Prop_MarketShelf` | 19 m uzun, 10.7 m yüksek | Duvar koşusu yüzeyi (3 m aşağı gömülü kullanıldı) |
+| `PF_Prop_EscalatorRail` | 32°'lik rampa, 14.6 m yükselir | Yürünerek çıkılır; alt sahanlık 0.6 m, modeli 0.5 m göm |
+| `PF_Prop_HospitalBed` | Yatak 3.5 m, başlık 5 m | Adalar üzerinde 3.4 m'lik boşluklarla atlanır |
+| `PF_Prop_Sink` | Tezgâh 4.3 m | Üstüne palyaço konur |
+| `PF_Prop_TileWall`, `PF_Prop_HospitalWall`, `PF_Prop_ToiletMirror` | 12-14 m'lik paneller | Duvar kaplaması (önleri -Z) |
+| `PF_Prop_ShopWindow` | 17 m vitrin | Yan duvar yerine; önü -Z |
+| `PF_Prop_GiantTPRoll`, `PF_Prop_CableTray`, `PF_Prop_WaterPipes` | | Süs; kanca noktaları ayrı `PF_GrapplePoint` olarak konur |
+
+Bu bölümlerde botla (sanal klavye) denenip geçilen geçişler: 7 m ve 8 m'lik bacalar, karşılıklı iki reyon arasında
+duvar değiştiren çift duvar koşusu (birinci duvarın sonuna ~4-7 m kala zıpla ve karşı tarafa yönel), üç kanca
+noktalı zincir (aralar 10 m, her biri 1.5 m yükselir), dosya dolabı merdiveni, yürüyen merdiven, yatak adaları.
 
 ## Deneme ve teslim
 

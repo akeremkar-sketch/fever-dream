@@ -23,6 +23,8 @@ namespace FeverDream.Player
         /// <summary>Raised the moment the player dies or falls, before the respawn.</summary>
         public event Action<RespawnReason> Downed;
         public event Action<RespawnReason> Respawned;
+        /// <summary>Raised after any player respawn, for systems that do not hold the player (enemies reset on it).</summary>
+        public static event Action<RespawnReason> AnyRespawned;
         public event Action<Checkpoint> CheckpointReached;
 
         public Checkpoint CurrentCheckpoint { get; private set; }
@@ -96,6 +98,13 @@ namespace FeverDream.Player
             context.Input.enabled = true;
             respawning = false;
             Respawned?.Invoke(reason);
+            AnyRespawned?.Invoke(reason);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            AnyRespawned = null;
         }
     }
 }

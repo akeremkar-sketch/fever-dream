@@ -44,6 +44,8 @@ namespace FeverDream.Enemies
         private bool holdsAttackSlot;
         private Quaternion desiredRotation;
         private EnemyArena arena;
+        private Vector3 homePosition;
+        private Quaternion homeRotation;
 
         public static event Action<EnemyBase> AnyKilled;
 
@@ -57,6 +59,7 @@ namespace FeverDream.Enemies
         protected Vector3 MoveIntent { get; set; }
         protected float NextAttackTime { get; set; }
         protected State CurrentState => state;
+        protected EnemyFeedback Feedback => feedback;
         protected LayerMask EnvironmentMask => environmentMask;
 
         protected virtual void Awake()
@@ -79,6 +82,9 @@ namespace FeverDream.Enemies
                 feedback = GetComponent<EnemyFeedback>();
             }
             desiredRotation = transform.rotation;
+            homePosition = transform.position;
+            homeRotation = transform.rotation;
+            PlayerRespawner.AnyRespawned += HandlePlayerRespawned;
             NextAttackTime = Time.time + UnityEngine.Random.Range(0.3f, 1.2f);
         }
 
@@ -154,6 +160,7 @@ namespace FeverDream.Enemies
             if (feedback != null)
             {
                 feedback.SetTelegraph(state == State.Windup);
+                feedback.SetAirborne(state == State.Airborne);
             }
         }
 
@@ -302,6 +309,10 @@ namespace FeverDream.Enemies
             }
             MoveIntent = Vector3.zero;
             SetState(State.Windup);
+            if (feedback != null)
+            {
+                feedback.PlayAttack(settings.attackWindup);
+            }
             return true;
         }
 
@@ -425,7 +436,7 @@ namespace FeverDream.Enemies
                 feedback.PlayDeath();
             }
             AnyKilled?.Invoke(this);
-            Destroy(gameObject, 0.6f);
+            Destroy(gameObject, feedback != null ? feedback.DeathSeconds + 0.15f : 0.6f);
         }
 
         private bool HasGroundAhead(Vector3 direction)
@@ -473,7 +484,34 @@ namespace FeverDream.Enemies
 
         protected virtual void OnDestroy()
         {
+            PlayerRespawner.AnyRespawned -= HandlePlayerRespawned;
             ReleaseAttackSlot();
+        }
+
+        /// <summary>
+        /// Persistence rule: the dead stay dead, but when the player dies every enemy still standing goes back to where it
+        /// started with full health, so a retry never meets a half-beaten arena.
+        /// </summary>
+        private void HandlePlayerRespawned(RespawnReason reason)
+        {
+            if (reason != RespawnReason.Died || state == State.Dead)
+            {
+                return;
+            }
+            Health.Restore();
+            Body.linearVelocity = Vector3.zero;
+            Body.position = homePosition;
+            Body.rotation = homeRotation;
+            transform.SetPositionAndRotation(homePosition, homeRotation);
+            desiredRotation = homeRotation;
+            MoveIntent = Vector3.zero;
+            NextAttackTime = Time.time + UnityEngine.Random.Range(0.3f, 1.2f);
+            SetState(State.Idle);
+            if (feedback != null)
+            {
+                feedback.SetTelegraph(false);
+                feedback.SetAirborne(false);
+            }
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

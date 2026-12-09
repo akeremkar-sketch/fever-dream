@@ -164,6 +164,8 @@ MonoBehaviour:
     cameraShake: 1.4
     auraValue: 15
   slamDiveSpeed: 22
+  motion: {fileID: 11400000, guid: e641313726f2750498abee416f5bba48, type: 2}
   hitStopTimeScale: 0.05
+  cameraShakeDuration: 0.12
   lungeDuration: 0.08
   inputBufferTime: 0.25

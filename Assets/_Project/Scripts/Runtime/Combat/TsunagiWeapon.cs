@@ -57,6 +57,35 @@ namespace FeverDream.Combat
         public TsunagiFormData Form => form;
         public bool IsAttacking => phase != Phase.Idle;
 
+        /// <summary>Raised after <see cref="Equip"/> changed the form.</summary>
+        public event Action<TsunagiFormData> FormChanged;
+
+        /// <summary>
+        /// Switches to another Tsunagi form, and to its first-person view when one is given. Any running chain ends.
+        /// </summary>
+        public void Equip(TsunagiFormData newForm, GameObject viewPrefab)
+        {
+            if (newForm == null)
+            {
+                return;
+            }
+            form = newForm;
+            phase = Phase.Idle;
+            buffered = AttackInput.None;
+            groundIndex = 0;
+            airIndex = 0;
+            lightHitsInChain = 0;
+            if (viewPrefab != null)
+            {
+                var view = GetComponentInChildren<WeaponSwingAnimator>(true);
+                if (view != null)
+                {
+                    view.ReplaceView(viewPrefab);
+                }
+            }
+            FormChanged?.Invoke(form);
+        }
+
         private void Awake()
         {
             context = GetComponent<PlayerContext>();

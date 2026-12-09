@@ -25,6 +25,9 @@ namespace FeverDream.Aura
         private AuraWallet wallet;
         private float lastActivityTime;
         private int perfectDodges;
+        private float boost = 1f;
+        private float boostEndTime;
+        private bool levelOver;
 
         /// <summary>Hits or pending points changed.</summary>
         public event Action Changed;
@@ -41,6 +44,31 @@ namespace FeverDream.Aura
         public bool QualifiesForPayout => Hits >= settings.minHitsToAward || perfectDodges > 0;
         public float Multiplier => Mathf.Min(settings.maxMultiplier, 1f + settings.varietyPerUniqueMove * Mathf.Max(0, uniqueMoves.Count - 1));
         public int PendingAward => Mathf.RoundToInt(PendingPoints * Multiplier);
+        /// <summary>
+        /// Temporary Aura multiplier (energy drink), 1 when none runs. Applied to each hit's points as they land, so a
+        /// combo keeps what it earned while the boost ran; the variety multiplier comes on top at payout.
+        /// </summary>
+        public float Boost => Time.time < boostEndTime ? boost : 1f;
+        public float BoostTimeLeft => Mathf.Max(0f, boostEndTime - Time.time);
+
+        /// <summary>
+        /// Multiplies the Aura of hits for a while. A stronger boost replaces the running one; an equal one extends it;
+        /// a weaker one is ignored while a stronger one runs.
+        /// </summary>
+        public void AddAuraBoost(float multiplier, float seconds)
+        {
+            float current = Boost;
+            if (multiplier > current)
+            {
+                boost = multiplier;
+                boostEndTime = Time.time + seconds;
+            }
+            else if (Mathf.Approximately(multiplier, current))
+            {
+                boostEndTime = Mathf.Max(boostEndTime, Time.time + seconds);
+            }
+            Changed?.Invoke();
+        }
         public float TimeLeftNormalized => IsActive ? Mathf.Clamp01(1f - (Time.time - lastActivityTime) / settings.comboTimeout) : 0f;
 
         private void Awake()
@@ -80,6 +108,10 @@ namespace FeverDream.Aura
 
         public void RegisterHit(ComboMove move, AttackFlags flags, bool killed)
         {
+            if (levelOver)
+            {
+                return;
+            }
             float points = move.auraValue
                 + Bonus(flags, AttackFlags.Aerial, settings.aerialHitBonus)
                 + Bonus(flags, AttackFlags.Launcher, settings.launcherBonus)
@@ -89,16 +121,20 @@ namespace FeverDream.Aura
 
             Hits++;
             uniqueMoves.Add(move.id);
-            PendingPoints += points;
+            PendingPoints += points * Boost;
             lastActivityTime = Time.time;
             Changed?.Invoke();
         }
 
         public void RegisterPerfectDodge()
         {
+            if (levelOver)
+            {
+                return;
+            }
             perfectDodges++;
             uniqueMoves.Add(PerfectDodgeId);
-            PendingPoints += settings.perfectDodgeBonus;
+            PendingPoints += settings.perfectDodgeBonus * Boost;
             lastActivityTime = Time.time;
             Changed?.Invoke();
         }
@@ -134,13 +170,17 @@ namespace FeverDream.Aura
             uniqueMoves.Clear();
         }
 
-        /// <summary>Reaching the goal pays out the running combo right away, so the level total is final.</summary>
+        /// <summary>
+        /// Reaching the goal pays out the running combo right away and stops new Aura, so the level total is final: the
+        /// HUD, the results screen and the bank all show the same number.
+        /// </summary>
         private void HandleLevelGoal(LevelGoal goal)
         {
             if (IsActive)
             {
                 End();
             }
+            levelOver = true;
         }
 
         /// <summary>Knocking an enemy into the void during a combo is a kill too (sword kills are counted in RegisterHit).</summary>
@@ -148,7 +188,7 @@ namespace FeverDream.Aura
         {
             if (enemy.DiedInVoid && IsActive)
             {
-                PendingPoints += settings.killBonus;
+                PendingPoints += settings.killBonus * Boost;
                 lastActivityTime = Time.time;
                 Changed?.Invoke();
             }

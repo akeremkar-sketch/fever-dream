@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace FeverDream.UI
 {
     /// <summary>
-    /// In-game menu. Pause (Esc / Start) opens it as the pause menu; a while after the level goal is reached it opens as the
-    /// end-of-level menu, without Resume. The control list is a page of this menu: the Controls button shows it and F1
-    /// opens the menu straight on it. The game stays paused while the menu is open.
+    /// In-game pause menu (Esc / Start). The control list is a page of this menu: the Controls button shows it and F1
+    /// opens the menu straight on it. The game stays paused while the menu is open. Once the level goal is reached the
+    /// menu no longer opens: <see cref="LevelResultsView"/> takes over.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PauseMenuView : MonoBehaviour, ICancelHandler
@@ -32,18 +32,8 @@ namespace FeverDream.UI
         [SerializeField] private string mainMenuScene = "MENU_Main";
         [SerializeField] private string pausedTitle = "DURAKLATILDI";
         [SerializeField] private string pausedSubtitle = "RÜYA BEKLİYOR. MESANEN BEKLEMİYOR.";
-        [SerializeField] private string levelCompleteTitle = "BÖLÜM TAMAMLANDI";
-        [Tooltip("{0} is the player's total Aura. The HUD is hidden behind the menu, so the total is repeated here.")]
-        [SerializeField] private string levelCompleteSubtitle = "TOPLAM AURA: {0}";
-        [Tooltip("Real-time seconds between reaching the goal and the end-of-level menu, so the alter ego's line can play.")]
-        [SerializeField, Min(0f)] private float levelCompleteDelay = 4f;
-        [Tooltip("Real-time seconds the end-of-level menu ignores input after it opens by itself. The player may still be "
-            + "attacking or jumping at that moment, and the freed cursor appears on top of a button.")]
-        [SerializeField, Min(0f)] private float autoOpenInputDelay = 0.5f;
 
         private bool levelComplete;
-        private float levelCompleteMenuTime = -1f;
-        private float inputEnableTime = -1f;
         /// <summary>The menu was opened with F1, so leaving the control list goes straight back to the game.</summary>
         private bool openedOnControls;
         /// <summary>Esc is both the game's Pause and the UI's Cancel; only the first of the two acts in a frame.</summary>
@@ -79,26 +69,6 @@ namespace FeverDream.UI
 
         private void Update()
         {
-            if (inputEnableTime >= 0f && Time.unscaledTime >= inputEnableTime)
-            {
-                SetInputEnabled(true);
-                SelectDefault();
-            }
-
-            if (levelCompleteMenuTime >= 0f && Time.unscaledTime >= levelCompleteMenuTime)
-            {
-                levelCompleteMenuTime = -1f;
-                // The player may have opened the menu already during the delay; then it is left as it is.
-                if (!IsOpen)
-                {
-                    Open();
-                    SetInputEnabled(false);
-                    Select(null);
-                    inputEnableTime = Time.unscaledTime + autoOpenInputDelay;
-                }
-                return;
-            }
-
             var player = PlayerContext.Current;
             if (player == null)
             {
@@ -123,13 +93,7 @@ namespace FeverDream.UI
             }
         }
 
-        public void Resume()
-        {
-            if (!levelComplete)
-            {
-                Close();
-            }
-        }
+        public void Resume() => Close();
 
         private void HandleBack(bool mayOpen)
         {
@@ -141,7 +105,7 @@ namespace FeverDream.UI
 
             if (!IsOpen)
             {
-                if (mayOpen)
+                if (mayOpen && !levelComplete)
                 {
                     Open();
                 }
@@ -160,6 +124,10 @@ namespace FeverDream.UI
         {
             if (!IsOpen)
             {
+                if (levelComplete)
+                {
+                    return;
+                }
                 Open();
                 openedOnControls = true;
                 ShowControls(true);
@@ -176,12 +144,8 @@ namespace FeverDream.UI
 
         private void Open()
         {
-            // Opened by hand during the end-of-level delay: the timer must not open it a second time.
-            levelCompleteMenuTime = -1f;
-            titleText.text = levelComplete ? levelCompleteTitle : pausedTitle;
-            var player = PlayerContext.Current;
-            subtitleText.text = levelComplete && player != null ? string.Format(levelCompleteSubtitle, player.Wallet.Total) : pausedSubtitle;
-            resumeButton.gameObject.SetActive(!levelComplete);
+            titleText.text = pausedTitle;
+            subtitleText.text = pausedSubtitle;
             panel.SetActive(true);
             SetInputEnabled(true);
             openedOnControls = false;
@@ -199,7 +163,7 @@ namespace FeverDream.UI
 
         private void CloseControls()
         {
-            if (openedOnControls && !levelComplete)
+            if (openedOnControls)
             {
                 Close();
             }
@@ -222,9 +186,7 @@ namespace FeverDream.UI
             GamePause.SetPaused(false);
         }
 
-        private Button DefaultButton => levelComplete ? restartButton : resumeButton;
-
-        private void SelectDefault() => Select(controls.IsShown ? controls.BackButton : DefaultButton);
+        private Button DefaultButton => resumeButton;
 
         /// <summary>A selected button lets a gamepad or the arrow keys drive the menu.</summary>
         private static void Select(Button button)
@@ -239,13 +201,22 @@ namespace FeverDream.UI
         {
             panelGroup.interactable = on;
             panelGroup.blocksRaycasts = on;
-            inputEnableTime = -1f;
         }
 
+        /// <summary>The level is over: the results screen owns the pause from here, and an open pause menu closes.</summary>
         private void HandleLevelGoal(LevelGoal goal)
         {
+            // Without a level session (a test scene) nothing else opens at the goal: the pause menu stays available.
+            var session = FeverDream.Progression.LevelSession.Current;
+            if (session == null || session.Level == null)
+            {
+                return;
+            }
             levelComplete = true;
-            levelCompleteMenuTime = Time.unscaledTime + levelCompleteDelay;
+            if (IsOpen)
+            {
+                Close();
+            }
         }
     }
 }

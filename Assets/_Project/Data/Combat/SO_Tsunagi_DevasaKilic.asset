@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2475f95c3041e9449640af31f960a18, type: 3}
+  m_Name: SO_Tsunagi_DevasaKilic
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Combat.TsunagiFormData
+  formName: "Devasa K\u0131l\u0131\xE7"
+  groundChain:
+  - id: kilic_cleave_1
+    displayName: Yarma
+    swing: 0
+    flags: 0
+    damage: 26
+    knockback: 7
+    launchForce: 0
+    startup: 0.2
+    recovery: 0.38
+    chainWindow: 0.55
+    range: 3.5
+    radius: 1.3
+    lunge: 0.6
+    hitStop: 0.09
+    cameraShake: 1.3
+    auraValue: 22
+  - id: kilic_cleave_2
+    displayName: "Da\u011F Yaran"
+    swing: 2
+    flags: 0
+    damage: 30
+    knockback: 8
+    launchForce: 0
+    startup: 0.24
+    recovery: 0.42
+    chainWindow: 0.55
+    range: 3.6
+    radius: 1.3
+    lunge: 0.7
+    hitStop: 0.1
+    cameraShake: 1.5
+    auraValue: 25
+  launcher:
+    id: kilic_launcher
+    displayName: "G\xF6k Par\xE7alayan"
+    swing: 3
+    flags: 3
+    damage: 24
+    knockback: 0.5
+    launchForce: 14.5
+    startup: 0.22
+    recovery: 0.4
+    chainWindow: 0.55
+    range: 3.3
+    radius: 1.4
+    lunge: 0.4
+    hitStop: 0.11
+    cameraShake: 1.6
+    auraValue: 22
+  finisher:
+    id: kilic_finisher
+    displayName: "K\u0131yamet Kesi\u011Fi"
+    swing: 6
+    flags: 9
+    damage: 70
+    knockback: 16
+    launchForce: 0
+    startup: 0.3
+    recovery: 0.6
+    chainWindow: 0.3
+    range: 3.8
+    radius: 3
+    lunge: 0.9
+    hitStop: 0.2
+    cameraShake: 2.4
+    auraValue: 50
+  finisherAfterLightHits: 2
+  airChain:
+  - id: kilic_air_1
+    displayName: "Hava Yarmas\u0131"
+    swing: 0
+    flags: 0
+    damage: 22
+    knockback: 2
+    launchForce: 0
+    startup: 0.16
+    recovery: 0.3
+    chainWindow: 0.5
+    range: 3.4
+    radius: 1.4
+    lunge: 0
+    hitStop: 0.09
+    cameraShake: 1.2
+    auraValue: 22
+  - id: kilic_air_2
+    displayName: "G\xF6k Yarmas\u0131"
+    swing: 2
+    flags: 0
+    damage: 28
+    knockback: 6
+    launchForce: 0
+    startup: 0.2
+    recovery: 0.36
+    chainWindow: 0.5
+    range: 3.4
+    radius: 1.4
+    lunge: 0
+    hitStop: 0.11
+    cameraShake: 1.5
+    auraValue: 26
+  airSlam:
+    id: kilic_slam
+    displayName: Meteor
+    swing: 5
+    flags: 17
+    damage: 40
+    knockback: 12
+    launchForce: 0
+    startup: 0.2
+    recovery: 0.5
+    chainWindow: 0.2
+    range: 0
+    radius: 5.5
+    lunge: 0
+    hitStop: 0.14
+    cameraShake: 2.4
+    auraValue: 30
+  slamDiveSpeed: 28
+  motion: {fileID: 11400000, guid: 737accffdd07fc44fab8a669c189f36f, type: 2}
+  hitStopTimeScale: 0.04
+  cameraShakeDuration: 0.12
+  lungeDuration: 0.08
+  inputBufferTime: 0.32

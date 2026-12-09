@@ -86,6 +86,7 @@ namespace FeverDream.UI
             }
 
             AlterEgoCommentator.Registered += BindCommentator;
+            GameMessages.Posted += ShowMessage;
             BindCommentator(commentator != null ? commentator : AlterEgoCommentator.Current);
         }
 
@@ -96,6 +97,7 @@ namespace FeverDream.UI
             LevelGoal.Reached -= HandleLevelGoal;
             auraCounter.Landed -= HandleAuraLanded;
             AlterEgoCommentator.Registered -= BindCommentator;
+            GameMessages.Posted -= ShowMessage;
             Unbind();
             UnbindCommentator();
         }
@@ -208,6 +210,7 @@ namespace FeverDream.UI
             // Below the minimum the combo would pay nothing, so do not promise Aura yet.
             comboPointsText.text = combo.QualifiesForPayout
                 ? $"+{combo.PendingAward} AURA   x{combo.Multiplier:0.0}"
+                    + (combo.Boost > 1f ? $"   <color=#FF6BAD>ŞEKER x{combo.Boost:0.0}</color>" : "")
                 : $"<color=#9AA0A6>en az {combo.Settings.minHitsToAward} vuruş</color>";
             comboTimerFill.localScale = new Vector3(combo.TimeLeftNormalized, 1f, 1f);
         }
@@ -293,6 +296,16 @@ namespace FeverDream.UI
             auraChangeHideTime = hudTime + 1.8f;
         }
 
+        private void ShowMessage(string text, float seconds)
+        {
+            if (levelComplete)
+            {
+                return;
+            }
+            centerMessageText.text = text;
+            centerMessageHideTime = hudTime + seconds;
+        }
+
         private void HandleDowned(RespawnReason reason)
         {
             if (levelComplete)
@@ -312,8 +325,13 @@ namespace FeverDream.UI
         /// <summary>Stays on screen and follows the wallet, so the running combo paid out at the goal is included.</summary>
         private void ShowLevelComplete()
         {
-            int total = player != null ? player.Wallet.Total : 0;
-            centerMessageText.text = $"TUVALET BULUNDU!\nToplam Aura: {total}";
+            var session = FeverDream.Progression.LevelSession.Current;
+            // Once recorded, the level's Aura is what the results screen shows and banks; later gains do not count.
+            int total = session != null && session.Result.Level != null ? session.Result.Aura
+                : player != null ? player.Wallet.Total : 0;
+            string goal = session != null && session.Level != null && !string.IsNullOrEmpty(session.Level.goalMessage)
+                ? session.Level.goalMessage : "TUVALET BULUNDU!";
+            centerMessageText.text = $"{goal}\nToplam Aura: {total}";
             centerMessageHideTime = float.PositiveInfinity;
         }
     }

@@ -70,6 +70,8 @@ namespace FeverDream.Player
         public float CapsuleHeight => controller != null ? controller.height : settings.standHeight;
         public GrapplePoint GrappleCandidate { get; private set; }
         public GrapplePoint ActiveGrapple => state == MovementState.Grappling ? grappleTarget : null;
+        /// <summary>False until the Zincirli Kama is picked up in a level that hands it over (<see cref="ChainSicklePickup"/>).</summary>
+        public bool GrappleUnlocked { get; set; } = true;
 
         private bool WantsSprint => input.SprintHeld && input.Move.y > 0.1f;
         private bool PushingForward => input.Move.y > 0.1f;
@@ -529,7 +531,7 @@ namespace FeverDream.Player
         private void UpdateGrappleCandidate()
         {
             GrappleCandidate = null;
-            if (state == MovementState.Mantling)
+            if (!GrappleUnlocked || state == MovementState.Mantling)
             {
                 return;
             }

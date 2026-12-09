@@ -904,6 +904,7 @@ GameObject:
   - component: {fileID: 352906161123378205}
   - component: {fileID: 8186350155236962658}
   - component: {fileID: 8908606698530928466}
+  - component: {fileID: 6431625871212199240}
   m_Layer: 0
   m_Name: PF_PauseMenu
   m_TagString: Untagged
@@ -1020,10 +1021,18 @@ MonoBehaviour:
   mainMenuScene: MENU_Main
   pausedTitle: DURAKLATILDI
   pausedSubtitle: "R\xDCYA BEKL\u0130YOR. MESANEN BEKLEM\u0130YOR."
-  levelCompleteTitle: "B\xD6L\xDCM TAMAMLANDI"
-  levelCompleteSubtitle: 'TOPLAM AURA: {0}'
-  levelCompleteDelay: 4
-  autoOpenInputDelay: 0.5
+--- !u!114 &6431625871212199240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3700083296446092594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b372aacc99b588c429af37a077620780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.UI.UiSelectionKeeper
 --- !u!1 &4348704448462841407
 GameObject:
   m_ObjectHideFlags: 0

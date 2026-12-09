@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2475f95c3041e9449640af31f960a18, type: 3}
+  m_Name: SO_Tsunagi_ZincirliKama
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Combat.TsunagiFormData
+  formName: Zincirli Kama
+  groundChain:
+  - id: kama_lash_1
+    displayName: "Zincir K\u0131rbac\u0131"
+    swing: 0
+    flags: 0
+    damage: 7
+    knockback: 2
+    launchForce: 0
+    startup: 0.06
+    recovery: 0.15
+    chainWindow: 0.45
+    range: 4.3
+    radius: 0.7
+    lunge: 0.25
+    hitStop: 0.03
+    cameraShake: 0.4
+    auraValue: 8
+  - id: kama_lash_2
+    displayName: "Ters K\u0131rba\xE7"
+    swing: 1
+    flags: 0
+    damage: 7
+    knockback: 2
+    launchForce: 0
+    startup: 0.06
+    recovery: 0.15
+    chainWindow: 0.45
+    range: 4.3
+    radius: 0.7
+    lunge: 0.25
+    hitStop: 0.03
+    cameraShake: 0.4
+    auraValue: 8
+  - id: kama_dart
+    displayName: "Kama F\u0131rlatma"
+    swing: 4
+    flags: 0
+    damage: 9
+    knockback: 3
+    launchForce: 0
+    startup: 0.07
+    recovery: 0.18
+    chainWindow: 0.45
+    range: 5.2
+    radius: 0.6
+    lunge: 0.2
+    hitStop: 0.04
+    cameraShake: 0.6
+    auraValue: 10
+  - id: kama_reel
+    displayName: "Geri \xC7eki\u015F"
+    swing: 3
+    flags: 0
+    damage: 9
+    knockback: -4
+    launchForce: 0
+    startup: 0.08
+    recovery: 0.2
+    chainWindow: 0.5
+    range: 5.2
+    radius: 0.8
+    lunge: 0
+    hitStop: 0.05
+    cameraShake: 0.7
+    auraValue: 11
+  launcher:
+    id: kama_launcher
+    displayName: "Zincirle Havaland\u0131r"
+    swing: 3
+    flags: 3
+    damage: 10
+    knockback: 0.5
+    launchForce: 14
+    startup: 0.12
+    recovery: 0.28
+    chainWindow: 0.5
+    range: 4.6
+    radius: 0.9
+    lunge: 0.1
+    hitStop: 0.07
+    cameraShake: 1
+    auraValue: 13
+  finisher:
+    id: kama_finisher
+    displayName: "Zincir Kas\u0131rgas\u0131"
+    swing: 6
+    flags: 9
+    damage: 24
+    knockback: 9
+    launchForce: 0
+    startup: 0.16
+    recovery: 0.4
+    chainWindow: 0.3
+    range: 4.6
+    radius: 2
+    lunge: 0.3
+    hitStop: 0.1
+    cameraShake: 1.5
+    auraValue: 22
+  finisherAfterLightHits: 4
+  airChain:
+  - id: kama_air_1
+    displayName: "Hava K\u0131rbac\u0131"
+    swing: 0
+    flags: 0
+    damage: 7
+    knockback: 1.2
+    launchForce: 0
+    startup: 0.05
+    recovery: 0.15
+    chainWindow: 0.45
+    range: 4.3
+    radius: 0.8
+    lunge: 0
+    hitStop: 0.03
+    cameraShake: 0.4
+    auraValue: 9
+  - id: kama_air_2
+    displayName: "Ters Hava K\u0131rbac\u0131"
+    swing: 1
+    flags: 0
+    damage: 7
+    knockback: 1.2
+    launchForce: 0
+    startup: 0.05
+    recovery: 0.15
+    chainWindow: 0.45
+    range: 4.3
+    radius: 0.8
+    lunge: 0
+    hitStop: 0.03
+    cameraShake: 0.4
+    auraValue: 9
+  - id: kama_air_3
+    displayName: "Hava Saplamas\u0131"
+    swing: 4
+    flags: 0
+    damage: 8
+    knockback: 1.5
+    launchForce: 0
+    startup: 0.06
+    recovery: 0.17
+    chainWindow: 0.45
+    range: 5
+    radius: 0.7
+    lunge: 0
+    hitStop: 0.04
+    cameraShake: 0.5
+    auraValue: 10
+  - id: kama_air_4
+    displayName: Zincir Darbesi
+    swing: 2
+    flags: 0
+    damage: 11
+    knockback: 4
+    launchForce: 0
+    startup: 0.08
+    recovery: 0.22
+    chainWindow: 0.45
+    range: 4.6
+    radius: 0.9
+    lunge: 0
+    hitStop: 0.06
+    cameraShake: 0.8
+    auraValue: 13
+  airSlam:
+    id: kama_slam
+    displayName: "Zincir \xC7ak\u0131lmas\u0131"
+    swing: 5
+    flags: 17
+    damage: 16
+    knockback: 7
+    launchForce: 0
+    startup: 0.14
+    recovery: 0.32
+    chainWindow: 0.2
+    range: 0
+    radius: 3.6
+    lunge: 0
+    hitStop: 0.08
+    cameraShake: 1.3
+    auraValue: 15
+  slamDiveSpeed: 22
+  motion: {fileID: 11400000, guid: e3213d53b20fa8a4fb85300e01612ecb, type: 2}
+  hitStopTimeScale: 0.06
+  cameraShakeDuration: 0.12
+  lungeDuration: 0.08
+  inputBufferTime: 0.25

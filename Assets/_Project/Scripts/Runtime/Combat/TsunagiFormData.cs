@@ -25,6 +25,8 @@ namespace FeverDream.Combat
         [Min(0f)] public float slamDiveSpeed = 22f;
 
         [Header("Feel")]
+        [Tooltip("How the first-person weapon swings for each move and how it is inspected.")]
+        public WeaponMotion motion;
         [Tooltip("Time scale during hit stop. Each move sets its own hit stop duration.")]
         [Range(0.01f, 1f)] public float hitStopTimeScale = 0.05f;
         [Tooltip("Seconds the camera shakes on a landed hit. Each move sets its own shake strength.")]
@@ -40,6 +42,10 @@ namespace FeverDream.Combat
             if (groundChain == null || groundChain.Length == 0)
             {
                 Debug.LogWarning($"{name}: the ground chain is empty, light attacks on the ground will use the launcher.", this);
+            }
+            if (motion == null)
+            {
+                Debug.LogWarning($"{name}: no weapon motion, the first-person weapon will not swing or inspect.", this);
             }
         }
     }

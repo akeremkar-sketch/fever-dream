@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c866244fa71835948a0184388e89f66b, type: 3}
+  m_Name: SO_WeaponCatalog
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.WeaponCatalog
+  weapons:
+  - {fileID: 11400000, guid: 151d604b24eddc94892b9701386a8f35, type: 2}
+  - {fileID: 11400000, guid: 7b044f06e1d1e8d40a6a24fcc87c572c, type: 2}
+  - {fileID: 11400000, guid: 13a08d08f0bfa4349b40cb16d49c9994, type: 2}
+  - {fileID: 11400000, guid: bb418269a3f679e469da6b87b8436ad8, type: 2}

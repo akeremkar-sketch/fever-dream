@@ -3,7 +3,10 @@ using UnityEngine.SceneManagement;
 
 namespace FeverDream.Core
 {
-    /// <summary>Scene changes and quitting. Always leaves the game unpaused, so the next scene starts with time running.</summary>
+    /// <summary>
+    /// Scene changes and quitting. A scene change runs the short fade of <see cref="SceneTransition"/> and always leaves the
+    /// game unpaused, so the next scene starts with time running.
+    /// </summary>
     public static class SceneFlow
     {
         public static void Load(string sceneName)
@@ -13,8 +16,7 @@ namespace FeverDream.Core
                 Debug.LogError($"SceneFlow: scene '{sceneName}' is not in the build profile's scene list.");
                 return;
             }
-            GamePause.SetPaused(false);
-            SceneManager.LoadScene(sceneName);
+            SceneTransition.Load(sceneName);
         }
 
         public static void ReloadActive() => Load(SceneManager.GetActiveScene().name);
