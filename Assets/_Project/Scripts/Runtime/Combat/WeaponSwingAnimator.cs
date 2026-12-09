@@ -47,6 +47,7 @@ namespace FeverDream.Combat
         private ComboMove move;
         private float elapsed;
         private bool playing;
+        private float idleRoll;
         private float bobPhase;
         private Vector3 handOverPosition;
         private Quaternion handOverRotation = Quaternion.identity;
@@ -63,8 +64,9 @@ namespace FeverDream.Combat
                 inspect = GetComponent<WeaponInspect>();
             }
             movement = GetComponentInParent<PlayerMovement>();
+            ReadGrip(transform.childCount > 0 ? transform.GetChild(0).gameObject : null);
             transform.localPosition = idlePosition;
-            transform.localRotation = Quaternion.Euler(idleEuler);
+            transform.localRotation = Quaternion.Euler(IdleEuler);
             SetTrail(false);
         }
 
@@ -95,7 +97,7 @@ namespace FeverDream.Combat
             {
                 if (inspect != null)
                 {
-                    if (inspect.Step(dt, restPosition, idleEuler,
+                    if (inspect.Step(dt, restPosition, IdleEuler,
                         out Vector3 inspectPosition, out Quaternion inspectRotation, out bool inspectTrail))
                     {
                         // Every round starts from the rest pose; the blade may be elsewhere (still easing back, or at
@@ -112,7 +114,7 @@ namespace FeverDream.Combat
 
                 float blend = 1f - Mathf.Exp(-idleSharpness * dt);
                 transform.localPosition = Vector3.Lerp(transform.localPosition, restPosition, blend);
-                transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(idleEuler), blend);
+                transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(IdleEuler), blend);
                 SetTrail(false);
                 return;
             }
@@ -129,7 +131,7 @@ namespace FeverDream.Combat
             {
                 float t = Smooth(elapsed / windup);
                 position = Vector3.Lerp(idlePosition, from.Position, t);
-                euler = Vector3.Lerp(Nearest(from.Euler, idleEuler), from.Euler, t);
+                euler = Vector3.Lerp(Nearest(from.Euler, IdleEuler), from.Euler, t);
                 SetTrail(false);
             }
             else if (elapsed < windup + sweep)
@@ -144,7 +146,7 @@ namespace FeverDream.Combat
                 float t = Smooth((elapsed - windup - sweep) / settle);
                 position = Vector3.Lerp(to.Position, restPosition, t);
                 // Settle by the shortest way round, so a 360° spin does not unwind backwards.
-                euler = Vector3.Lerp(to.Euler, Nearest(to.Euler, idleEuler), t);
+                euler = Vector3.Lerp(to.Euler, Nearest(to.Euler, IdleEuler), t);
                 SetTrail(t < 0.3f);
             }
             else
@@ -164,7 +166,7 @@ namespace FeverDream.Combat
         private void BeginHandOver(Vector3 startPosition)
         {
             handOverPosition = transform.localPosition - startPosition;
-            handOverRotation = transform.localRotation * Quaternion.Inverse(Quaternion.Euler(idleEuler));
+            handOverRotation = transform.localRotation * Quaternion.Inverse(Quaternion.Euler(IdleEuler));
             handOver = 1f;
         }
 
@@ -204,8 +206,17 @@ namespace FeverDream.Combat
             }
             var view = Instantiate(viewPrefab, transform, false);
             view.name = viewPrefab.name;
+            ReadGrip(view);
             trail = view.GetComponentInChildren<TrailRenderer>(true);
             SetTrail(false);
+        }
+
+        /// <summary>The rest pose, turned about the blade's length as the equipped view asks.</summary>
+        private Vector3 IdleEuler => idleEuler + new Vector3(0f, 0f, idleRoll);
+
+        private void ReadGrip(GameObject view)
+        {
+            idleRoll = view != null && view.TryGetComponent(out WeaponGrip grip) ? grip.IdleRoll : 0f;
         }
 
         private void SetTrail(bool emitting)
