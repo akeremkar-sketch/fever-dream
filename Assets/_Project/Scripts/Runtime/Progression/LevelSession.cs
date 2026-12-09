@@ -24,7 +24,7 @@ namespace FeverDream.Progression
         private bool finishPending;
 
         public static LevelSession Current { get; private set; }
-        /// <summary>Raised once, the frame after the goal is reached (the running combo has paid out by then).</summary>
+        /// <summary>Raised once, in the LateUpdate of the frame the goal is reached (after the running combo paid out).</summary>
         public static event Action<LevelResult> Finished;
 
         public LevelDefinition Level => level;
@@ -106,7 +106,7 @@ namespace FeverDream.Progression
             {
                 return;
             }
-            // The combo tracker pays out the running combo on the same event; recording waits a frame for it.
+            // The combo tracker pays out the running combo on the same event; recording waits for LateUpdate.
             IsFinished = true;
             finishPending = true;
         }

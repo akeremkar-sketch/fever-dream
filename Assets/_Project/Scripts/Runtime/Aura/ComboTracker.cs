@@ -41,17 +41,31 @@ namespace FeverDream.Aura
         public bool IsActive => Hits > 0 || PendingPoints > 0f;
         /// <summary>Whether the running combo would pay anything if it ended now (minimum hits, or a perfect dodge).</summary>
         public bool QualifiesForPayout => Hits >= settings.minHitsToAward || perfectDodges > 0;
-        public float Multiplier => Mathf.Min(settings.maxMultiplier, 1f + settings.varietyPerUniqueMove * Mathf.Max(0, uniqueMoves.Count - 1)) * Boost;
+        public float Multiplier => Mathf.Min(settings.maxMultiplier, 1f + settings.varietyPerUniqueMove * Mathf.Max(0, uniqueMoves.Count - 1));
         public int PendingAward => Mathf.RoundToInt(PendingPoints * Multiplier);
-        /// <summary>Temporary Aura multiplier (energy drink), 1 when none runs. On top of the variety multiplier.</summary>
+        /// <summary>
+        /// Temporary Aura multiplier (energy drink), 1 when none runs. Applied to each hit's points as they land, so a
+        /// combo keeps what it earned while the boost ran; the variety multiplier comes on top at payout.
+        /// </summary>
         public float Boost => Time.time < boostEndTime ? boost : 1f;
         public float BoostTimeLeft => Mathf.Max(0f, boostEndTime - Time.time);
 
-        /// <summary>Multiplies every combo's Aura for a while. A stronger or longer boost replaces a weaker one.</summary>
+        /// <summary>
+        /// Multiplies the Aura of hits for a while. A stronger boost replaces the running one; an equal one extends it;
+        /// a weaker one is ignored while a stronger one runs.
+        /// </summary>
         public void AddAuraBoost(float multiplier, float seconds)
         {
-            boost = Mathf.Max(Boost, multiplier);
-            boostEndTime = Mathf.Max(boostEndTime, Time.time + seconds);
+            float current = Boost;
+            if (multiplier > current)
+            {
+                boost = multiplier;
+                boostEndTime = Time.time + seconds;
+            }
+            else if (Mathf.Approximately(multiplier, current))
+            {
+                boostEndTime = Mathf.Max(boostEndTime, Time.time + seconds);
+            }
             Changed?.Invoke();
         }
         public float TimeLeftNormalized => IsActive ? Mathf.Clamp01(1f - (Time.time - lastActivityTime) / settings.comboTimeout) : 0f;
@@ -102,7 +116,7 @@ namespace FeverDream.Aura
 
             Hits++;
             uniqueMoves.Add(move.id);
-            PendingPoints += points;
+            PendingPoints += points * Boost;
             lastActivityTime = Time.time;
             Changed?.Invoke();
         }
@@ -111,7 +125,7 @@ namespace FeverDream.Aura
         {
             perfectDodges++;
             uniqueMoves.Add(PerfectDodgeId);
-            PendingPoints += settings.perfectDodgeBonus;
+            PendingPoints += settings.perfectDodgeBonus * Boost;
             lastActivityTime = Time.time;
             Changed?.Invoke();
         }
@@ -161,7 +175,7 @@ namespace FeverDream.Aura
         {
             if (enemy.DiedInVoid && IsActive)
             {
-                PendingPoints += settings.killBonus;
+                PendingPoints += settings.killBonus * Boost;
                 lastActivityTime = Time.time;
                 Changed?.Invoke();
             }

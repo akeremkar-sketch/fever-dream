@@ -31,7 +31,27 @@ namespace FeverDream.Progression
             {
                 Debug.LogWarning($"SaveStore: could not read {FilePath}, starting a new save. {exception.Message}");
             }
+            KeepUnreadable();
             return new SaveData();
+        }
+
+        /// <summary>Moves a file that exists but did not load out of the way, so the next write cannot destroy it.</summary>
+        private static void KeepUnreadable()
+        {
+            try
+            {
+                if (File.Exists(FilePath))
+                {
+                    string kept = Path.Combine(Application.persistentDataPath,
+                        $"fever_dream_save.unreadable.{DateTime.Now:yyyyMMdd_HHmmss}.json");
+                    File.Move(FilePath, kept);
+                    Debug.LogWarning($"SaveStore: the unreadable save was kept as {kept}.");
+                }
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"SaveStore: could not keep the unreadable save aside. {exception.Message}");
+            }
         }
 
         public static void Write(SaveData data)

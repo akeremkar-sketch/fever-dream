@@ -49,7 +49,7 @@ namespace FeverDream.UI
             GamePause.SetPaused(false);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            page = Page.Controls;
+            page = Page.Main;
             Show(Page.Main);
         }
 

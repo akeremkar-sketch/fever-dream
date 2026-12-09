@@ -46,7 +46,7 @@ namespace FeverDream.UI
                 Button last = cards.Length > 0 ? cards[0].Button : backButton;
                 foreach (var card in cards)
                 {
-                    if (card.Button.interactable)
+                    if (card.gameObject.activeSelf && card.Level != null && card.Button.interactable)
                     {
                         last = card.Button;
                         if (!GameProgress.Record(card.Level.id).completed)

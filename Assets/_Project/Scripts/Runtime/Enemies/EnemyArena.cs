@@ -33,7 +33,7 @@ namespace FeverDream.Enemies
         {
             area = GetComponent<BoxCollider>();
             area.isTrigger = true;
-            enemies = GetComponentsInChildren<EnemyBase>(true);
+            enemies = GetComponentsInChildren<EnemyBase>(false);
             IsCleared = enemies.Length == 0;
         }
 

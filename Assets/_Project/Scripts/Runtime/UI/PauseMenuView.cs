@@ -206,6 +206,12 @@ namespace FeverDream.UI
         /// <summary>The level is over: the results screen owns the pause from here, and an open pause menu closes.</summary>
         private void HandleLevelGoal(LevelGoal goal)
         {
+            // Without a level session (a test scene) nothing else opens at the goal: the pause menu stays available.
+            var session = FeverDream.Progression.LevelSession.Current;
+            if (session == null || session.Level == null)
+            {
+                return;
+            }
             levelComplete = true;
             if (IsOpen)
             {
