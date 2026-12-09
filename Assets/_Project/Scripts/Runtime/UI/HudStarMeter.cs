@@ -48,7 +48,7 @@ namespace FeverDream.UI
             {
                 if (earned >= 0 && count > earned)
                 {
-                    stars.Reveal(count, 0f);
+                    stars.Reveal(count, 0f, earned);
                 }
                 else
                 {

@@ -127,6 +127,11 @@ namespace FeverDream.Progression
             // The combo tracker pays out the running combo on the same event; recording waits for LateUpdate.
             IsFinished = true;
             finishPending = true;
+            // The results open a moment later; nothing may hurt the player in that window, when pausing is no longer possible.
+            if (player != null)
+            {
+                player.DamageReceiver.enabled = false;
+            }
         }
 
         private void HandleKilled(EnemyBase enemy)

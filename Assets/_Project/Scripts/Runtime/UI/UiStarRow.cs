@@ -32,13 +32,16 @@ namespace FeverDream.UI
             Apply();
         }
 
-        /// <summary>Starts with all stars dim and lights <paramref name="count"/> of them in turn, after the delay.</summary>
-        public void Reveal(int count, float delay)
+        /// <summary>
+        /// Lights stars in turn, after the delay, until <paramref name="count"/> are lit. The first
+        /// <paramref name="alreadyLit"/> stay lit without popping again.
+        /// </summary>
+        public void Reveal(int count, float delay, int alreadyLit = 0)
         {
             target = Mathf.Clamp(count, 0, stars.Length);
-            shown = 0;
+            shown = Mathf.Clamp(alreadyLit, 0, target);
             popping = -1;
-            nextRevealTime = target > 0 ? Time.unscaledTime + delay : -1f;
+            nextRevealTime = shown < target ? Time.unscaledTime + delay : -1f;
             Apply();
         }
 

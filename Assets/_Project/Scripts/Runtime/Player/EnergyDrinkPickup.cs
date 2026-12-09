@@ -46,6 +46,11 @@ namespace FeverDream.Player
 
         private void OnTriggerEnter(Collider other)
         {
+            // Several player colliders can enter in the same physics step; only the first one drinks.
+            if (!gameObject.activeSelf)
+            {
+                return;
+            }
             var player = other.GetComponentInParent<PlayerContext>();
             if (player == null || player.Health.IsDead)
             {

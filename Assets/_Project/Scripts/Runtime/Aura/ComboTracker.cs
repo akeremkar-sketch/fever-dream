@@ -27,6 +27,7 @@ namespace FeverDream.Aura
         private int perfectDodges;
         private float boost = 1f;
         private float boostEndTime;
+        private bool levelOver;
 
         /// <summary>Hits or pending points changed.</summary>
         public event Action Changed;
@@ -107,6 +108,10 @@ namespace FeverDream.Aura
 
         public void RegisterHit(ComboMove move, AttackFlags flags, bool killed)
         {
+            if (levelOver)
+            {
+                return;
+            }
             float points = move.auraValue
                 + Bonus(flags, AttackFlags.Aerial, settings.aerialHitBonus)
                 + Bonus(flags, AttackFlags.Launcher, settings.launcherBonus)
@@ -123,6 +128,10 @@ namespace FeverDream.Aura
 
         public void RegisterPerfectDodge()
         {
+            if (levelOver)
+            {
+                return;
+            }
             perfectDodges++;
             uniqueMoves.Add(PerfectDodgeId);
             PendingPoints += settings.perfectDodgeBonus * Boost;
@@ -161,13 +170,17 @@ namespace FeverDream.Aura
             uniqueMoves.Clear();
         }
 
-        /// <summary>Reaching the goal pays out the running combo right away, so the level total is final.</summary>
+        /// <summary>
+        /// Reaching the goal pays out the running combo right away and stops new Aura, so the level total is final: the
+        /// HUD, the results screen and the bank all show the same number.
+        /// </summary>
         private void HandleLevelGoal(LevelGoal goal)
         {
             if (IsActive)
             {
                 End();
             }
+            levelOver = true;
         }
 
         /// <summary>Knocking an enemy into the void during a combo is a kill too (sword kills are counted in RegisterHit).</summary>
