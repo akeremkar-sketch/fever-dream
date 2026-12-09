@@ -110,8 +110,8 @@ Her sahnede kök seviyede yalnızca şu grup nesneleri bulunur (transform'ları 
 - Dosya başına bir üst seviye tür; dosya adı = tür adı.
 - Ayarlanabilir oynanış değerleri ScriptableObject'lerde (`Data/` altında) tutulur ki tasarımcılar koda dokunmadan ayar
   yapabilsin: `SO_PlayerMovement_Default`, `SO_PlayerCamera_Default`,
-  `SO_PlayerCombat_Default` (can, kaçınma, hasar, yeniden doğma), `SO_Aura_Default`, `SO_Tsunagi_Katana`,
-  `SO_Enemy_*` (palyaço turtasının uçuşu dahil), `SO_AlterEgo_Pigeon`.
+  `SO_PlayerCombat_Default` (can, kaçınma, hasar, yeniden doğma), `SO_Aura_Default`,
+  `SO_Tsunagi_<Ad>` ve `SO_Motion_<Ad>` (silah başına), `SO_Enemy_*` (palyaço turtasının uçuşu dahil), `SO_AlterEgo_Pigeon`.
   Prefab bileşenlerinde yalnızca referanslar ve görsel ayarlar (renkler, pozlar) kalır. Sahneye özgü ayarlar
   (`EnemyArena` üzerindeki saldırgan sınırı ve savaşı bırakma payı) sahnede durur.
 - Bir ayar dosyası atanmamışsa bileşen konsola hata yazar ve kendini kapatır (sessiz `NullReference` yerine).
@@ -314,6 +314,14 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   `PF_Weapon_ZincirliKama`) aynı açıyla sağda dik durur, bıçakları içe döner; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
   (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
   ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
+- **Silah hareketleri:** her hareket setinin `motion` alanı `Data/Combat/SO_Motion_<Ad>` (`WeaponMotion`) dosyasını gösterir.
+  Dosyada setin kullandığı her savuruş türü (`SwingType`) için bir hazırlık pozu ve vuruştan sonra geçilen pozlar, bir de
+  silaha bakma (inceleme) anahtarları vardır. Pozlar kamera uzayındadır ve modelin takılış açısına göre yazılır. Bıçak
+  kameraya doğru uzanırsa ucundan görünür ve kaybolur; bıçak ekranı çaprazlamasına kesmelidir. Silahlar birbirinden
+  ayrışır: Katana hızlı yatay kesikler ve fırıldak gibi dönen bir gösteri; Devasa Kılıç ağır çapraz yarma, yere çakma,
+  gösteride göz hizasında kaldırılıp yere saplanır; Orak geniş biçme yayları ve başın üstünde dönüş, gösteride kendi
+  ekseninde döner; Zincirli Kama zincirle uzağa fırlatılıp geri sarılır, gösteride zincirinde fırıldak gibi döner.
+  Setin kullandığı bir savuruş türü dosyada yoksa silah o hamlede kıpırdamaz ve konsola uyarı düşer.
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
   arenanın son düşmanı düşene kadar geçidi kapalı tutar, sonra kanatları açar veya şeritleri indirir. `PF_Goal_AuraElevator`:
   kapıları arena temizlenince açılan, içinde bölüm sonu tetikleyicisi olan asansör. `PF_Pickup_EnergyDrink`: canın %40'ını

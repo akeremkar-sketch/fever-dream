@@ -1,30 +1,18 @@
-using System;
 using FeverDream.Player;
 using UnityEngine;
 
 namespace FeverDream.Combat
 {
     /// <summary>
-    /// Procedural first-person swings for the placeholder Tsunagi: wind-up during startup, a fast sweep at the hit
-    /// frame, then settle back. Uses scaled time so hit stop freezes the blade mid-swing.
+    /// Procedural first-person swings: wind-up during startup, a fast sweep along the equipped form's
+    /// <see cref="WeaponMotion"/> path at the hit frame, then settle back. Uses scaled time so hit stop freezes the
+    /// blade mid-swing.
     /// The only component that poses the weapon view: between swings it eases to the rest pose, or shows the pose
     /// <see cref="WeaponInspect"/> hands it.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class WeaponSwingAnimator : MonoBehaviour
     {
-        private readonly struct Pose
-        {
-            public readonly Vector3 Position;
-            public readonly Vector3 Euler;
-
-            public Pose(Vector3 position, Vector3 euler)
-            {
-                Position = position;
-                Euler = euler;
-            }
-        }
-
         [SerializeField] private TsunagiWeapon weapon;
         [SerializeField] private TrailRenderer trail;
         [Tooltip("Optional cosmetic inspect. Found on this object when empty.")]
@@ -38,13 +26,13 @@ namespace FeverDream.Combat
         [SerializeField, Min(0f)] private float bobFrequency = 9f;
 
         [Header("Swing")]
-        [SerializeField, Min(0.01f)] private float sweepDuration = 0.08f;
         [Tooltip("Seconds in which a swing or an inspect that starts with the blade away from the rest pose (mid-inspect, "
             + "still easing back) pulls it onto its own path. A swing never takes longer than its wind-up.")]
         [SerializeField, Min(0.01f)] private float handOverDuration = 0.06f;
 
         private PlayerMovement movement;
         private ComboMove move;
+        private WeaponMotion.Swing swing;
         private float elapsed;
         private bool playing;
         private Quaternion grip = Quaternion.identity;
@@ -82,6 +70,14 @@ namespace FeverDream.Combat
 
         private void Play(ComboMove next)
         {
+            WeaponMotion motion = weapon.Form != null ? weapon.Form.motion : null;
+            swing = motion != null ? motion.Find(next.swing) : null;
+            if (swing == null || swing.path == null || swing.path.Length == 0)
+            {
+                Debug.LogWarning($"{name}: {(motion != null ? motion.name : "no weapon motion")} has no {next.swing} swing.", this);
+                playing = false;
+                return;
+            }
             move = next;
             elapsed = 0f;
             playing = true;
@@ -121,9 +117,10 @@ namespace FeverDream.Combat
             }
 
             elapsed += dt;
-            GetSwing(move.swing, out var from, out var to);
+            WeaponMotion.Pose from = swing.windup;
+            WeaponMotion.Pose to = swing.path[swing.path.Length - 1];
             float windup = Mathf.Max(move.startup, 0.0001f);
-            float sweep = Mathf.Min(sweepDuration, Mathf.Max(move.recovery, 0.0001f));
+            float sweep = Mathf.Min(swing.sweepDuration, Mathf.Max(move.recovery, 0.0001f));
             float settle = Mathf.Max(move.recovery - sweep, 0.0001f);
 
             Vector3 position;
@@ -133,23 +130,21 @@ namespace FeverDream.Combat
             if (elapsed < windup)
             {
                 float t = Smooth(elapsed / windup);
-                position = Vector3.Lerp(idlePosition, from.Position, t);
-                rotation = Quaternion.Slerp(IdleRotation, Quaternion.Euler(from.Euler), t);
+                position = Vector3.Lerp(idlePosition, from.position, t);
+                rotation = Quaternion.Slerp(IdleRotation, Quaternion.Euler(from.euler), t);
                 SetTrail(false);
             }
             else if (elapsed < windup + sweep)
             {
-                float t = 1f - Mathf.Pow(1f - (elapsed - windup) / sweep, 3f);
-                position = Vector3.Lerp(from.Position, to.Position, t);
-                rotation = Quaternion.Euler(Vector3.Lerp(from.Euler, to.Euler, t));
+                SamplePath(WeaponMotion.Apply(swing.sweepEase, (elapsed - windup) / sweep), out position, out rotation);
                 SetTrail(true);
             }
             else if (elapsed < windup + sweep + settle)
             {
                 float t = Smooth((elapsed - windup - sweep) / settle);
-                position = Vector3.Lerp(to.Position, restPosition, t);
+                position = Vector3.Lerp(to.position, restPosition, t);
                 // The shortest way round also keeps a 360° spin from unwinding backwards.
-                rotation = Quaternion.Slerp(Quaternion.Euler(to.Euler), IdleRotation, t);
+                rotation = Quaternion.Slerp(Quaternion.Euler(to.euler), IdleRotation, t);
                 SetTrail(t < 0.3f);
             }
             else
@@ -230,42 +225,28 @@ namespace FeverDream.Combat
             }
         }
 
-        private static void GetSwing(SwingType swing, out Pose from, out Pose to)
+        /// <summary>
+        /// The pose at <paramref name="u"/> (0 at the wind-up, 1 at the last path pose; an overshooting ease runs past
+        /// it). Each pose to pose step takes an equal share; the position follows a Catmull-Rom curve through them so
+        /// the blade travels in arcs, the angles blend per axis.
+        /// </summary>
+        private void SamplePath(float u, out Vector3 position, out Quaternion rotation)
         {
-            switch (swing)
-            {
-                case SwingType.SlashRight:
-                    from = new Pose(new Vector3(0.5f, -0.05f, 0.45f), new Vector3(0f, 75f, -90f));
-                    to = new Pose(new Vector3(-0.45f, -0.2f, 0.5f), new Vector3(10f, -80f, -90f));
-                    break;
-                case SwingType.SlashLeft:
-                    from = new Pose(new Vector3(-0.5f, -0.05f, 0.45f), new Vector3(0f, -75f, 90f));
-                    to = new Pose(new Vector3(0.45f, -0.2f, 0.5f), new Vector3(10f, 80f, 90f));
-                    break;
-                case SwingType.Overhead:
-                    from = new Pose(new Vector3(0.15f, 0.3f, 0.35f), new Vector3(-75f, 0f, 0f));
-                    to = new Pose(new Vector3(0.05f, -0.45f, 0.55f), new Vector3(60f, 0f, 0f));
-                    break;
-                case SwingType.Uppercut:
-                    from = new Pose(new Vector3(0.2f, -0.55f, 0.5f), new Vector3(60f, -10f, 0f));
-                    to = new Pose(new Vector3(0.15f, 0.3f, 0.4f), new Vector3(-75f, -10f, 0f));
-                    break;
-                case SwingType.Thrust:
-                    from = new Pose(new Vector3(0.3f, -0.25f, 0.1f), new Vector3(-5f, -5f, 0f));
-                    to = new Pose(new Vector3(0.12f, -0.15f, 0.95f), Vector3.zero);
-                    break;
-                case SwingType.Slam:
-                    from = new Pose(new Vector3(0.1f, 0.35f, 0.3f), new Vector3(-85f, 0f, 0f));
-                    to = new Pose(new Vector3(0f, -0.5f, 0.5f), new Vector3(80f, 0f, 0f));
-                    break;
-                case SwingType.Spin:
-                    from = new Pose(new Vector3(0.5f, -0.1f, 0.4f), new Vector3(0f, 100f, -90f));
-                    to = new Pose(new Vector3(0.3f, -0.1f, 0.4f), new Vector3(0f, -260f, -90f));
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(swing), swing, null);
-            }
+            int count = swing.path.Length;
+            float scaled = u * count;
+            int segment = Mathf.Clamp(Mathf.FloorToInt(scaled), 0, count - 1);
+            float t = scaled - segment;
+            Vector3 p1 = PathPose(segment - 1).position;
+            Vector3 p2 = PathPose(segment).position;
+            Vector3 p0 = segment > 0 ? PathPose(segment - 2).position : p1;
+            Vector3 p3 = segment < count - 1 ? PathPose(segment + 1).position : p2;
+            position = 0.5f * (2f * p1 + (p2 - p0) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t * t
+                + (3f * p1 - p0 - 3f * p2 + p3) * t * t * t);
+            rotation = Quaternion.Euler(Vector3.LerpUnclamped(PathPose(segment - 1).euler, PathPose(segment).euler, t));
         }
+
+        /// <summary>Path pose by index, where -1 is the wind-up.</summary>
+        private WeaponMotion.Pose PathPose(int index) => index < 0 ? swing.windup : swing.path[index];
 
         private static float Smooth(float t) => t * t * (3f - 2f * t);
     }

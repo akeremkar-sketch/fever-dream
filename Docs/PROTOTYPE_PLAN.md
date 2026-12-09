@@ -76,9 +76,10 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - Vuruş yönü her zaman oyuncudan hedefe doğrudur (kalkanın önden bloğu ve geri itme gerçek konuma göre çalışır).
 - **Kaçınma:** kısa dash, dokunulmazlık penceresi. Saldırı son anda (ilk 0.15 sn) savuşturulursa **son an kaçınma**:
   kısa ağır çekim ve Aura bonusu. Kaçınma ve hasar ayarları `SO_PlayerCombat_Default`, kamera ayarları `SO_PlayerCamera_Default`.
-- **Silah inceleme:** Y (gamepad D-pad yukarı) ile Tsunagi 2.9 sn'lik bir gösteri yapar: fırıldak gibi döner, dik
-  yakalanır, iki yüzünü gösterir, savrulup yerine oturur. Yalnızca görseldir (`WeaponInspect`; pozlar ve süreler
-  `PF_Player` içindeki `WeaponHolder` üzerindedir). Silahı tek bir bileşen (`WeaponSwingAnimator`) hareket ettirir;
+- **Silah inceleme:** Y (gamepad D-pad yukarı) ile kuşanılan silah kendine özgü bir gösteri yapar. Katana fırıldak gibi
+  döner, dik yakalanır, iki yüzünü gösterir; Devasa Kılıç göz hizasına kaldırılıp yere saplanır; Orak kendi ekseninde
+  döner; Zincirli Kama zincirinde fırıldak gibi döner. Yalnızca görseldir (`WeaponInspect`; pozlar ve süreler silahın
+  `SO_Motion_<Ad>` dosyasındadır, saldırı savuruşlarıyla birlikte). Silahı tek bir bileşen (`WeaponSwingAnimator`) hareket ettirir;
   inceleme ona yalnızca poz verir. Saldırı, kaçınma, kanca, tırmanma, hasar ve ölüm incelemeyi anında keser, ilk
   saldırı gecikmez. Oyun duraklatılmışken başlamaz; sürerken tekrar Y'ye basmak yok sayılır. Tuş basılı tutulursa
   gösteri bitince baştan başlar (Counter-Strike'taki gibi döngü); tuş bırakılınca o tur tamamlanır ve biter. Kesilen
