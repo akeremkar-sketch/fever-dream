@@ -12,7 +12,8 @@ namespace FeverDream.Enemies
     {
         private const AttackFlags GuardBreakers = AttackFlags.Heavy | AttackFlags.Launcher | AttackFlags.Finisher | AttackFlags.Slam;
 
-        [Tooltip("The part that swings away when the guard breaks (the shield arm).")]
+        [Tooltip("Only for a model without animations: the part that swings away when the guard breaks (the shield arm). "
+            + "An animated model plays its guard-break clip instead; leave this empty there.")]
         [SerializeField] private Transform lid;
         [Tooltip("Rotation added to the lid's rest pose while guarding.")]
         [SerializeField] private Vector3 lidGuardEuler = Vector3.zero;
@@ -59,6 +60,10 @@ namespace FeverDream.Enemies
             if ((info.Flags & GuardBreakers) != 0)
             {
                 guardBrokenUntil = Time.time + Settings.guardBreakDuration;
+                if (Feedback != null)
+                {
+                    Feedback.PlayGuardBreak();
+                }
                 return false;
             }
             return !info.Has(AttackFlags.Aerial);

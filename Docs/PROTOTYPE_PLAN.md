@@ -109,6 +109,13 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - Düşmanlar kenardan düşmez (önlerinde zemin yoksa durur). Boşluğa düşen düşman yenilmiş sayılır.
 - Düşmana özgü ayarlar (alarm saatinin sersemleme çarpanı, kalkanın kırılma süresi ve ön açısı, palyaçonun yan adım
   ve nişan öngörüsü) `EnemySettings` içindedir.
+- **Animasyonlar:** Üç düşman iskeletli modelleriyle (`SK_Enemy_...`, kaynak `Enemy_Piyade/Kalkanli/Ucan`) gelir ve
+  `Art/Animations/AC_Enemy_...` kontrolcüleriyle oynar. Yürüme/koşma (palyaçoda süzülme/uçma) gövdenin hızından
+  karışır. Saldırı klibi, vuruş anı (`EnemyFeedback.attackStrikeTime`) saldırı hazırlığının sonuna, yani hasarın
+  verildiği ana denk gelecek hızda oynar. Darbe, ölüm (palyaçoda balonun patlaması), kalkanın engellemesi ve kırılması
+  ile palyaçonun havada düşüşü kendi kliplerini oynatır. Düşman yeniden yürümeye başlayınca saldırı, darbe ve engelleme
+  klipleri yürümeye bırakır (yerde kaymasın diye). Ölüm klibi `deathHold` kadar oynar, sonra gövde küçülerek kaybolur.
+  Kontrolcüleri `EnemyFeedback` sürer; kontrolcüde olmayan parametreler atlanır.
 
 ### Alter ego (`AlterEgoCommentator`, replikler `SO_AlterEgo_Pigeon`)
 - Olaylara altyazıyla tepki: bölüm başı, küçük/büyük/dev kombo, kombo bozulması, boşluğa düşme, ölüm, son an kaçınma,
@@ -206,8 +213,8 @@ Havada ışık zerrecikleri süzülür. Ayrıntılar `Docs/PROJECT_STRUCTURE.md`
 
 ## Kapsam dışı (sonraki adımlar)
 
-Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, düşman animasyonları (yeni iskeletli
-modeller `Enemy_Piyade/Kalkanli/Ucan` henüz içe aktarılmadı), uçan palyaço düşmanı, Jack ve alter ego modelleri (modeller parçalı ve iskelet hiyerarşili, animasyon eklenebilir), ses ve
+Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack ve alter
+ego modelleri (`Char_Jack` ve `Char_AlterEgo` dosyalarında iskelet ve animasyon yok), ses ve
 seslendirme, ayarlar menüsü, kaydetme, tuvalet arayışının hikâye akışı.
 
 ## Test durumu (v0.1)

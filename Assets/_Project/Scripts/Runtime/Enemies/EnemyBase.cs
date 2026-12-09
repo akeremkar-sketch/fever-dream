@@ -57,6 +57,7 @@ namespace FeverDream.Enemies
         protected Vector3 MoveIntent { get; set; }
         protected float NextAttackTime { get; set; }
         protected State CurrentState => state;
+        protected EnemyFeedback Feedback => feedback;
         protected LayerMask EnvironmentMask => environmentMask;
 
         protected virtual void Awake()
@@ -154,6 +155,7 @@ namespace FeverDream.Enemies
             if (feedback != null)
             {
                 feedback.SetTelegraph(state == State.Windup);
+                feedback.SetAirborne(state == State.Airborne);
             }
         }
 
@@ -302,6 +304,10 @@ namespace FeverDream.Enemies
             }
             MoveIntent = Vector3.zero;
             SetState(State.Windup);
+            if (feedback != null)
+            {
+                feedback.PlayAttack(settings.attackWindup);
+            }
             return true;
         }
 
@@ -425,7 +431,7 @@ namespace FeverDream.Enemies
                 feedback.PlayDeath();
             }
             AnyKilled?.Invoke(this);
-            Destroy(gameObject, 0.6f);
+            Destroy(gameObject, feedback != null ? feedback.DeathSeconds + 0.15f : 0.6f);
         }
 
         private bool HasGroundAhead(Vector3 direction)
