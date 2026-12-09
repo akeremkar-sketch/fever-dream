@@ -20,4 +20,5 @@ MonoBehaviour:
     devasa, hepsi yolunda."
   accent: {r: 1, g: 0.7, b: 0.3, a: 1}
   preview: {fileID: 0}
-  starThresholds: 2003000008070000800c0000
+  goalMessage: "M\xDC\u015ETER\u0130 TUVALET\u0130! (ARIZALI)"
+  starThresholds: 58020000aa050000280a0000

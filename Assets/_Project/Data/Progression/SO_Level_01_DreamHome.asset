@@ -20,4 +20,5 @@ MonoBehaviour:
     laz\u0131m."
   accent: {r: 0.55, g: 0.35, b: 1, a: 1}
   preview: {fileID: 0}
+  goalMessage: TUVALET BULUNDU!
   starThresholds: 5e01000084030000a4060000

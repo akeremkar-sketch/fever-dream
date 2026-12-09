@@ -19,4 +19,5 @@ MonoBehaviour:
   tagline: "Son durak. Seramik duvarlar, dev rulolar ve r\xFCyadaki o tuvalet."
   accent: {r: 0.6, g: 1, b: 0.85, a: 1}
   preview: {fileID: 0}
-  starThresholds: 8403000034080000740e0000
+  goalMessage: DEV TUVALET! SONUNDA!
+  starThresholds: ee02000008070000800c0000

@@ -20,4 +20,5 @@ MonoBehaviour:
     \xE7\u0131k."
   accent: {r: 0.35, g: 0.85, b: 1, a: 1}
   preview: {fileID: 0}
-  starThresholds: 8a020000dc0500008c0a0000
+  goalMessage: "PERSONEL TUVALET\u0130!"
+  starThresholds: c20100007e04000034080000

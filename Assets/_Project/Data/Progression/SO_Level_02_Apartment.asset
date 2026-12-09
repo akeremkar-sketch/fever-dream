@@ -20,4 +20,5 @@ MonoBehaviour:
     tabii."
   accent: {r: 1, g: 0.45, b: 0.75, a: 1}
   preview: {fileID: 0}
-  starThresholds: f4010000b004000098080000
+  goalMessage: "AURA ASANS\xD6R\xDC! YUKARI!"
+  starThresholds: c20100004c040000d0070000
