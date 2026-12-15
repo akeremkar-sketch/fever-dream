@@ -18,7 +18,13 @@ koşusu kanyonu, basık çamaşır makinesi → arena zemini).
 
 ```
                                           +Z
-            (6) lavabo adası C ── tuvalet
+            taht adası (tuvalet)
+                    ↑ sol fayans duvar koşusu
+            arena D (havlu dolabı, kayma)
+                    ↑ sağ fayans duvar koşusu
+            duş kabini bacası (8 m tırmanış)
+                    ↑
+            (6) lavabo adası C ·· gizli sabunluk
                     ↑ yükselen taşlar
   makine arenası B ──── kanca zinciri ───────→ iniş ─→
           ↑ merdiven
@@ -51,7 +57,12 @@ koşusu kanyonu, basık çamaşır makinesi → arena zemini).
 | 14 | Kanca zinciri (sağa dönüş, `Section_05_GrappleChain`) | 3 kanca noktası (10 m ara, 1.5 m yükselir), asılı dev tuvalet kâğıtları; iniş adası `WashingMachine` ×(3, 0.6, 3) | Kanca zinciri; kontrol noktası |
 | 15 | Yükselen taşlar | 3 × `WashingMachine` ×(1, 0.5, 1), her biri 0.9 m yükselir | Kontrol noktası |
 | 16 | **Arena C**, lavabo (sola dönüş, `Section_06_Bathroom`) | `Sink` ×(2.4, 1, 7): 21×23 m düz tezgâh, sağda fayans duvar ve "WC" aynası | 2 Piyade + 1 Kalkanlı + 2 Palyaço (arka köşelerdeki sabunluklarda); enerji içeceği |
-| 17 | Tuvalet adası | `WashingMachine` ×(3, 0.6, 3), `BathroomDoor`, `CurtainRail`, `PF_Goal_DreamToilet` | Bölüm sonu |
+| 17 | Gizli sabunluk (isteğe bağlı) | `WashingMachine` ×(1.2, 0.5, 1.2), Arena C'nin batı kenarının 2 m altında, 1 m açıkta | Enerji içeceği; 2 m tırmanışla arenaya dönülür |
+| 18 | Duş kabini bacası (`Section_08_ShowerTower`) | Eski tuvalet adası zemin; 2 × `TileWall` ×(0.34, 0.86, 1), 4 m arayla 12 m yüksek; arka `TileWall` ×(0.5, 0.57, 1), 8 m | Duvardan duvara sıçrayıp 8 m tırmanış; üstte `WashingMachine` ×(4, 0.6, 4) ada; kontrol noktaları |
+| 19 | Sağ fayans duvar koşusu (`Section_09_Finale`) | `TileWall` ×(1.5, 1.07, 1), 18 m | 16 m boşluk |
+| 20 | **Arena D**, havlu dolabı | `WashingMachine` ×(5, 0.6, 4.5): 15×18 m düz | 2 Piyade + 1 Kalkanlı pususu; çıkışta `TileWall` ×(1.4, 0.3, 1) havlu paneli, altı 1.3 m: kayma; arkasında 7 m koşu payı ve kontrol noktası |
+| 21 | Sol fayans duvar koşusu | `TileWall` ×(1.5, 1.07, 1), 18 m | 16 m boşluk |
+| 22 | Taht adası | `WashingMachine` ×(4, 0.6, 4), `BathroomDoor`, `CurtainRail`, büyütülmüş `BathroomMirror`, dört asılı tuvalet kâğıdı, `PF_Goal_DreamToilet` | Bölüm sonu |
 
 Rotanın iki yanında, ulaşılamayan yerlerde eğik açılarla süzülen 14 mobilya ve 5 asılı parça var
 (`Section_07_DreamDebris`).
@@ -62,18 +73,20 @@ Rotanın iki yanında, ulaşılamayan yerlerde eğik açılarla süzülen 14 mob
 - Tırmanmalar 1.3-2.2 m (otomatik tırmanma 0.9-2.4 m).
 - Duvar koşuları: 16-17 m'lik tekli boşluklar, kanyonda 6 m arayla karşılıklı iki 18.6 m'lik yüz. Duvarlar kalkış
   zemininin 5 m altından başlar, oyuncunun yolu yüze 0.6 m.
-- Kayma engelinin altı 1.3 m; önünde 9 m koşu payı.
+- Kayma engellerinin altı 1.3 m; önlerinde 9-10 m koşu payı.
+- Duş kabini bacası: iç genişlik 4 m, 8 m tırmanış, yan duvarlar arka duvarın 4 m üstüne çıkar.
 - Kanca: ilk nokta 10 m ileride ve 6 m yukarıda; iniş adası son noktanın 6.5 m altında, 5-14 m ötesinde.
 
 ## Sayılar
 
-11 düşman (7 Piyade, 2 Kalkanlı, 2 Palyaço; tipler sırayla tanıtılır), 8 kontrol noktası, 3 kanca noktası,
-3 enerji içeceği, 1 Zincirli Kama, 14 ipucu. Rota yaklaşık 330 m, kapladığı alan 103×218 m.
+14 düşman (9 Piyade, 3 Kalkanlı, 2 Palyaço; tipler sırayla tanıtılır), 11 kontrol noktası, 3 kanca noktası,
+4 enerji içeceği (biri gizli), 1 Zincirli Kama, 16 ipucu. Rota yaklaşık 420 m, kapladığı alan 103×300 m; en yüksek
+nokta 28.7 m (duş kabininin üstü).
 
 ## Açık konular
 
 - Play'de konsol temiz; bölüm oynanarak baştan sona denenmedi. İlk playtest'te özellikle buzdolabı kanyonu (çift duvar
-  koşusu), koridor duvar koşusu ve kanca zinciri doğrulanmalı.
+  koşusu), koridor duvar koşusu, kanca zinciri ve finaldeki kayma → sol duvar koşusu geçişi doğrulanmalı.
 - Ölçeklenmiş modeller bazı yerlerde orantısız görünür (uzun buzdolapları, basık makineler); bilinçli bir rüya
   tuhaflığı olarak bırakıldı.
 - Sahne, `L_01_DreamHome`'un gökyüzü yansıma dokusunu kullanıyor; taşınırsa **Fever Dream > Setup > Bake Sky Reflection**
