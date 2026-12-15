@@ -11,7 +11,7 @@ Tüm değerler ilk değerdir, playtest'te (D5, D6) ayarlanır.
 | --- | --- | --- | --- |
 | Base Aura per Hit | **10** | Hamlenin `auraValue`'su (`SO_Tsunagi_Katana`: kesik 10, saplama 14, bitirici 20) | Katana hafif vuruşu taban; ağır ve özel hamleler daha değerli |
 | Multiplier Step | **0.2** | `SO_Aura_Default.varietyPerUniqueMove` | GDD'de "her ek vuruşta"; oyunda "kombodaki her farklı hamlede" artar. Aynı tuşa basmak yerine çeşitliliği ödüllendirir |
-| Max Combo Multiplier | **3.0** | `SO_Aura_Default.maxMultiplier` | 11 farklı hamle ile tavana ulaşılır |
+| Max Combo Multiplier | **3.0** | `SO_Aura_Default.maxMultiplier` | 11 farklı hamle gerekir; Katana'nın 9 hamlesi ve son an kaçınma ile pratikte en fazla ×2.8 |
 | Kombo süresi (Max Combo Hold Time) | **2.5 sn** | `SO_Aura_Default.comboTimeout` | Son isabetten sonra kombo bu sürede biter ve ödenir |
 | En az vuruş | **2** | `SO_Aura_Default.minHitsToAward` | Tek vuruş Aura vermez (son an kaçınma hariç) |
 | Ek puanlar | havada 4, fırlatma 10, bitirici 60, çakılma 15, öldürme 25, son an kaçınma 40 | `SO_Aura_Default` | GDD'de yok; mevcut sistemin parçası, korunuyor |
