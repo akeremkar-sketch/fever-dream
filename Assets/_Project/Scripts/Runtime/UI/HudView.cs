@@ -243,7 +243,7 @@ namespace FeverDream.UI
                 AuraTier.Uneasy => uneasyColor,
                 _ => calmColor,
             };
-            alterEgoHideTime = hudTime + boundCommentator.Lines.lineDuration;
+            alterEgoHideTime = hudTime + boundCommentator.CurrentLineDuration;
         }
 
         private void HandleAuraChanged(int total, int delta)

@@ -22,6 +22,9 @@ namespace FeverDream.Player
         private Vector3 visualRest;
         private bool taken;
 
+        /// <summary>Raised when the Zincirli Kama is picked up (the alter ego comments on it).</summary>
+        public static event System.Action<ChainSicklePickup> AnyTaken;
+
         private void Reset()
         {
             GetComponent<Collider>().isTrigger = true;
@@ -72,6 +75,13 @@ namespace FeverDream.Player
             GameMessages.Post(message, 2.2f);
             GameHints.Show(hintKey, hintText, 6f);
             gameObject.SetActive(false);
+            AnyTaken?.Invoke(this);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            AnyTaken = null;
         }
     }
 }
