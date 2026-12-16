@@ -13,127 +13,390 @@ MonoBehaviour:
   m_Name: SO_AlterEgo_Pigeon
   m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.AlterEgo.AlterEgoLines
   speakerName: "G\xFCvercin"
+  levelStartDelay: 1
   lineDuration: 3.5
+  charactersPerSecond: 17
   cooldown: 2.5
+  queueWindow: 6
   bigComboPoints: 150
   hugeComboPoints: 400
+  lowHealthFraction: 0.25
+  idleSeconds: 20
+  repeatedDeathCount: 3
+  enemySeenDistance: 25
+  arenaSkipDistance: 10
   lineSets:
   - trigger: 0
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "Yine mi r\xFCya? Tuvaleti bulana kadar seni izleyece\u011Fim. Zevkle."
-    - "Jack, mesanen bir anime finalinden daha gergin. Ko\u015F."
-    uneasy: []
-    panic: []
-  - trigger: 1
+    - "G\xFCnayd\u0131n Jack. R\xFCyadas\u0131n, mesanen ise maalesef ger\xE7ek."
+    - "Yata\u011F\u0131n u\xE7uyor, tuvaletin kay\u0131p. Tipik bir sal\u0131 gecesi."
+    - "Ate\u015Fin 39, \xF6zg\xFCvenin 3. Hadi bakal\u0131m kahraman."
+    - "G\xF6rev basit: tuvaleti bul. Senin i\xE7in bile basit. San\u0131r\u0131m."
+    - "Ev da\u011F\u0131lm\u0131\u015F. Annen g\xF6rse \xF6nce seni, sonra mobilyalar\u0131
+      toplard\u0131."
+    - "Takviye ila\xE7lar\u0131n\u0131 ka\xE7 tane ald\u0131n? D\xFCr\xFCst ol. Mobilyalar
+      u\xE7uyor."
+    uneasy:
+    - "Yine sen. Bu sefer biraz... daha parlak m\u0131s\u0131n?"
+    panic:
+    - "L\xFCtfen bu b\xF6l\xFCmde sakin ol. Rica ediyorum. Yalvar\u0131yorum."
+  - trigger: 9
     chance: 0.6
     interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "Buna kombo mu diyorsun? Kumrular bile daha iyi kanat \xE7\u0131rpar."
-    - "Vay. Birka\xE7 vuru\u015F. Tarihe ge\xE7tin."
-    - "Aura m\u0131 kazand\u0131n, yoksa sadece terledin mi?"
+    - "Kaydedildi. Y\xFCz\xFCndeki o ifade de dahil."
+    - "Kontrol noktas\u0131. Rahatl\u0131k alan\u0131n. Ama tuvalet de\u011Fil."
+    - "Tebrikler, bir noktaya geldin. Hayat\u0131nda ilk kez."
+    - "Burada \xF6l\xFCrsen buradan ba\u015Flars\u0131n. Yani epey ba\u015Flayacaks\u0131n."
+    - "Kaydettim. Ne olur ne olmaz. Seni tan\u0131yorum."
     uneasy:
-    - "Hmm. Fena de\u011Fil. Yani... fena."
-    - "Bu Aura i\u015Fi biraz fazla oluyor ama, de\u011Fil mi?"
+    - "Sen kaydedildin. Ben de kaydedilsem ke\u015Fke."
+    - "Her kontrol noktas\u0131nda biraz daha kendinden eminsin. Rahats\u0131z edici."
     panic:
-    - "Dur. Her vuru\u015Fta biraz daha siliniyorum gibi."
-    - "Jack, ben buraday\u0131m, unutma beni!"
+    - "Bana da bir kontrol noktas\u0131 koyun! Yok olmadan \xF6nce!"
+  - trigger: 1
+    chance: 0.5
+    interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - "\u0130ki vuru\u015F. Anime olsa bunun i\xE7in \xFC\xE7 b\xF6l\xFCm harcarlard\u0131."
+    - "Bu kombo de\u011Fil, nezaket ziyareti."
+    - "Alarm saatine vurdun. Pazartesi'nin intikam\u0131 al\u0131nd\u0131. Biraz."
+    - "Aura m\u0131 kazand\u0131n, ter mi att\u0131n? Ay\u0131rt edemedim."
+    - "B\xFCy\xFCk d\xFC\u015F\xFCn Jack. Mesela \xFC\xE7 vuru\u015F."
+    - "Vay. Klavyeye vurur gibi vurdun. Ayn\u0131 heyecanla."
+    - "K\u0131l\u0131\xE7 sallamak bu de\u011Fil. Bu sinek kovalamak."
+    - "Kombo sayac\u0131 esnedi. Duydum."
+    uneasy:
+    - "Hmm. Fena de\u011Fil. Bunu s\xF6yledi\u011Fime pi\u015Fman oldum bile."
+    - "K\xFC\xE7\xFCk ama d\xFCzenli. Bu beni rahats\u0131z ediyor."
+    - "Az vuruyorsun ama s\u0131k. Plan m\u0131 yap\u0131yorsun yoksa?"
+    panic:
+    - "K\xFC\xE7\xFCk kombo! G\xFCzel! Daha da k\xFC\xE7\xFC\u011F\xFC yok mu?"
+    - "Evet, b\xF6yle kal. Vasat ol. Vasatl\u0131k g\xFCzeldir."
   - trigger: 2
     chance: 1
     interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "Tamam, kabul. Bu biraz haval\u0131yd\u0131. Biraz."
-    - "Kafanda anime a\xE7\u0131l\u0131\u015F \u015Fark\u0131s\u0131 m\u0131 \xE7al\u0131yor?
-      Buradan duyabiliyorum."
+    - "Tamam, bu haval\u0131yd\u0131. Kimseye s\xF6ylemeyece\u011Fim."
+    - "Kafanda a\xE7\u0131l\u0131\u015F \u015Fark\u0131s\u0131 \xE7al\u0131yor, de\u011Fil
+      mi? Ben de duyuyorum. Kapat."
+    - "K\u0131l\u0131c\u0131n\u0131 sall\u0131yorsun, egon da sallan\u0131yor."
+    - "Bu yetenek nereden \xE7\u0131kt\u0131? \xC7ekmecede mi sakl\u0131yordun?"
+    - Kendinle gurur duyma. Ben duymuyorum. Pek.
+    - Bir an anime karakteri gibiydin. Sonra yine Jack oldun.
     uneasy:
-    - "Bu kadar Aura sa\u011Fl\u0131\u011Fa zararl\u0131. Magnezyum takviyesi gibi:
-      doktor kontrol\xFCnde!"
-    - "Sesim neden k\u0131s\u0131l\u0131yor? Jack?"
+    - "Bu Aura bana dokunuyor Jack. Kelimenin tam anlam\u0131yla."
+    - "Sesim neden k\u0131s\u0131l\u0131yor? Jack? Jack!"
+    - "Bu kadar Aura sa\u011Fl\u0131\u011Fa zararl\u0131. Takviye gibi: doktor kontrol\xFCnde!"
     panic:
-    - "Kanatlar\u0131m \u015Feffafla\u015F\u0131yor! Bu normal mi?!"
-    - "L\xFCtfen biraz s\u0131radan ol. Bir kerecik."
+    - "Kanatlar\u0131m saydamla\u015F\u0131yor! Bu bir r\xFCya kural\u0131 m\u0131?!"
+    - "Yava\u015F ol. Benim i\xE7in. Bir kez."
   - trigger: 3
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "TAMAM! Sen bir anime kahraman\u0131s\u0131n. Mutlu musun?"
-    - "Bu kombo u\xE7an diskimin motorunu \u0131s\u0131tt\u0131."
+    - "TAMAM! Anime kahraman\u0131s\u0131n. Poster isteyen var m\u0131?"
+    - "Mutfakta k\u0131l\u0131\xE7 \u015Fovu. Kom\u015Fular alk\u0131\u015Fl\u0131yor.
+      Ya da \u015Fik\xE2yet ediyor."
+    - Bu kombodan sonra tuvalete gerek kalmayabilir. Korkudan. Neyse.
+    - "Bu kadar vuru\u015Fu ders \xE7al\u0131\u015F\u0131rken yapsayd\u0131n mezun
+      olmu\u015Ftun."
+    - "Aura g\xF6stergesi ilk kez bir \u015Fey hissetti."
     uneasy:
     - "Bu kadar parlarsan beni kim hat\u0131rlayacak?"
-    - "Aura g\xF6stergesi patlad\u0131. Ben de patlamak \xFCzereyim."
+    - "Aura g\xF6stergesi ta\u015Ft\u0131. Ben de ta\u015Fmak \xFCzereyim."
+    - "G\xF6lgem gidiyor Jack. G\xF6lgemin g\xF6lgesi bile gidiyor."
     panic:
-    - "JACK! Ben senin i\xE7 sesinim! Beni silme!"
-    - "Disk... d\xFC\u015F\xFCyor... Aura \xE7ok fazla!"
+    - "JACK! Ben senin i\xE7 sesinim! Beni susturma!"
+    - "Disk d\xFC\u015F\xFCyor! Aura fazla! \u0130mdat!"
+    - "Dur! Daha tuvalete varmad\u0131k, beni \u015Fimdiden silme!"
   - trigger: 4
     chance: 0.8
     interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "Ve kombo pencereden u\xE7tu. Ben u\xE7ar\u0131m, kombo u\xE7maz."
-    - "Darbe ald\u0131n, Aura gitti. Klasik Jack."
+    - "Darbe ald\u0131n, Aura gitti. Uyurken bile \u015Fanss\u0131zs\u0131n."
+    - "Kombo pencereden u\xE7tu. Ben u\xE7ar\u0131m, kombo u\xE7maz."
+    - "B\xFCt\xFCn o emek, tek bir alarm saatine kurban."
+    - "Hasar ald\u0131n. Aura da ald\u0131 ba\u015F\u0131n\u0131 gitti."
+    - "Sald\u0131r\u0131 geldi\u011Fi belliydi. Alarm \xE7al\u0131yordu Jack. Alarm."
+    - "Ka\xE7mak senin uzmanl\u0131k alan\u0131nd\u0131. Ne oldu?"
     uneasy:
-    - "Kaybettin. Bir yan\u0131m rahatlad\u0131, nedenini bilmiyorum."
+    - "Kaybettin. \u0130\xE7imden bir ses sevindi. O ses bendim."
     - "Bu ac\u0131tt\u0131 m\u0131? Beni biraz rahatlatt\u0131."
     panic:
-    - "G\xFCzel! Yani... k\xF6t\xFC! Ama bana iyi geldi!"
-    - "Bir nefes ald\u0131m. Te\u015Fekk\xFCrler, d\xFC\u015Fman."
+    - "Te\u015Fekk\xFCrler, d\xFC\u015Fman! Bir nefes ald\u0131m!"
+    - "G\xFCzel! Yani k\xF6t\xFC! Ama bana iyi geldi!"
   - trigger: 5
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - "Bo\u015Flu\u011Fa d\xFC\u015Ft\xFCn. Tuvalet orada de\u011Fil, emin ol."
+    - "Bo\u015Flu\u011Fa d\xFC\u015Ft\xFCn. Tuvalet a\u015Fa\u011F\u0131da de\u011Fil,
+      kontrol ettim."
     - "Yer\xE7ekimi bir, Jack s\u0131f\u0131r."
+    - "Hal\u0131ya basmad\u0131n, hi\xE7li\u011Fe bast\u0131n. Klasik."
+    - "Mobilyalar y\xFCz\xFCyor. Sen y\xFCzemiyorsun. Not ald\u0131m."
+    - "D\xFC\u015Ferken bari \xE7\u0131\u011Fl\u0131\u011F\u0131 kahramanca at."
+    - "Atlamadan \xF6nce bakmak diye bir \u015Fey var. Duymu\u015F muydun?"
+    - "Bo\u015Fluk seni sevdi. Tek seven o galiba."
+    - "Bu kadar d\xFC\u015Fen bir \u015Fey g\xF6rmedim. Not ortalaman hari\xE7."
     uneasy:
-    - "Hi\xE7li\u011Fe bak\u0131nca ben de geri bakt\u0131m. Pek ho\u015F de\u011Fildi."
-    - "D\xFC\u015Ferken ba\u011F\u0131rmad\u0131n. Geli\u015Fme var."
+    - "Hi\xE7li\u011Fe bak\u0131nca ben de sana bakt\u0131m. Ho\u015F de\u011Fildi."
+    - "D\xFC\u015Ferken ba\u011F\u0131rmad\u0131n. Geli\u015Fme var. Korkutucu bir
+      geli\u015Fme."
     panic:
-    - "Bo\u015Fluk bana her seferinde daha yak\u0131n geliyor..."
     - "A\u015Fa\u011F\u0131da biri vard\u0131. San\u0131r\u0131m bendim."
+    - "Bo\u015Fluk her seferinde bana daha yak\u0131n geliyor..."
   - trigger: 6
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
     - "\xD6ld\xFCn. R\xFCyada. Tuvaletsiz. \u015Eiirsel."
-    - "Bir ofis \xE7al\u0131\u015Fan\u0131ndan dayak yedin. Ger\xE7ek hayat gibi."
+    - "Bir ofis \xE7al\u0131\u015Fan\u0131 seni d\xF6vd\xFC. R\xFCyada bile mesai."
+    - "Alarm saati kazand\u0131. Her sabah oldu\u011Fu gibi."
+    - "Klozet kapa\u011F\u0131yla d\xF6v\xFCld\xFCn. Bunu kimseye anlatma."
+    - "Turtayla \xF6lmek. Mezar ta\u015F\u0131na ne yazaca\u011F\u0131z?"
+    - "Tekrar dene. Bu sefer g\xF6zlerin a\xE7\u0131k."
     uneasy:
     - "Kalk hadi. Bensiz \xF6lemezsin, de\u011Fil mi?"
+    - "\xD6lmen beni \xFCzmedi. Bu da beni \xFCzd\xFC."
     panic:
-    - "\xD6l\xFCnce bir an eski h\xE2lime d\xF6nd\xFCm. G\xFCzeldi."
+    - "\xD6l\xFCnce bir an eski h\xE2lime d\xF6nd\xFCm. Ne g\xFCzeldi."
+    - "Bir daha \xF6l! \u015Eaka \u015Faka. Ama yani... d\xFC\u015F\xFCn."
   - trigger: 7
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
-    - Ooo, son anda! Neredeyse etkilendim.
-    - "Matrix izledin, de\u011Fil mi?"
+    - Son anda! Neredeyse etkilendim.
+    - "Bu ka\xE7\u0131\u015F\u0131 s\u0131navlardan m\u0131 \xF6\u011Frendin?"
+    - "Ka\xE7makta ustas\u0131n Jack. \xD6m\xFCr boyu antrenman yapt\u0131n."
+    - Matrix'i izledin, belli. Sonunu da izlesene bir ara.
+    - "A\u011F\u0131r \xE7ekim! Yine de h\u0131zl\u0131 de\u011Filsin, haberin olsun."
     uneasy:
     - "Bu refleksler nereden \xE7\u0131kt\u0131? Beni korkutuyorsun."
+    - "Eskiden sorumluluktan ka\xE7ard\u0131n. \u015Eimdi sald\u0131r\u0131dan ka\xE7\u0131yorsun.
+      Geli\u015Fim."
     panic:
     - "\xC7ok h\u0131zl\u0131s\u0131n, sana yeti\u015Femiyorum!"
   - trigger: 8
-    chance: 0.25
+    chance: 0.3
     interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
     calm:
     - Bir mesai daha bitti.
-    - Alarm sustu. Huzur.
+    - "Alarm sustu. Be\u015F dakika daha uyuyabilir."
+    - Yine biri istifa etti.
+    - "Bir ki\u015Fi daha senin y\xFCz\xFCnden i\u015Fe ge\xE7 kalacak."
     uneasy:
     - "Bir tane daha. Say\u0131yorum, bilmi\u015F ol."
+    - "Hepsini yeneceksin, de\u011Fil mi? Ya sonra?"
     panic:
     - Onlar gidince ben de gidiyorum sanki.
-  - trigger: 9
-    chance: 0.7
-    interrupt: 0
-    calm:
-    - "Kontrol noktas\u0131. Burada biraz dur, ben de nefesleneyim."
-    - "Kaydedildi. Utanc\u0131n da."
-    uneasy: []
-    panic: []
   - trigger: 10
     chance: 1
     interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
     calm:
     - "Tuvalet! Ger\xE7ekten bulduk! ...Bu bir r\xFCya, de\u011Fil mi?"
+    - "B\xF6l\xFCm bitti. Mesanen ayakta alk\u0131\u015Fl\u0131yor."
+    - "Kap\u0131y\u0131 kilitle. Bu sefer ger\xE7ekten."
     uneasy:
     - "Buldun. Ama ben neden bu kadar soluk g\xF6r\xFCn\xFCyorum?"
     panic:
-    - "Tuvaleti buldun ve ben neredeyse yokum. Bir sonraki b\xF6l\xFCmde g\xF6r\xFC\u015F\xFCr\xFCz.
+    - "Tuvaleti buldun, ben neredeyse yokum. Sonraki b\xF6l\xFCmde g\xF6r\xFC\u015F\xFCr\xFCz.
       Belki."
+  - trigger: 11
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Alarm saatli bir ofis \xE7al\u0131\u015Fan\u0131. Senin gelece\u011Fin, haberin
+      olsun."
+    - "Bak, Pazartesi sabah\u0131 v\xFCcut bulmu\u015F."
+    - "Alarm \xE7ald\u0131\u011F\u0131nda vurur. Yani sen hep ge\xE7 kal\u0131rs\u0131n."
+    uneasy: []
+    panic: []
+  - trigger: 12
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Klozet kapa\u011F\u0131yla kendini koruyor. Hijyen konusunda senden iyi."
+    - "\xD6nden vurma. Kapak kapal\u0131. Devasa K\u0131l\u0131\xE7'la a\xE7."
+    - "Tuvalet kapa\u011F\u0131 kalkan olmu\u015F. Bu r\xFCya senin, ben bir \u015Fey
+      demiyorum."
+    uneasy: []
+    panic: []
+  - trigger: 13
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Palya\xE7o. Biliyorum, biliyorum. Nefes al Jack."
+    - "Korkma, sadece turta at\u0131yor. Y\xFCz\xFCne. S\xFCrekli."
+    - "\xC7ocukken do\u011Fum g\xFCn\xFCndeki palya\xE7o buydu, de\u011Fil mi? Hesapla\u015Fma
+      vakti."
+    - "K\u0131rm\u0131z\u0131 burun. Kocaman ayakkab\u0131lar. Ve senin titreyen
+      dizlerin."
+    uneasy: []
+    panic: []
+  - trigger: 14
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Duvarda ko\u015Fuyorsun. Fizik \xF6\u011Fretmenin a\u011Fl\u0131yor."
+    - "Dolap kap\u0131s\u0131nda ko\u015Fmak. Kira kontrat\u0131nda b\xF6yle bir
+      madde yoktu."
+    - "Yer\xE7ekimi \u015Fik\xE2yet etti. Dosyaland\u0131."
+    - "Bir anime sahnesi. Ama k\xF6t\xFC \xE7izilmi\u015F."
+    uneasy: []
+    panic: []
+  - trigger: 15
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Posta kutular\u0131n\u0131n alt\u0131ndan kayd\u0131n. Faturalar da b\xF6yle
+      ge\xE7ip gidiyor zaten."
+    - "Kayarken bile utan\xE7 verici g\xF6r\xFCnmeyi ba\u015Fard\u0131n."
+    - "Pantolonun y\u0131rt\u0131lmad\u0131 umar\u0131m. R\xFCya da olsa."
+    uneasy: []
+    panic: []
+  - trigger: 16
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Zincirli Kama! Art\u0131k uzaktan da sakar olabilirsin."
+    - "Kanca ald\u0131n. L\xFCtfen tavana tak\u0131lma."
+    - "Silah zincirli, sen de ba\u011F\u0131ml\u0131. Anime'ye."
+    uneasy: []
+    panic: []
+  - trigger: 17
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Tuvalet k\xE2\u011F\u0131d\u0131na as\u0131l\u0131yorsun. Bu r\xFCya beni
+      de yoruyor."
+    - "\xC7ekil, b\u0131rak, u\xE7. Hayat\u0131n da b\xF6yle olsa ke\u015Fke."
+    - "Kancay\u0131 b\u0131rakmay\u0131 unutma. B\u0131rakmak senin zay\u0131f noktan."
+    uneasy: []
+    panic: []
+  - trigger: 18
+    chance: 0.7
+    interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - "Enerji i\xE7ece\u011Fi. Ate\u015Fin vard\u0131, de\u011Fil mi? Harika fikir."
+    - Kalbin ritim tutuyor. Rock ritmi.
+    - "Kafein, \u015Feker ve r\xFCya. Doktorun bunu bilmesin."
+    - "\u0130\xE7tin. \u015Eimdi g\xF6zlerin d\xF6n\xFCyor. Daha \xE7ok."
+    uneasy: []
+    panic: []
+  - trigger: 19
+    chance: 0.6
+    interrupt: 0
+    onlyOnce: 0
+    minInterval: 20
+    calm:
+    - "Can\u0131n azald\u0131. Ben de az kald\u0131m, ama senden de\u011Fil."
+    - "K\u0131rm\u0131z\u0131 yan\u0131p s\xF6n\xFCyor. Yang\u0131n alarm\u0131 de\u011Fil,
+      sensin."
+    - Biraz daha dayan. Tuvalet bekliyor. Mesane bekliyor.
+    uneasy:
+    - "Dikkat et! Yani... \xF6lme. Galiba istemiyorum."
+    panic:
+    - "\xD6l! Hay\u0131r, \xF6lme! Karars\u0131z\u0131m!"
+  - trigger: 20
+    chance: 1
+    interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - Duruyor musun? Mesanen durmuyor.
+    - "R\xFCyada bile ertelemeye devam. Sayg\u0131 duyuyorum."
+    - "Hey. H\xE2l\xE2 burada m\u0131s\u0131n? Ben buraday\u0131m. Maalesef."
+    - "Uyuyakald\u0131n m\u0131? R\xFCyada? \u0130kinci kat r\xFCya m\u0131 bu?"
+    - Tuvalet kendi kendine gelmeyecek Jack.
+    uneasy: []
+    panic: []
+  - trigger: 21
+    chance: 1
+    interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - "Ayn\u0131 yerde \xFC\xE7\xFCnc\xFC kez. Buras\u0131 art\u0131k senin evin."
+    - "\u0130stersen ben deneyeyim. Kanatlar\u0131m var en az\u0131ndan."
+    - "Tekrar tekrar ayn\u0131 hata. T\u0131pk\u0131 mesajlar\u0131na cevap vermedi\u011Fin
+      o k\u0131z gibi."
+    - "Bu ge\xE7i\u015Fi ezberledin. Yanl\u0131\u015F yapmay\u0131."
+    - "Derin nefes. Sonra z\u0131pla. S\u0131ras\u0131 \xF6nemli."
+    uneasy: []
+    panic: []
+  - trigger: 22
+    chance: 0.8
+    interrupt: 0
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - "D\xF6v\xFC\u015Fmeden ge\xE7tin. Aura da seni ge\xE7ti."
+    - "Ka\xE7t\u0131n. Tan\u0131d\u0131k bir his, de\u011Fil mi?"
+    - "D\xFC\u015Fmanlar el sall\u0131yor. Arkandan. G\xFClerek."
+    uneasy: []
+    panic: []
+  - trigger: 23
+    chance: 1
+    interrupt: 1
+    onlyOnce: 0
+    minInterval: 0
+    calm:
+    - "Gizli k\xF6\u015Feyi buldun. Ke\u015Fke \xF6dev teslim tarihlerini de b\xF6yle
+      bulsan."
+    - "Sabunlu\u011Fun \xFCst\xFCnde enerji i\xE7ece\u011Fi. R\xFCyan senden daha
+      d\xFCzenli."
+    - "Merak ettin, e\u011Fildin, buldun. Hayat\u0131nda bunu daha s\u0131k yap."
+    uneasy: []
+    panic: []
+  - trigger: 24
+    chance: 1
+    interrupt: 1
+    onlyOnce: 1
+    minInterval: 0
+    calm:
+    - "Du\u015F kabininde duvardan duvara s\u0131\xE7r\u0131yorsun. Normal insanlar
+      burada \u015Fark\u0131 s\xF6yler."
+    - "Fayanslar kaygan. Ama senin \xF6zg\xFCvenin kadar de\u011Fil."
+    uneasy: []
+    panic: []

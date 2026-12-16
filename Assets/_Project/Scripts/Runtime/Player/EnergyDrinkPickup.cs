@@ -21,6 +21,9 @@ namespace FeverDream.Player
 
         private Vector3 visualRest;
 
+        /// <summary>Raised when any energy drink is drunk (the alter ego comments on it).</summary>
+        public static event System.Action<EnergyDrinkPickup> AnyDrunk;
+
         private void Reset()
         {
             GetComponent<Collider>().isTrigger = true;
@@ -60,6 +63,13 @@ namespace FeverDream.Player
             player.Combo.AddAuraBoost(auraMultiplier, boostSeconds);
             GameMessages.Post(string.Format(message, auraMultiplier.ToString("0.#"), Mathf.RoundToInt(boostSeconds)), 2.2f);
             gameObject.SetActive(false);
+            AnyDrunk?.Invoke(this);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            AnyDrunk = null;
         }
     }
 }
