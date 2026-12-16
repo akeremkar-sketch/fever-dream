@@ -9,8 +9,12 @@ namespace FeverDream.AlterEgo
     {
         public AlterEgoEvent trigger;
         [Range(0f, 1f)] public float chance = 1f;
-        [Tooltip("Speak even while another line is on cooldown.")]
+        [Tooltip("Important line: jumps the queue and may cut off a line that is not important.")]
         public bool interrupt;
+        [Tooltip("Speak at most once per level (the \"first ...\" events).")]
+        public bool onlyOnce;
+        [Tooltip("Seconds before this event may speak again, on top of the shared cooldown. 0 = only the shared cooldown.")]
+        [Min(0f)] public float minInterval;
         [TextArea(1, 3)] public string[] calm = new string[0];
         [TextArea(1, 3)] public string[] uneasy = new string[0];
         [TextArea(1, 3)] public string[] panic = new string[0];
