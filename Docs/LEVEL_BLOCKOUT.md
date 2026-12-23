@@ -76,6 +76,10 @@ Bunlar platformun **üstüne inme** mesafesidir. Karşı tarafın dik ve dolu bi
 kenara tutunup tırmanır: aynı yükseklikte koşarak ~9 m, kayıp zıplayarak ~11 m, 1 m yukarıya koşarak ~8 m geçilir. Bir
 boşluğun yalnızca duvar koşusu veya kancayla geçilmesini istiyorsan onu bundan uzun yap.
 
+Bu tablo **yeteneksiz** oyuncu içindir ve bölümler hep buna göre tasarlanır. Ana menüden alınan yetenekler sınırı aşar:
+çift zıplama 2.8 m yükselir (tırmanmayla ~5.2 m'ye çıkar), bunny hop 18 m/s'ye kadar hızlanır. Aşılmaması gereken
+kapı ve duvarları zeminden en az 6 m yüksek yap.
+
 ### Kenara tırmanma
 
 - İleri basarken önündeki kenarın üstü ayaklarının 0.9-2.4 m yukarısındaysa oyuncu kendiliğinden tırmanır, yerden de

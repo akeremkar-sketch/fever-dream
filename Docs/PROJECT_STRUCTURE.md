@@ -311,7 +311,7 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 
 - **Kayıt:** `Progression/GameProgress` oyuncunun ilerlemesini JSON olarak `Application.persistentDataPath` altındaki
   `fever_dream_save.json` dosyasında tutar: cüzdandaki Aura Puanı, her bölümün en iyi Aura'sı, yıldızı ve süresi, satın
-  alınan ve kuşanılan silah. Sıfırlamak için dosya silinir (Windows: `%USERPROFILE%/AppData/LocalLow/DefaultCompany/FeverDream`).
+  alınan ve kuşanılan silah, alınan ve menüden kapatılan yetenekler. Sıfırlamak için dosya silinir (Windows: `%USERPROFILE%/AppData/LocalLow/DefaultCompany/FeverDream`).
 - **Bölümler:** `Data/Progression/SO_Level_<NN>_<Ad>` (`LevelDefinition`): kayıt anahtarı (`id`, yayımlandıktan sonra
   değişmez), sahne adı, bölüm numarası, menü adı ve tanıtım cümlesi, renk, hedef mesajı ve 1-2-3 yıldız için gereken
   Aura. Oynanış sırası `SO_LevelCatalog`'dadır; bir bölüm, bir öncekini bir kez bitirince açılır.
@@ -326,6 +326,12 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   `PF_Weapon_ZincirliKama`) aynı açıyla sağda dik durur, bıçakları içe döner; savuruş ve silaha bakma hareketleri yine takılış açısından çalışır), mağaza simgesi
   (`UI/Sprites/UI_Icon_Weapon_<Ad>`, modelden render edildi) ve 1-5 arası mağaza değerleri. Sıra `SO_WeaponCatalog`'dadır;
   ilki (Katana) baştan sahiptir. `TsunagiWeapon.Equip` formu ve görünümü değiştirir.
+- **Yetenekler:** `Data/Progression/SO_Ability_<Ad>` (`AbilityDefinition`): hangi yeteneği açtığı (`PlayerAbility`, kayıt
+  anahtarıdır; sayıları değişmez), ad, açıklama, tuş, kullanım cümlesi, fiyat, renk ve simge
+  (`UI/Sprites/UI_Icon_Ability_<Ad>`). Sıra `SO_AbilityCatalog`'dadır. Alınan ve açık olan yetenekleri bölüm başında
+  `LevelSession` oyuncuya verir; davranışları `PlayerMovement` ve `PlayerDodge` içinde, ayarları
+  `SO_PlayerMovement_Default`'tadır. Yeni yetenek: `PlayerAbility`'ye bir değer, `LevelSession.GrantAbilities`'e bir satır,
+  bir `SO_Ability_<Ad>`, katalogda bir sıra ve menüde bir `AbilityCard`.
 - **Silah hareketleri:** her hareket setinin `motion` alanı `Data/Combat/SO_Motion_<Ad>` (`WeaponMotion`) dosyasını gösterir.
   Dosyada setin kullandığı her savuruş türü (`SwingType`) için bir hazırlık pozu ve vuruştan sonra geçilen pozlar, bir de
   silaha bakma (inceleme) anahtarları vardır. Pozlar kamera uzayındadır ve modelin takılış açısına göre yazılır. Bıçak
@@ -342,7 +348,8 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   teslimi; sahnede durduğu sürece kanca kilitlidir, alınınca açılır, duyuru ve kanca ipucu çıkar. Ekrana kısa duyuru için
   `Core/GameMessages.Post`, hareket ipucu için `Core/GameHints.Show` (tuş ve metin; HUD'daki `HintPanel` gösterir).
 - **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, beşerli iki sırada 10 `LevelCard`), `WeaponShop` (`WeaponShopView`,
-  4 `WeaponCard`; kuşanılan silahın düğmesi koyu yazılı camgöbeğidir, satın al ve kuşan düğmeleri mor), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
+  4 `WeaponCard`; kuşanılan silahın düğmesi koyu yazılı camgöbeğidir, satın al ve kuşan düğmeleri mor), `AbilityShop` (`AbilityShopView`,
+  4 `AbilityCard`; alınan yeteneğin düğmesi onu açıp kapatır, açıkken aynı camgöbeği görünüm: `ActiveButtonStyle`), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
   isimler prefab'daki metinlerdir), `Wallet` (`WalletLabel`, her sayfada sağ üstte). Kartlar `PF_PauseMenu`'deki kart, başlık ve düğme
   stilinden kopyalandı. HUD'da Aura sayacının altında `StarMeter` (`HudStarMeter`) bölümün yıldız ilerlemesini gösterir.
 
