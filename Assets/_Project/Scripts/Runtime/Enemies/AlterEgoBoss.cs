@@ -41,6 +41,8 @@ namespace FeverDream.Enemies
         [SerializeField, Min(0f)] private float circleClearance = 7f;
         [Tooltip("Distance it slides away to while it sinks after a stall.")]
         [SerializeField, Min(0f)] private float stalledClearance = 2.8f;
+        [Tooltip("Stays at least this high until it has slid clear of the player, so it never sinks onto their head.")]
+        [SerializeField, Min(0f)] private float overheadHeight = 3f;
 
         [Header("Attacks")]
         [SerializeField, Min(0.1f)] private float hoverSeconds = 2.1f;
@@ -72,6 +74,7 @@ namespace FeverDream.Enemies
         public string BossName => bossName;
         public float HealthNormalized => Health.Normalized;
         public bool IsStalled => phase == Phase.Stalled;
+        public bool IsFighting => phase != Phase.Waiting;
 
         private int HealthThird => Health.Normalized > 0.66f ? 0 : Health.Normalized > 0.33f ? 1 : 2;
         private Vector3 FloorCenter => Arena != null ? new Vector3(Arena.Center.x, HomePosition.y, Arena.Center.z) : HomePosition;
@@ -150,7 +153,7 @@ namespace FeverDream.Enemies
                 case Phase.Aim:
                     // Backs up a little and drops to the player's height before it comes.
                     Face(targetPosition);
-                    FlyTo(transform.position + AwayFrom(targetPosition) * 1.5f, lowHeight + 1.2f, Settings.moveSpeed);
+                    FlyTo(transform.position + AwayFrom(targetPosition) * 1.5f, FloorBelow() + lowHeight + 1.2f, Settings.moveSpeed);
                     if (phaseTime >= aimSeconds)
                     {
                         diveDirection = -AwayFrom(targetPosition);
@@ -165,8 +168,11 @@ namespace FeverDream.Enemies
                 case Phase.Stalled:
                     Face(targetPosition);
                     // Only while it sinks: afterwards it holds still so the player can walk up and hit it.
-                    bool sinking = transform.position.y > HomePosition.y + lowHeight + 0.3f;
-                    FlyTo(sinking ? KeepClear(transform.position, targetPosition, stalledClearance) : transform.position, lowHeight, Settings.moveSpeed);
+                    float floor = FloorBelow();
+                    bool sinking = transform.position.y > floor + lowHeight + 0.3f;
+                    bool overhead = sinking && Flat(transform.position - targetPosition).magnitude < Settings.bodyRadius + 0.6f;
+                    FlyTo(sinking ? KeepClear(transform.position, targetPosition, stalledClearance) : transform.position,
+                        floor + (overhead ? overheadHeight : lowHeight), sinking ? Settings.strikeSpeed : Settings.moveSpeed);
                     if (phaseTime >= stalledSeconds)
                     {
                         StartRound();
@@ -178,7 +184,7 @@ namespace FeverDream.Enemies
         private void TickDive(PlayerContext target)
         {
             Face(transform.position + diveDirection);
-            float climb = (HomePosition.y + lowHeight - transform.position.y) * 6f;
+            float climb = (FloorBelow() + lowHeight - transform.position.y) * 6f;
             targetVelocity = diveDirection * Settings.strikeSpeed + Vector3.up * climb;
             if (!contactSpent && TryContactHit(target, Settings.contactRadius, diveDirection))
             {
@@ -206,7 +212,7 @@ namespace FeverDream.Enemies
         {
             orbitAngle += orbitDegreesPerSecond * (1f + 0.25f * HealthThird) * Time.deltaTime;
             Vector3 offset = Quaternion.Euler(0f, orbitAngle, 0f) * Vector3.forward * orbitRadius;
-            FlyTo(KeepClear(FloorCenter + offset, playerPosition, circleClearance), hoverHeight + Mathf.Sin(Time.time * 1.7f) * 0.5f, Settings.moveSpeed);
+            FlyTo(KeepClear(FloorCenter + offset, playerPosition, circleClearance), HomePosition.y + hoverHeight + Mathf.Sin(Time.time * 1.7f) * 0.5f, Settings.moveSpeed);
         }
 
         /// <summary>Horizontal direction from the player to the saucer; its own back when it is right above them.</summary>
@@ -233,10 +239,21 @@ namespace FeverDream.Enemies
             return clear;
         }
 
-        /// <summary>Steers towards a point, <paramref name="height"/> above the arena floor.</summary>
+        /// <summary>
+        /// Height of the ground right under the saucer. The arena has steps: measured from its own perch, a low saucer
+        /// would hang at eye level over the deeper parts.
+        /// </summary>
+        private float FloorBelow()
+        {
+            return Physics.Raycast(transform.position + Vector3.up, Vector3.down, out var hit, hoverHeight + 6f, EnvironmentMask, QueryTriggerInteraction.Ignore)
+                ? hit.point.y
+                : HomePosition.y;
+        }
+
+        /// <summary>Steers towards a point at the given world height.</summary>
         private void FlyTo(Vector3 point, float height, float speed)
         {
-            point.y = HomePosition.y + height;
+            point.y = height;
             targetVelocity = Vector3.ClampMagnitude((point - transform.position) * 2.5f, speed);
         }
 
@@ -318,7 +335,7 @@ namespace FeverDream.Enemies
             else
             {
                 Vector3 local = transform.InverseTransformDirection(Body.linearVelocity);
-                pose = Quaternion.Euler(Mathf.Clamp(local.z * 1.6f, -24f, 24f), 0f, Mathf.Clamp(-local.x * 2f, -20f, 20f));
+                pose = Quaternion.Euler(Mathf.Clamp(local.z * 1.2f, -14f, 14f), 0f, Mathf.Clamp(-local.x * 2f, -20f, 20f));
             }
             visual.localRotation = Quaternion.Slerp(visual.localRotation, pose, 1f - Mathf.Exp(-6f * Time.deltaTime));
         }

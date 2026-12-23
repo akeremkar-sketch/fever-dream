@@ -47,11 +47,6 @@ namespace FeverDream.EditorTools.Import
                 new Bounds(new Vector3(-36.3f, 7f, 0f), new Vector3(1f, 14.2f, 12.1f))),
             new Cut("515df98e7848fd244af37a752987c79d", "Area_OfficeFloor",
                 new Bounds(new Vector3(-24.27f, 6.8f, 0f), new Vector3(0.72f, 13.7f, 36.1f))),
-
-            // A speck of the alter ego's hair floats two metres below its saucer.
-            // Model: Art/Models/Characters/SM_Char_AlterEgo.fbx
-            new Cut("020615f7c86953649b56c916febe17db", "AlterEgo_Character",
-                new Bounds(new Vector3(0f, -2f, 0f), new Vector3(4f, 0.3f, 4f))),
         };
 
         /// <summary>Raise this whenever <see cref="Cuts"/> changes, so Unity imports the models again.</summary>

@@ -117,6 +117,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: FD_Teal
+    second: {fileID: 2100000, guid: 1ee1e2301e9aa5a4296bef0e7a224bf5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: FD_White
     second: {fileID: 2100000, guid: c1cf3ab5f50bdcd478db17c515158a0f, type: 2}
   - first:

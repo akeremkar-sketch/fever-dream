@@ -134,6 +134,9 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
   düşman yenilmesi (boşluğa düşme dahil), kontrol noktası, bölüm sonu. Replikler toplam Aura arttıkça alaycıdan
   paniğe kayar. Bölüm bitince kombo replikleri bölüm sonu repliğinin üstüne konuşmaz.
 
+- **Görünüş:** roketli diskin üstünde, güneş gözlüğü burnuna kaymış dev bir güvercin kafası (GDD 1.2). Kafasını gerçek
+  güvercin gibi kesik kesik oynatır, göz kırpar, konuşurken gagası açılır, kayan gözlüğünü kafa atıp geri oturtur.
+  Boss dövüşünde kaşlarını çatar, motoru tekleyince sersemler. Ana menüde oyuncuya ve seçilen düğmeye bakar.
 - **Alter ego görünür (v0.4, `AlterEgoCompanion`):** konuşurken roketli diskiyle balonun yanına uçar, replik bitince
   gider. Çarpıştırıcısı yoktur. Bölüm 10'da kapalıdır; orada boss kendi replikleriyle konuşur (`SO_AlterEgo_Boss`).
 
@@ -249,8 +252,8 @@ Havada ışık zerrecikleri süzülür. Ayrıntılar `Docs/PROJECT_STRUCTURE.md`
 
 ## Kapsam dışı (sonraki adımlar)
 
-Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack ve alter
-ego animasyonları (`SM_Char_Jack` ve `SM_Char_AlterEgo` iskeletsizdir; Jack yalnızca ana menüde durur), ses ve
+Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack'in
+animasyonları (`SM_Char_Jack` iskeletsizdir ve şu an hiçbir sahnede yoktur), ses ve
 seslendirme, ayarlar menüsü, tuvalet arayışının hikâye akışı.
 
 ## Test durumu (v0.1)
