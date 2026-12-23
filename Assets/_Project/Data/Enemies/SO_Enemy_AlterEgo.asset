@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85af579d5b2a434e9c4249f33992680, type: 3}
+  m_Name: SO_Enemy_AlterEgo
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Enemies.EnemySettings
+  displayName: Alter Ego
+  maxHealth: 420
+  moveSpeed: 10
+  acceleration: 20
+  groundFriction: 14
+  turnSpeed: 420
+  detectionRange: 60
+  gravity: -25
+  bodyRadius: 1.6
+  attackRange: 2.2
+  dodgeLeniency: 2.5
+  attackWindup: 0.8
+  attackRecovery: 0.6
+  attackCooldown: 1.5
+  attackDamage: 20
+  attackKnockback: 11
+  staggerDuration: 0.35
+  knockbackResistance: 1
+  launchResistance: 1
+  juggleUpSpeed: 2.5
+  airHoldDuration: 0.6
+  airHoldGravityScale: 0.1
+  windupInterruptStaggerMultiplier: 1
+  guardBreakDuration: 2.5
+  guardFrontArc: 0.3
+  preferredDistance: 11
+  projectileSpeed: 14
+  projectileGravity: -5
+  projectileLifetime: 6
+  strafeSwitchInterval: 1.6
+  aimLeadFactor: 0.4
+  projectileCount: 1
+  projectileFanAngle: 24
+  strikeSpeed: 19
+  strikeAcceleration: 70
+  strikeSeconds: 1.3
+  strikeSteering: 20
+  contactRadius: 2
+  contactHeight: 1.7
+  wallStunSeconds: 0
+  leapUpSpeed: 9
+  suctionSpeed: 0
+  suctionRange: 9
