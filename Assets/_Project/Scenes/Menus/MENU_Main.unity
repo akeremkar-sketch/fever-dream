@@ -17862,7 +17862,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "PROTOT\u0130P V0.3   \xB7   OYUNDA  ESC: DURAKLAT   \xB7   F1: KONTROLLER"
+  m_Text: "PROTOT\u0130P V0.4   \xB7   OYUNDA  ESC: DURAKLAT   \xB7   F1: KONTROLLER"
 --- !u!222 &1050098716
 CanvasRenderer:
   m_ObjectHideFlags: 0
