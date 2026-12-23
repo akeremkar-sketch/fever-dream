@@ -150,6 +150,6 @@ birinci şahıs parkur, neon renkli kombo/aksiyon sahneleri, mor-camgöbeği rü
 | Bölüm sayısı | Yazılı GDD: 5 lineer bölüm | 10 bölüm (proje sahibi, v0.4) |
 | Alter ego finali | Yazılı GDD: Jack alter ego'ya dönüşür | Prototipte Bölüm 10'da boss dövüşü (öneri, onay bekliyor); dönüşüm sahnesi yok |
 | Skor | Yazılı GDD: skor veya puan tablosu yok | Bölümün Aura'sı 0-3 yıldıza çevrilir; puan tablosu yok (proje sahibi, v0.3) |
-| Aura harcama | Yazılı GDD: yalnızca kontrol noktalarında | Ana menüdeki silah mağazasında; Tsunagi formları satın alınır (proje sahibi, v0.3) |
+| Aura harcama | Yazılı GDD: yalnızca kontrol noktalarında | Ana menüdeki silah mağazasında; Tsunagi formları satın alınır (proje sahibi, v0.3). Yetenekler sayfasında hareket yetenekleri de satılır: çift zıplama, bunny hop, çift atılma, duvar ustası (proje sahibi, v0.4) |
 
 Prototip kararlarının tamamı için bkz. `Docs/PROTOTYPE_PLAN.md`.

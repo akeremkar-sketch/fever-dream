@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245068d48d1c0aa4090b6323352c0502, type: 3}
+  m_Name: SO_Ability_LongWallRun
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.AbilityDefinition
+  ability: 4
+  displayName: DUVAR USTASI
+  description: "Duvarda \xE7ok daha uzun ko\u015F. Duvara de\u011Fmek \xE7ift z\u0131plamay\u0131
+    da yeniler."
+  key: SPACE
+  howTo: "DUVARA DO\u011ERU ZIPLA, W'Y\u0130 BASILI TUT"
+  price: 1800
+  icon: {fileID: 21300000, guid: 584376bc21be0044d85b875fbe9a28a4, type: 3}
+  accent: {r: 1, g: 0.72, b: 0.3, a: 1}

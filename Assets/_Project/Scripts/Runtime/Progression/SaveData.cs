@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FeverDream.Player;
 
 namespace FeverDream.Progression
 {
@@ -17,5 +18,8 @@ namespace FeverDream.Progression
         public List<LevelRecord> levels = new List<LevelRecord>();
         public List<string> ownedWeapons = new List<string>();
         public string equippedWeapon = "";
+        public List<PlayerAbility> ownedAbilities = new List<PlayerAbility>();
+        /// <summary>Owned, but switched off in the menu.</summary>
+        public List<PlayerAbility> disabledAbilities = new List<PlayerAbility>();
     }
 }

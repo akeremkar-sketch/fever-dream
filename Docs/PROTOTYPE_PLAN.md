@@ -20,6 +20,7 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
 | Yıldızlar | Bölümde kazanılan Aura üç eşikle 0-3 yıldıza çevrilir (GDD'deki "skor yok" kuralının yerine) | Proje sahibi (v0.3) |
 | Aura harcama | Bölüm sonunda kazanılan Aura kalıcı cüzdana eklenir; ana menüdeki mağazada harcanır (kontrol noktası dükkânı yerine) | Proje sahibi (v0.3) |
 | Silahlar | Tsunagi'nin Zincirli Kama, Orak ve Devasa Kılıç formları mağazadan alınır; bölüme kuşanılan form ile girilir | GDD (Tsunagi formları) + proje sahibi (v0.3) |
+| Yetenekler | Bunny hop (CS tarzı) ve çift zıplama gibi hareket yetenekleri ana menüden Aura Puanı ile açılır; bölümler onlarsız da bitirilebilir | Proje sahibi (v0.4) |
 
 ## Varsayımlar (onay bekliyor, kolayca değiştirilebilir)
 
@@ -177,6 +178,15 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
 - **Cüzdan:** her bitiriş bölümün bütün Aura'sını cüzdana ekler (tekrar oynamak hem yıldız hem para kazandırır).
 - **Mağaza (ana menü > Silahlar):** Katana (baştan), Zincirli Kama 1200, Orak 2800, Devasa Kılıç 5000 Aura. Alınan silah
   kuşanılır; sahip olunanlar arasında geçiş ücretsizdir.
+- **Yetenekler (ana menü > Yetenekler):** alınan yetenek her bölümde çalışır, kartından ücretsiz açılıp kapatılır.
+  Fiyatlar ilk değerdir, oynayarak ayarlanacak.
+
+| Yetenek | Aura | Ne yapar |
+| --- | --- | --- |
+| Çift Zıplama | 1500 | Havada bir zıplama daha (+1.4 m), basılan yöne döner. Yere, duvar koşusuna veya kancaya geçince yenilenir |
+| Bunny Hop | 3000 | Space basılıyken yere değer değmez yeniden zıplar, hız düşmez; düz sekiş 13 m/s'ye, havada A/D + fareyle dönüş (strafe) 18 m/s'ye kadar hızlandırır |
+| Çift Atılma | 2000 | Kaçınmanın hemen ardından bekleme olmadan bir atılma daha |
+| Duvar Ustası | 1800 | Duvar koşusu 1.6 kat uzun sürer (1.8 sn yerine ~2.9 sn) |
 
 | Form | Karakter |
 | --- | --- |
@@ -343,6 +353,7 @@ derlenmiş sürüm.
 - [ ] Sonuç ekranı yıldızları, rekoru ve cüzdana eklenen Aura'yı doğru gösteriyor; Sonraki Bölüm bir sonraki sahneyi açıyor.
 - [ ] Ana menüde bitirilen bölümün yıldızları görünüyor, sonraki bölüm açılıyor.
 - [ ] Mağazada yeterli Aura ile silah alınıyor ve kuşanılıyor; bölümde o silahla dövüşülüyor.
+- [ ] Yetenekler sayfasında Aura ile yetenek alınıyor, kapatılıp açılıyor; bölümde çalışıyor.
 - [ ] Turnike, bariyer ve asansör arena temizlenince açılıyor.
 - [ ] Enerji içeceği canı dolduruyor ve Aura çarpanını gösteriyor.
 - [ ] Bölüm 2-10 baştan sona oynanabiliyor.

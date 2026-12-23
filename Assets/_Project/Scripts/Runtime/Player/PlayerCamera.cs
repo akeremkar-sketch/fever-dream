@@ -43,12 +43,14 @@ namespace FeverDream.Player
         private void OnEnable()
         {
             GamePause.Changed += HandlePauseChanged;
+            movement.AirJumped += HandleAirJumped;
             SetCursorLocked(!GamePause.IsPaused);
         }
 
         private void OnDisable()
         {
             GamePause.Changed -= HandlePauseChanged;
+            movement.AirJumped -= HandleAirJumped;
             SetCursorLocked(false);
         }
 
@@ -59,6 +61,9 @@ namespace FeverDream.Player
                 ApplyLook();
             }
         }
+
+        /// <summary>The view widens at once and eases back by itself.</summary>
+        private void HandleAirJumped() => viewCamera.fieldOfView += settings.airJumpFovKick;
 
         private static void HandlePauseChanged(bool paused) => SetCursorLocked(!paused);
 
@@ -103,6 +108,10 @@ namespace FeverDream.Player
                 case MovementState.WallRunning: targetFov += settings.wallRunFovBoost; break;
                 case MovementState.Grappling: targetFov += settings.grappleFovBoost; break;
                 case MovementState.Grounded when movement.IsSprinting: targetFov += settings.sprintFovBoost; break;
+                case MovementState.Airborne when movement.BunnyHopUnlocked:
+                    var speeds = movement.Settings;
+                    targetFov += settings.bunnyHopFovBoost * Mathf.InverseLerp(speeds.sprintSpeed, speeds.airStrafeMaxSpeed, movement.HorizontalSpeed);
+                    break;
             }
             viewCamera.fieldOfView = Mathf.Lerp(viewCamera.fieldOfView, targetFov, Sharpness(settings.fovSharpness, dt));
 

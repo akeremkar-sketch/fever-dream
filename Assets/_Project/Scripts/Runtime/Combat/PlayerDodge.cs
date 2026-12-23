@@ -20,10 +20,13 @@ namespace FeverDream.Combat
         private float dashEndTime;
         private Vector3 dashDirection;
         private bool perfectUsed;
+        private bool secondDash;
 
         public event Action Dodged;
         public event Action PerfectDodged;
 
+        /// <summary>Ability: a second dash is ready as soon as the first one ends.</summary>
+        public bool DoubleDashUnlocked { get; set; }
         public bool IsDashing => Time.time < dashEndTime;
 
         private void Awake()
@@ -45,8 +48,11 @@ namespace FeverDream.Combat
 
             var state = context.Movement.State;
             bool canDodge = state != MovementState.Mantling && state != MovementState.Grappling;
-            if (context.Input.DodgePressed && canDodge && Time.time >= lastDodgeTime + settings.dodgeCooldown)
+            bool recharged = Time.time >= lastDodgeTime + settings.dodgeCooldown;
+            bool followUp = DoubleDashUnlocked && !secondDash && !IsDashing;
+            if (context.Input.DodgePressed && canDodge && (recharged || followUp))
             {
+                secondDash = !recharged;
                 Begin();
             }
             if (IsDashing)
