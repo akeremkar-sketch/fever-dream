@@ -30,7 +30,7 @@ namespace FeverDream.UI
             var record = GameProgress.Record(level.id);
             chapterText.text = level.chapter.ToString();
             nameText.text = level.displayName;
-            taglineText.text = unlocked ? level.tagline : lockedText;
+            taglineText.text = TurkishText.Upper(unlocked ? level.tagline : lockedText);
             bestText.text = !unlocked ? "" : record.completed ? string.Format(bestFormat, record.bestAura) : newText;
             stars.Set(record.stars);
             stars.gameObject.SetActive(unlocked);
