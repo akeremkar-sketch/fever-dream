@@ -74,6 +74,7 @@ namespace FeverDream.Enemies
         public string BossName => bossName;
         public float HealthNormalized => Health.Normalized;
         public bool IsStalled => phase == Phase.Stalled;
+        public bool IsFighting => phase != Phase.Waiting;
 
         private int HealthThird => Health.Normalized > 0.66f ? 0 : Health.Normalized > 0.33f ? 1 : 2;
         private Vector3 FloorCenter => Arena != null ? new Vector3(Arena.Center.x, HomePosition.y, Arena.Center.z) : HomePosition;

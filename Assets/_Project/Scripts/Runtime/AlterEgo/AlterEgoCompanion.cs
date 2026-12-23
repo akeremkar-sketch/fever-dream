@@ -14,6 +14,7 @@ namespace FeverDream.AlterEgo
     {
         [Tooltip("The model. Hidden while the alter ego is silent.")]
         [SerializeField] private Transform visual;
+        [SerializeField] private PigeonHeadAnimator face;
         [Tooltip("Where it hovers while talking, in camera space (x right, y up, z forward).")]
         [SerializeField] private Vector3 talkOffset = new Vector3(-4.2f, -0.7f, 6.8f);
         [Tooltip("Where it comes from and leaves to, in camera space.")]
@@ -45,7 +46,12 @@ namespace FeverDream.AlterEgo
 
         private void OnDisable() => commentator.LineSpoken -= HandleLine;
 
-        private void HandleLine(string line, AuraTier tier) => talkUntil = Time.time + commentator.Lines.lineDuration;
+        private void HandleLine(string line, AuraTier tier)
+        {
+            talkUntil = Time.time + commentator.Lines.lineDuration;
+            // Closes its beak a little before the bubble goes.
+            face.Speak(commentator.Lines.lineDuration * 0.8f);
+        }
 
         /// <summary>After the camera has moved this frame, or the model would tremble against the view.</summary>
         private void LateUpdate()
@@ -83,8 +89,9 @@ namespace FeverDream.AlterEgo
             visual.localScale = fullScale * shownDistance;
             Vector3 toViewer = view.position - visual.position;
             toViewer.y = 0f;
-            float lean = Mathf.Sin(Time.time * 9f) * (talking ? 3f : 0f);
+            float lean = Mathf.Sin(Time.time * 2.7f) * 3f;
             visual.rotation = Quaternion.LookRotation(toViewer) * Quaternion.Euler(0f, 0f, lean + (1f - eased) * 25f);
+            face.LookAt(view.position);
         }
     }
 }
