@@ -1,17 +1,18 @@
 using System;
+using FeverDream.Player;
 using UnityEngine;
 
 namespace FeverDream.Progression
 {
     /// <summary>
     /// The player's progress between sessions: Aura Points in the bank, best result per level, owned and equipped
-    /// weapons. Loaded on first use and saved after every change.
+    /// weapons, movement abilities. Loaded on first use and saved after every change.
     /// </summary>
     public static class GameProgress
     {
         private static SaveData data;
 
-        /// <summary>Raised after any change (bank, records, weapons).</summary>
+        /// <summary>Raised after any change (bank, records, weapons, abilities).</summary>
         public static event Action Changed;
 
         private static SaveData Data => data ?? (data = SaveStore.Load());
@@ -86,7 +87,41 @@ namespace FeverDream.Progression
             Save();
         }
 
-        /// <summary>Starts over: no Aura, no records, only the starting weapon.</summary>
+        public static bool OwnsAbility(PlayerAbility ability) => Data.ownedAbilities.Contains(ability);
+
+        /// <summary>Owned and not switched off.</summary>
+        public static bool IsAbilityActive(PlayerAbility ability) => OwnsAbility(ability) && !Data.disabledAbilities.Contains(ability);
+
+        public static bool Buy(AbilityDefinition definition)
+        {
+            if (OwnsAbility(definition.ability) || Data.auraBank < definition.price)
+            {
+                return false;
+            }
+            Data.auraBank -= definition.price;
+            Data.ownedAbilities.Add(definition.ability);
+            Save();
+            return true;
+        }
+
+        public static void SetAbilityActive(PlayerAbility ability, bool active)
+        {
+            if (!OwnsAbility(ability) || active == IsAbilityActive(ability))
+            {
+                return;
+            }
+            if (active)
+            {
+                Data.disabledAbilities.Remove(ability);
+            }
+            else
+            {
+                Data.disabledAbilities.Add(ability);
+            }
+            Save();
+        }
+
+        /// <summary>Starts over: no Aura, no records, no abilities, only the starting weapon.</summary>
         public static void ResetAll()
         {
             data = new SaveData();

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245068d48d1c0aa4090b6323352c0502, type: 3}
+  m_Name: SO_Ability_BunnyHop
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.AbilityDefinition
+  ability: 2
+  displayName: BUNNY HOP
+  description: "Yere de\u011Fdi\u011Fin an yeniden z\u0131pla, h\u0131z\u0131n hi\xE7
+    d\xFC\u015Fmesin. Her seki\u015F biraz daha h\u0131zl\u0131."
+  key: SPACE + A / D
+  howTo: "SPACE'\u0130 BASILI TUT. HAVADA W'Y\u0130 BIRAK, A/D + FAREYLE D\xD6N:
+    HIZLAN"
+  price: 3000
+  icon: {fileID: 21300000, guid: f1b91864981b7134b9299f2cf13bd2c5, type: 3}
+  accent: {r: 1, g: 0.42, b: 0.68, a: 1}
