@@ -175,8 +175,14 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
   duruyordu. Yerine kapı hizasında `Glow_Doorway` ve zeminde `Glow_DoorwayFloor` vardır; ikisi de
   `Art/Materials/VFX/M_FX_DoorGlow` (saydam, toplamalı) kullanır: kapı parlar ama içerisi görünür.
 - `SM_Char_AlterEgo` (diski kitten, güvercin kafası) ve `SM_Char_Jack` kit modellerinin yerine projede yapıldı. Kitin
-  aynı adlı dosyalarıyla değiştirilmez; dünyaya bakan yüzleri kitteki gibi -Z yönündedir. `VFX/IdleHover` menüdeki
-  ikisine hareket verir (güvercin süzülür, Jack kıpırdanır).
+  aynı adlı dosyalarıyla değiştirilmez; dünyaya bakan yüzleri kitteki gibi -Z yönündedir. Jack modeli
+  şu an hiçbir sahnede kullanılmaz.
+- **Güvercin kafası:** her yerde `Prefabs/Characters/PF_AlterEgo_Head` kullanılır (menü, `PF_AlterEgo_Pigeon`,
+  `PF_Boss_AlterEgo`); model doğrudan konmaz. İskeleti yoktur: oynayan her parça (`AlterEgo_Neck` > `AlterEgo_Head` >
+  `Jaw`, `EyeL/R`, `LidL/R`, `BrowL/R`, `Glasses`, `Crest`; ayrıca `FlameL/R`) ekleminden dönen ayrı bir nesnedir ve
+  `AlterEgo/PigeonHeadAnimator` ile hareket eder. Model yenilenirse parça adları ve pivotlar korunur. Bileşen dışarıdan
+  yönetilir: `AlterEgoCompanion` (konuşma), `AlterEgoBossFace` (öfke, sersemleme, darbe), `UI/MenuPigeonGaze` (menüde
+  seçilen düğmeye bakış). `VFX/IdleHover` menüdeki güvercini süzdürür.
 - Bütün bir odayı tek modelde getiren setler `SM_Area_<Ad>` / `PF_Area_<Ad>` adını taşır (`AptCorridor`, `Kitchen`,
   `MallAtrium`, `OfficeFloor`, `ToiletHall`). Setin zemini blockout zemininin 8 cm üstünde biter; sahnede kök, zemin
   yüksekliğinin 8 cm altına konur. Setin görüşü ya da geçişi kapatan duvarları `ModelGeometryCuts` ile kesilir. Mesh
