@@ -60,7 +60,7 @@ Docs/                       GDD, yapı, plan ve blockout belgeleri (Assets dış
 `Önek_Alan_Ad_Varyant`, PascalCase, boşluksuz, Türkçe karaktersiz. Örnek: `PF_Enemy_ToiletLidShield`,
 `M_Proto_WallRun`, `SO_Enemy_ClownThrower`, `L_01_DreamHome`.
 
-Bölüm sahneleri oynanış sırasıyla numaralanır: `L_<NN>_<Ad>` (`L_01_DreamHome` … `L_05_GiantToilet`). Menüler
+Bölüm sahneleri oynanış sırasıyla numaralanır: `L_<NN>_<Ad>` (`L_01_DreamHome` … `L_10_LastToilet`). Menüler
 sahneyi `SO_Level_<NN>_<Ad>` içindeki adla yükler; sahne yeniden adlandırılırsa o alan da güncellenir.
 
 | Tür | Önek | Tür | Önek |
@@ -112,6 +112,8 @@ Her sahnede kök seviyede yalnızca şu grup nesneleri bulunur (transform'ları 
   yapabilsin: `SO_PlayerMovement_Default`, `SO_PlayerCamera_Default`,
   `SO_PlayerCombat_Default` (can, kaçınma, hasar, yeniden doğma), `SO_Aura_Default`,
   `SO_Tsunagi_<Ad>` ve `SO_Motion_<Ad>` (silah başına), `SO_Enemy_*` (palyaço turtasının uçuşu dahil), `SO_AlterEgo_Pigeon`.
+  Boss'un uçuş ve saldırı ritmi istisnadır: tek bir prefab'da kullanıldığı için `PF_Boss_AlterEgo` > `AlterEgoBoss`
+  üzerindedir; canı ve hasarı `SO_Enemy_AlterEgo`'dadır.
   Prefab bileşenlerinde yalnızca referanslar ve görsel ayarlar (renkler, pozlar) kalır. Sahneye özgü ayarlar
   (`EnemyArena` üzerindeki saldırgan sınırı ve savaşı bırakma payı) sahnede durur.
 - Bir ayar dosyası atanmamışsa bileşen konsola hata yazar ve kendini kapatır (sessiz `NullReference` yerine).
@@ -172,6 +174,12 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
 - `PF_Prop_BathroomDoor`'da kitin ışık parçası (`BathroomDoor_Light`) kapalıdır: opaktı ve kapının 1.4 m arkasında
   duruyordu. Yerine kapı hizasında `Glow_Doorway` ve zeminde `Glow_DoorwayFloor` vardır; ikisi de
   `Art/Materials/VFX/M_FX_DoorGlow` (saydam, toplamalı) kullanır: kapı parlar ama içerisi görünür.
+- Bütün bir odayı tek modelde getiren setler `SM_Area_<Ad>` / `PF_Area_<Ad>` adını taşır (`AptCorridor`, `Kitchen`,
+  `MallAtrium`, `OfficeFloor`, `ToiletHall`). Setin zemini blockout zemininin 8 cm üstünde biter; sahnede kök, zemin
+  yüksekliğinin 8 cm altına konur. Setin görüşü ya da geçişi kapatan duvarları `ModelGeometryCuts` ile kesilir. Mesh
+  adları `Area_...` ile başlar, dosya adındaki `SM_` önekini taşımaz.
+- Karakter modellerinin FBX kökünde 90°'lik bir X dönüşü vardır. Prefab'da bu dönüşün üstüne Y 180 eklenir, yerine
+  yazılmaz; yoksa model yan yatar.
 - Duvar paneli olan dekor (`PF_Prop_ApartmentDoor`) blockout duvarının içine değil önüne konur: panelin yüzü duvar
   yüzünün birkaç santim önünde durur, yoksa kapılar duvarın içinde kalır. Panelin ucu başka bir duvarın yüzeyiyle aynı
   düzlemde bırakılmaz (iki yüzey titreşir); uç, o duvarın içine sokulur.
@@ -240,7 +248,7 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 
 - **Yazı tipi:** başlık, düğme ve sayılar `UI/Fonts/UI_Font_Bangers` (Google Fonts, SIL OFL 1.1; lisans dosyası yanında).
   Türkçe harflerin hepsi var, ama yalnızca büyük harf çizer: Türkçe metin elle büyük harfle yazılır (`BİR`, `BEKLİYOR`),
-  koddan gelen metin `HudView.TurkishUpper` gibi i→İ, ı→I dönüşümünden geçer. Uzun cümleler (alter ego repliği)
+  koddan gelen metin `TurkishText.Upper` (HUD'da `HudView.TurkishUpper`) ile i→İ, ı→I dönüşümünden geçer. Uzun cümleler (alter ego repliği)
   Unity'nin yerleşik yazı tipiyle kalır. Bangers satırları yerleşik yazı tipinden uzundur; metinlerde dikey taşma açıktır.
 - **Yazı efekti:** Bangers metinleri `UiStickerOutline` kullanır (8-12 yöne eşit dış çizgi ve çizgili şeklin sert
   gölgesi). Unity'nin `Outline` bileşeni yalnızca dört köşegen kopya çizer ve kalın çizgide tırtıklı görünür; metinde
@@ -296,6 +304,9 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 - **Renkler:** mürekkep `#1F1238` (panel), erik `#5C339E` (düğme), pembe `#FF6BAD` (vurgu, can, seçili düğme), macenta
   `#D12485` (sert gölge), camgöbeği `#4DEBFF` (Aura, ikinci gölge), krem `#FAF2FF` (yazı), koyu `#120821` (dış çizgi).
 
+- **Boss çubuğu (`PF_HUD` > `BossBar`, `HudBossBar`):** üst ortada isim etiketi ve 18 bölmeli can. Yalnızca
+  `AlterEgoBoss.Engaged` ile `Disengaged` arasında görünür.
+
 ## İlerleme, bölümler ve silahlar
 
 - **Kayıt:** `Progression/GameProgress` oyuncunun ilerlemesini JSON olarak `Application.persistentDataPath` altındaki
@@ -325,11 +336,12 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
   Setin kullandığı bir savuruş türü dosyada yoksa silah o hamlede kıpırdamaz ve konsola uyarı düşer.
 - **Oynanış prefab'ları (`Prefabs/Gameplay/`):** `PF_Gate_Turnstile` ve `PF_Gate_SecurityBarrier` (`ArenaGate`): bağlı
   arenanın son düşmanı düşene kadar geçidi kapalı tutar, sonra kanatları açar veya şeritleri indirir. `PF_Goal_AuraElevator`:
-  kapıları arena temizlenince açılan, içinde bölüm sonu tetikleyicisi olan asansör. `PF_Pickup_EnergyDrink`: canın %40'ını
+  kapıları arena temizlenince açılan, içinde bölüm sonu tetikleyicisi olan asansör. `PF_Gate_DreamDoor`: setlerin
+  kapı boşluğuna oturan enerji perdesi, aynı `ArenaGate` ile kalkar. `PF_Pickup_EnergyDrink`: canın %40'ını
   doldurur ve 12 sn boyunca kombo Aura'sını 1.5 ile çarpar. `PF_Pickup_ZincirliKama` (`ChainSicklePickup`): Zincirli Kama
   teslimi; sahnede durduğu sürece kanca kilitlidir, alınınca açılır, duyuru ve kanca ipucu çıkar. Ekrana kısa duyuru için
   `Core/GameMessages.Post`, hareket ipucu için `Core/GameHints.Show` (tuş ve metin; HUD'daki `HintPanel` gösterir).
-- **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, 5 `LevelCard`), `WeaponShop` (`WeaponShopView`,
+- **Menü sayfaları (`MENU_Main`):** `LevelSelect` (`LevelSelectView`, beşerli iki sırada 10 `LevelCard`), `WeaponShop` (`WeaponShopView`,
   4 `WeaponCard`; kuşanılan silahın düğmesi koyu yazılı camgöbeğidir, satın al ve kuşan düğmeleri mor), `Controls` (`PF_ControlsPanel`), `Credits` (`PF_CreditsPanel`, `CreditsPanel`: ekip, rol başına bir sütun;
   isimler prefab'daki metinlerdir), `Wallet` (`WalletLabel`, her sayfada sağ üstte). Kartlar `PF_PauseMenu`'deki kart, başlık ve düğme
   stilinden kopyalandı. HUD'da Aura sayacının altında `StarMeter` (`HudStarMeter`) bölümün yıldız ilerlemesini gösterir.

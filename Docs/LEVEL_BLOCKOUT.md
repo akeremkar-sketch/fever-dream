@@ -152,8 +152,10 @@ altındadır.
 - **`PF_Gate_Turnstile`** (20.6 m geniş, üç şerit) ve **`PF_Gate_SecurityBarrier`** (14.9 m geniş): arenanın çıkışına konur,
   `ArenaGate` > `Arena` alanına o arena bağlanır. Arenanın kalan genişliğini yanlardan duvarla kapat; geçidin direkleri
   12 m yükseğe kadar katıdır.
+- **`PF_Gate_DreamDoor`**: `PF_Area_` setlerinin çıkış kapısına konan enerji perdesi; bağlı arena temizlenince kalkar.
 - **`PF_Goal_AuraElevator`**: bölüm sonu asansörü; kapılar bağlı arena temizlenince açılır. Ön yüzü -Z'dedir, kabin +Z'ye
-  uzanır (18 m geniş, 8.4 m derin).
+  uzanır (18 m geniş, 8.4 m derin). Kabinin altına da zemin koy: arenanın zemini kapıda biterse oyuncu içeri girince
+  düşer.
 - **`PF_Pickup_EnergyDrink`**: zor bir arenanın girişine veya ortasına bir tane koy; büyük arenalara iki.
 - **`PF_Pickup_ZincirliKama`**: yalnızca Zincirli Kama'yı teslim eden bölüme (Bölüm 1), ilk kanca noktasından önce konur.
   Sahnede olduğu sürece kanca kilitlidir. Diğer bölümlere konmaz; orada kanca baştan açıktır.
@@ -177,6 +179,8 @@ altındadır.
   açık bırak, büyük engelleri kenarlara koy. Basamak çıkmaları da muhtemelen takılır (oyunda denenmedi): arena zeminini
   tek seviyede tut, gerekirse rampa kullan.
 - Palyaçolar oyuncuyu görmeden turta atmaz. Yüksek bir yerde iyi çalışırlar (örnek: Arena B'deki 4.1 m'lik çamaşır makineleri).
+- Yeni düşmanlar (Bölüm 6-10): araba ve sabun için en az 15 m'lik açık bir hat bırak; araba duvara çarpınca sersemlediği
+  için arenanın kenarı düz ve dolu duvar olsun. Süpürge dar koridorda iyi çalışır.
 - Denenmiş boyutlar: 24×32 m (3 işçi ve 1 kalkan) ve 26×40 m (2 işçi, 1 kalkan, 2 palyaço).
 
 ## ProBuilder
@@ -233,6 +237,21 @@ Perde ve çamaşır ipinin pivotu tepededir; asıldıkları yükseklikten aşağ
 Bu bölümlerde botla (sanal klavye) denenip geçilen geçişler: 7 m ve 8 m'lik bacalar, karşılıklı iki reyon arasında
 duvar değiştiren çift duvar koşusu (birinci duvarın sonuna ~4-7 m kala zıpla ve karşı tarafa yönel), üç kanca
 noktalı zincir (aralar 10 m, her biri 1.5 m yükselir), dosya dolabı merdiveni, yürüyen merdiven, yatak adaları.
+
+## Bölüm 6-10 kiti
+
+`PF_Area_...` setleri tek parça odalardır; kökü zemin yüksekliğinin 8 cm altına koy. Arenadaki kutu, setin iç ölçüsüdür.
+
+| Prefab | Sahne | Arena kutusu |
+| --- | --- | --- |
+| `PF_Area_Kitchen` | `L_06_NightKitchen` | 25×34 m |
+| `PF_Area_AptCorridor` | `L_07_EndlessCorridor` | 12×70 m |
+| `PF_Area_OfficeFloor` | `L_08_NightShift` | 34×47 m |
+| `PF_Area_MallAtrium` | `L_09_MallAtrium` | 44×47 m |
+| `PF_Area_ToiletHall` | `L_10_LastToilet` | 29×31 m, boss salonu |
+
+Boss (`PF_Boss_AlterEgo`) tuvalet kaidesinin üstünde bekler; uçuş yüksekliğini durduğu yerden, dönüşünün merkezini
+arenanın ortasından alır.
 
 ## Deneme ve teslim
 
