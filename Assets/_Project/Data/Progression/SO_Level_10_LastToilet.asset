@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b526b7648334a45afccde99348fa17, type: 3}
+  m_Name: SO_Level_10_LastToilet
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.LevelDefinition
+  id: l10_last_toilet
+  sceneName: L_10_LastToilet
+  chapter: 10
+  displayName: SON TUVALET
+  tagline: "Alter ego art\u0131k konu\u015Fmuyor, u\xE7uyor. Onu taht\u0131ndan indir,
+    gerisi sana kalm\u0131\u015F."
+  accent: {r: 1, g: 0.85, b: 0.35, a: 1}
+  preview: {fileID: 0}
+  goalMessage: "SON TUVALET! UYANMA VAKT\u0130!"
+  starThresholds: bc020000a4060000b80b0000

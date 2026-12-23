@@ -52,6 +52,9 @@ namespace FeverDream.Player
         private float lungeTimer;
         private bool lungeApplied;
 
+        private Vector3 drift;
+        private float slipperyUntil;
+
         public event Action<MovementState, MovementState> StateChanged;
         public event Action Jumped;
         public event Action Landed;
@@ -189,6 +192,12 @@ namespace FeverDream.Player
             lungeSpeed = distance / duration;
             lungeTimer = duration;
         }
+
+        /// <summary>Carries the player along for this frame on top of their own movement (suction, conveyor). Call it every frame.</summary>
+        public void AddDrift(Vector3 horizontalVelocity) => drift += Flat(horizontalVelocity);
+
+        /// <summary>The ground has almost no grip for the next <paramref name="seconds"/>: the player keeps sliding the way they were going.</summary>
+        public void SetSlippery(float seconds) => slipperyUntil = Mathf.Max(slipperyUntil, Time.time + seconds);
 
         /// <summary>Stops a running lunge, e.g. when a dodge takes over the horizontal velocity.</summary>
         public void CancelLunge()
@@ -637,6 +646,8 @@ namespace FeverDream.Player
             ApplyGravity(dt);
             Vector3 step = velocity * dt;
             step.y = (startVerticalSpeed + velocity.y) * 0.5f * dt;
+            step += drift * dt;
+            drift = Vector3.zero;
             lastCollision = controller.Move(step);
             if ((lastCollision & CollisionFlags.Above) != 0 && velocity.y > 0f)
             {
@@ -684,7 +695,8 @@ namespace FeverDream.Player
 
         private void ApplyGroundMovement(float dt, float speed)
         {
-            Vector3 horizontal = Vector3.MoveTowards(Flat(velocity), WishDirection() * speed, settings.groundAcceleration * dt);
+            float grip = Time.time < slipperyUntil ? settings.slipperyGrip : 1f;
+            Vector3 horizontal = Vector3.MoveTowards(Flat(velocity), WishDirection() * speed, settings.groundAcceleration * grip * dt);
             if (lungeTimer > 0f)
             {
                 // Only the lunge time left in this frame counts, so a long frame never overshoots the lunge distance.

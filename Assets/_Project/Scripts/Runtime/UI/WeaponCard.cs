@@ -54,7 +54,7 @@ namespace FeverDream.UI
             weapon = definition;
             catalog = weapons;
             nameText.text = weapon.displayName;
-            descriptionText.text = weapon.description;
+            descriptionText.text = TurkishText.Upper(weapon.description);
             if (weapon.icon != null)
             {
                 icon.sprite = weapon.icon;

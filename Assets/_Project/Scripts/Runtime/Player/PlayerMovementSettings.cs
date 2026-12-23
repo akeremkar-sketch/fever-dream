@@ -22,6 +22,8 @@ namespace FeverDream.Player
         [Min(0f)] public float crouchSpeed = 3.5f;
         [Min(0f)] public float groundAcceleration = 70f;
         [Min(0f)] public float groundStickSpeed = 2f;
+        [Tooltip("Share of the ground acceleration left on a slippery floor (soap).")]
+        [Range(0f, 1f)] public float slipperyGrip = 0.09f;
 
         [Header("Air")]
         [Min(0f)] public float jumpHeight = 1.4f;

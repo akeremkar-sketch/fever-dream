@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b526b7648334a45afccde99348fa17, type: 3}
+  m_Name: SO_Level_06_NightKitchen
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.LevelDefinition
+  id: l06_night_kitchen
+  sceneName: L_06_NightKitchen
+  chapter: 6
+  displayName: "GECE MUTFA\u011EI"
+  tagline: "Tuvaletten ge\xE7ince biter sand\u0131n. Tost\xE7ular uyan\u0131k, pencereden
+    ba\u015Fka \xE7\u0131k\u0131\u015F yok."
+  accent: {r: 1, g: 0.72, b: 0.35, a: 1}
+  preview: {fileID: 0}
+  goalMessage: "ASANS\xD6R Y\u0130NE GELD\u0130!"
+  starThresholds: 58020000dc0500008c0a0000
