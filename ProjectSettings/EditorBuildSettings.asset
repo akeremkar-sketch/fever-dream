@@ -23,6 +23,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/L_05_GiantToilet.unity
     guid: dea53a8d8ddad824990ff2fc488f1efc
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_06_NightKitchen.unity
+    guid: a04b4efb9ad92aa44988fc6b8fb5bd51
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_07_EndlessCorridor.unity
+    guid: 6dd9f8d413f69b7458842826dc110d5c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_08_NightShift.unity
+    guid: 659ac9f2786cc9745a48c6d98805e0cc
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_09_MallAtrium.unity
+    guid: aa214b8c6c26d5e43bda9be4d39e8038
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_10_LastToilet.unity
+    guid: 84e741366e5237a40ae2e4d42020526f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4e87b44814bb03942822ce884ef8627a, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b526b7648334a45afccde99348fa17, type: 3}
+  m_Name: SO_Level_09_MallAtrium
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.LevelDefinition
+  id: l09_mall_atrium
+  sceneName: L_09_MallAtrium
+  chapter: 9
+  displayName: "R\xDCYA AVM"
+  tagline: "\xDC\xE7 kat ma\u011Faza, tek bir tuvalet tabelas\u0131 yok. Arabalar
+    da m\xFC\u015Fteri be\u011Fenmiyor."
+  accent: {r: 1, g: 0.5, b: 0.75, a: 1}
+  preview: {fileID: 0}
+  goalMessage: "ALI\u015EVER\u0130\u015E B\u0130TT\u0130!"
+  starThresholds: ee02000008070000800c0000
