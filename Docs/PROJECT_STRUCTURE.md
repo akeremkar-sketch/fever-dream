@@ -174,6 +174,9 @@ Düşman arenalarının tetikleyici kutuları `Ignore Raycast` (2) katmanındad�
 - `PF_Prop_BathroomDoor`'da kitin ışık parçası (`BathroomDoor_Light`) kapalıdır: opaktı ve kapının 1.4 m arkasında
   duruyordu. Yerine kapı hizasında `Glow_Doorway` ve zeminde `Glow_DoorwayFloor` vardır; ikisi de
   `Art/Materials/VFX/M_FX_DoorGlow` (saydam, toplamalı) kullanır: kapı parlar ama içerisi görünür.
+- `SM_Char_AlterEgo` (diski kitten, güvercin kafası) ve `SM_Char_Jack` kit modellerinin yerine projede yapıldı. Kitin
+  aynı adlı dosyalarıyla değiştirilmez; dünyaya bakan yüzleri kitteki gibi -Z yönündedir. `VFX/IdleHover` menüdeki
+  ikisine hareket verir (güvercin süzülür, Jack kıpırdanır).
 - Bütün bir odayı tek modelde getiren setler `SM_Area_<Ad>` / `PF_Area_<Ad>` adını taşır (`AptCorridor`, `Kitchen`,
   `MallAtrium`, `OfficeFloor`, `ToiletHall`). Setin zemini blockout zemininin 8 cm üstünde biter; sahnede kök, zemin
   yüksekliğinin 8 cm altına konur. Setin görüşü ya da geçişi kapatan duvarları `ModelGeometryCuts` ile kesilir. Mesh

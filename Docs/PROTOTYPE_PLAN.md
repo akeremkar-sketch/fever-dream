@@ -134,6 +134,7 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
   düşman yenilmesi (boşluğa düşme dahil), kontrol noktası, bölüm sonu. Replikler toplam Aura arttıkça alaycıdan
   paniğe kayar. Bölüm bitince kombo replikleri bölüm sonu repliğinin üstüne konuşmaz.
 
+- **Görünüş:** roketli diskin üstünde, güneş gözlüğü burnuna kaymış dev bir güvercin kafası (`SM_Char_AlterEgo`, GDD 1.2).
 - **Alter ego görünür (v0.4, `AlterEgoCompanion`):** konuşurken roketli diskiyle balonun yanına uçar, replik bitince
   gider. Çarpıştırıcısı yoktur. Bölüm 10'da kapalıdır; orada boss kendi replikleriyle konuşur (`SO_AlterEgo_Boss`).
 
