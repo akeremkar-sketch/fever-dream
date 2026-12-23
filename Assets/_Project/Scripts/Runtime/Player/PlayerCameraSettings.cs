@@ -18,6 +18,10 @@ namespace FeverDream.Player
         public float slideFovBoost = 10f;
         public float wallRunFovBoost = 8f;
         public float grappleFovBoost = 14f;
+        [Tooltip("Widest boost while bunny hopping, reached at the strafing speed limit.")]
+        public float bunnyHopFovBoost = 16f;
+        [Tooltip("Short kick of the view on the second jump.")]
+        public float airJumpFovKick = 7f;
         [Min(0f)] public float fovSharpness = 8f;
 
         [Header("Motion")]
