@@ -34,10 +34,23 @@ namespace FeverDream.EditorTools.Import
             // Model: Art/Models/Props/SM_Prop_BathroomMirror.fbx
             new Cut("738c28e083bb7b94487f8a084c3ec6a2", "BathroomMirror_Clutter",
                 new Bounds(new Vector3(-0.025f, 1.18f, -0.17f), new Vector3(2.4f, 0.75f, 0.08f))),
+
+            // A backdrop of stars stands right behind the kitchen window, which is the way out of the room.
+            // Model: Art/Models/Props/SM_Area_Kitchen.fbx
+            new Cut("9fe44596273209442850e49a960d746c", "Area_Kitchen",
+                new Bounds(new Vector3(0f, 7.25f, 16.45f), new Vector3(15.2f, 9.2f, 0.7f))),
+
+            // The corridor and the office have a door at one end only. The wall opposite goes; the PF_Area prefabs put
+            // one with a doorway in its place.
+            // Models: Art/Models/Props/SM_Area_AptCorridor.fbx, SM_Area_OfficeFloor.fbx
+            new Cut("a2bbb4121c492a5409090ad9ce0f53de", "Area_AptCorridor",
+                new Bounds(new Vector3(-36.3f, 7f, 0f), new Vector3(1f, 14.2f, 12.1f))),
+            new Cut("515df98e7848fd244af37a752987c79d", "Area_OfficeFloor",
+                new Bounds(new Vector3(-24.27f, 6.8f, 0f), new Vector3(0.72f, 13.7f, 36.1f))),
         };
 
         /// <summary>Raise this whenever <see cref="Cuts"/> changes, so Unity imports the models again.</summary>
-        public override uint GetVersion() => 1;
+        public override uint GetVersion() => 3;
 
         private void OnPostprocessModel(GameObject root)
         {

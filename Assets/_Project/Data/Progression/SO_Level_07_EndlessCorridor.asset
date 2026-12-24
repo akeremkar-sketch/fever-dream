@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b526b7648334a45afccde99348fa17, type: 3}
+  m_Name: SO_Level_07_EndlessCorridor
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Progression.LevelDefinition
+  id: l07_endless_corridor
+  sceneName: L_07_EndlessCorridor
+  chapter: 7
+  displayName: "B\u0130TMEYEN KOR\u0130DOR"
+  tagline: "Sekiz kap\u0131, hi\xE7biri tuvalet de\u011Fil. S\xFCp\xFCrgeler de seni
+    kap\u0131ya de\u011Fil torbaya \xE7ekiyor."
+  accent: {r: 0.55, g: 0.75, b: 1, a: 1}
+  preview: {fileID: 0}
+  goalMessage: "ASANS\xD6R SEN\u0130 BEKL\u0130YORDU!"
+  starThresholds: 8a02000040060000540b0000

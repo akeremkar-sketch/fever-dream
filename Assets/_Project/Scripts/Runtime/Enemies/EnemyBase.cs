@@ -8,8 +8,8 @@ namespace FeverDream.Enemies
     /// <summary>
     /// Shared enemy behaviour on a Rigidbody: idle → chase → telegraphed attack → recover, plus stagger,
     /// launch and air juggle reactions so the Tsunagi air combo works on every enemy type.
-    /// Subclasses change how they approach (<see cref="TickChase"/>), attack (<see cref="PerformAttack"/>)
-    /// and defend (<see cref="IsBlocking"/>).
+    /// Subclasses change how they approach (<see cref="TickChase"/>), attack (<see cref="PerformAttack"/>, or
+    /// <see cref="TickStrike"/> for attacks that move, such as a charge or a leap) and defend (<see cref="IsBlocking"/>).
     /// </summary>
     [RequireComponent(typeof(Rigidbody), typeof(Health))]
     public abstract class EnemyBase : MonoBehaviour, IDamageable, IVoidListener
@@ -19,6 +19,8 @@ namespace FeverDream.Enemies
             Idle,
             Chase,
             Windup,
+            /// <summary>A moving attack is under way (<see cref="TickStrike"/>).</summary>
+            Strike,
             Recover,
             Stagger,
             Airborne,
@@ -61,6 +63,15 @@ namespace FeverDream.Enemies
         protected State CurrentState => state;
         protected EnemyFeedback Feedback => feedback;
         protected LayerMask EnvironmentMask => environmentMask;
+        protected EnemyArena Arena => arena;
+        protected Vector3 HomePosition => homePosition;
+        protected bool IsGrounded => grounded;
+        /// <summary>Seconds spent in the current state.</summary>
+        protected float StateTime => stateTime;
+        /// <summary>The last physics step dropped the move: a ledge or the edge of the arena is ahead.</summary>
+        protected bool PathBlocked { get; private set; }
+        /// <summary>True for attacks that go on after the wind-up; <see cref="TickStrike"/> then runs every frame.</summary>
+        protected virtual bool HasStrike => false;
 
         protected virtual void Awake()
         {
@@ -123,6 +134,7 @@ namespace FeverDream.Enemies
                     if (hasTarget)
                     {
                         Face(target.transform.position);
+                        TickWindup(target);
                     }
                     if (stateTime >= settings.attackWindup)
                     {
@@ -131,6 +143,13 @@ namespace FeverDream.Enemies
                         {
                             PerformAttack(target);
                         }
+                        SetState(hasTarget && HasStrike ? State.Strike : State.Recover);
+                    }
+                    break;
+                case State.Strike:
+                    // TickStrike may itself end in another state (a charge into a wall stuns the enemy).
+                    if ((!hasTarget || !TickStrike(target)) && state == State.Strike)
+                    {
                         SetState(State.Recover);
                     }
                     break;
@@ -185,19 +204,28 @@ namespace FeverDream.Enemies
             if (grounded && state != State.Airborne)
             {
                 Vector3 intent = MoveIntent;
-                if (intent.sqrMagnitude > 0.01f && (!HasGroundAhead(intent.normalized) || !StaysInArena(intent.normalized)))
+                // A fast body needs to look further ahead to stop in time.
+                float reach = Mathf.Max(0.7f, settings.bodyRadius + new Vector2(velocity.x, velocity.z).magnitude * 0.08f);
+                PathBlocked = intent.sqrMagnitude > 0.01f
+                    && (!HasGroundAhead(intent.normalized, reach) || !StaysInArena(intent.normalized, reach));
+                if (PathBlocked)
                 {
                     intent = Vector3.zero;
                 }
-                float acceleration = state == State.Stagger ? settings.groundFriction : settings.acceleration;
+                float acceleration = state == State.Stagger ? settings.groundFriction
+                    : state == State.Strike ? settings.strikeAcceleration : settings.acceleration;
                 Vector3 planar = Vector3.MoveTowards(new Vector3(velocity.x, 0f, velocity.z), intent, acceleration * dt);
                 velocity.x = planar.x;
                 velocity.z = planar.z;
             }
 
             Body.linearVelocity = velocity;
-            Body.MoveRotation(Quaternion.RotateTowards(Body.rotation, desiredRotation, settings.turnSpeed * dt));
+            Turn(dt);
         }
+
+        /// <summary>Turns the body towards the last <see cref="Face"/> target.</summary>
+        protected void Turn(float dt) =>
+            Body.MoveRotation(Quaternion.RotateTowards(Body.rotation, desiredRotation, settings.turnSpeed * dt));
 
         public virtual DamageResult TakeDamage(in DamageInfo info)
         {
@@ -226,7 +254,7 @@ namespace FeverDream.Enemies
                 return DamageResult.Killed;
             }
 
-            ApplyHitReaction(info, interruptedWindup);
+            ReactToHit(info, interruptedWindup);
             return DamageResult.Hit;
         }
 
@@ -293,7 +321,37 @@ namespace FeverDream.Enemies
             });
         }
 
+        /// <summary>Runs every frame of the wind-up, facing the player (the robot vacuum pulls them in here).</summary>
+        protected virtual void TickWindup(PlayerContext target)
+        {
+        }
+
+        /// <summary>Moves a <see cref="HasStrike"/> attack on by a frame. Returns false when it is over.</summary>
+        protected virtual bool TickStrike(PlayerContext target) => false;
+
         protected virtual bool IsBlocking(in DamageInfo info) => false;
+
+        /// <summary>
+        /// Hits the player when they are within <paramref name="radius"/> of the body. Returns true once the attack is
+        /// spent: it landed or was dodged.
+        /// </summary>
+        protected bool TryContactHit(PlayerContext target, float radius, Vector3 direction)
+        {
+            Vector3 targetPosition = target.transform.position;
+            if (FlatDistanceTo(targetPosition) > radius || Mathf.Abs(targetPosition.y - transform.position.y) > settings.contactHeight)
+            {
+                return false;
+            }
+            target.DamageReceiver.TakeDamage(new DamageInfo
+            {
+                Amount = settings.attackDamage,
+                Point = targetPosition,
+                Direction = direction,
+                Knockback = settings.attackKnockback,
+                Source = gameObject,
+            });
+            return true;
+        }
 
         /// <summary>Starts the attack telegraph if an attack slot is free. Returns false when too many enemies are already attacking.</summary>
         protected bool TryBeginWindup()
@@ -342,7 +400,7 @@ namespace FeverDream.Enemies
 
         protected static Vector3 Flat(Vector3 vector) => new Vector3(vector.x, 0f, vector.z);
 
-        private void ApplyHitReaction(in DamageInfo info, bool interruptedWindup)
+        protected virtual void ReactToHit(in DamageInfo info, bool interruptedWindup)
         {
             Vector3 push = Flat(info.Direction).normalized * info.Knockback * (1f - settings.knockbackResistance);
             Vector3 velocity = Body.linearVelocity;
@@ -371,7 +429,7 @@ namespace FeverDream.Enemies
         }
 
         /// <summary>Never shortens a stun that is already running (the alarm clock's long weak-point stun survives follow-up hits).</summary>
-        private void BeginStagger(float duration)
+        protected void BeginStagger(float duration)
         {
             float remaining = state == State.Stagger ? staggerDuration - stateTime : 0f;
             staggerDuration = Mathf.Max(duration, remaining);
@@ -379,7 +437,7 @@ namespace FeverDream.Enemies
         }
 
         /// <summary>Engage when the player enters the arena; once engaged, keep fighting while they stay near it.</summary>
-        private bool CanEngage(PlayerContext target, bool engaged)
+        protected bool CanEngage(PlayerContext target, bool engaged)
         {
             Vector3 targetPosition = target.transform.position;
             if (FlatDistanceTo(targetPosition) > settings.detectionRange)
@@ -389,14 +447,14 @@ namespace FeverDream.Enemies
             return arena == null || arena.Contains(targetPosition, engaged ? arena.DisengageMargin : 0f);
         }
 
-        private bool StaysInArena(Vector3 direction)
+        private bool StaysInArena(Vector3 direction, float reach)
         {
             if (arena == null)
             {
                 return true;
             }
             Vector3 from = transform.position + Vector3.up * 0.1f;
-            return arena.AllowsStep(from, from + direction * 0.7f);
+            return arena.AllowsStep(from, from + direction * reach);
         }
 
         /// <summary>An idle enemy that was knocked out of its arena walks back in.</summary>
@@ -435,13 +493,14 @@ namespace FeverDream.Enemies
                 feedback.SetTelegraph(false);
                 feedback.PlayDeath();
             }
+            OnDied();
             AnyKilled?.Invoke(this);
             Destroy(gameObject, feedback != null ? feedback.DeathSeconds + 0.15f : 0.6f);
         }
 
-        private bool HasGroundAhead(Vector3 direction)
+        private bool HasGroundAhead(Vector3 direction, float reach)
         {
-            Vector3 probe = transform.position + direction * 0.7f + Vector3.up * 0.5f;
+            Vector3 probe = transform.position + direction * reach + Vector3.up * 0.5f;
             return Physics.Raycast(probe, Vector3.down, 1.5f, environmentMask, QueryTriggerInteraction.Ignore);
         }
 
@@ -449,7 +508,7 @@ namespace FeverDream.Enemies
         {
             state = next;
             stateTime = 0f;
-            if (next != State.Windup && next != State.Recover)
+            if (next != State.Windup && next != State.Strike && next != State.Recover)
             {
                 ReleaseAttackSlot();
             }
@@ -475,7 +534,7 @@ namespace FeverDream.Enemies
         protected virtual void OnDisable()
         {
             // A disabled enemy must not keep its attack slot (or attack from a stale wind-up when re-enabled).
-            if (state == State.Windup || state == State.Recover)
+            if (state == State.Windup || state == State.Strike || state == State.Recover)
             {
                 SetState(State.Idle);
             }
@@ -486,6 +545,16 @@ namespace FeverDream.Enemies
         {
             PlayerRespawner.AnyRespawned -= HandlePlayerRespawned;
             ReleaseAttackSlot();
+        }
+
+        /// <summary>Called when a hit (not the void) killed the enemy, just before <see cref="AnyKilled"/>.</summary>
+        protected virtual void OnDied()
+        {
+        }
+
+        /// <summary>Called after the enemy went back to its start because the player died.</summary>
+        protected virtual void OnReset()
+        {
         }
 
         /// <summary>
@@ -512,6 +581,7 @@ namespace FeverDream.Enemies
                 feedback.SetTelegraph(false);
                 feedback.SetAirborne(false);
             }
+            OnReset();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

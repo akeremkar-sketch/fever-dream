@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace FeverDream.UI
 {
     /// <summary>
-    /// Opening screen: Play (level select), Weapons (the Aura shop), Controls, Credits and Quit. One page shows at a time; Cancel
+    /// Opening screen: Play (level select), Weapons and Abilities (the Aura shops), Controls, Credits and Quit. One page shows at a time; Cancel
     /// (Esc, gamepad B) and each page's Back button return to the buttons. The control list is the same PF_ControlsPanel
     /// the pause menu shows.
     /// </summary>
@@ -18,6 +18,7 @@ namespace FeverDream.UI
             Main,
             Levels,
             Weapons,
+            Abilities,
             Controls,
             Credits,
         }
@@ -25,10 +26,12 @@ namespace FeverDream.UI
         [SerializeField] private GameObject mainPanel;
         [SerializeField] private LevelSelectView levels;
         [SerializeField] private WeaponShopView weapons;
+        [SerializeField] private AbilityShopView abilities;
         [SerializeField] private ControlsPanel controls;
         [SerializeField] private CreditsPanel credits;
         [SerializeField] private Button playButton;
         [SerializeField] private Button weaponsButton;
+        [SerializeField] private Button abilitiesButton;
         [SerializeField] private Button controlsButton;
         [SerializeField] private Button creditsButton;
         [SerializeField] private Button quitButton;
@@ -39,11 +42,13 @@ namespace FeverDream.UI
         {
             playButton.onClick.AddListener(() => Show(Page.Levels));
             weaponsButton.onClick.AddListener(() => Show(Page.Weapons));
+            abilitiesButton.onClick.AddListener(() => Show(Page.Abilities));
             controlsButton.onClick.AddListener(() => Show(Page.Controls));
             creditsButton.onClick.AddListener(() => Show(Page.Credits));
             quitButton.onClick.AddListener(SceneFlow.Quit);
             levels.BackButton.onClick.AddListener(() => Show(Page.Main));
             weapons.BackButton.onClick.AddListener(() => Show(Page.Main));
+            abilities.BackButton.onClick.AddListener(() => Show(Page.Main));
             controls.BackButton.onClick.AddListener(() => Show(Page.Main));
             credits.BackButton.onClick.AddListener(() => Show(Page.Main));
         }
@@ -73,6 +78,7 @@ namespace FeverDream.UI
             switch (page)
             {
                 case Page.Weapons: return weaponsButton;
+                case Page.Abilities: return abilitiesButton;
                 case Page.Controls: return controlsButton;
                 case Page.Credits: return creditsButton;
                 default: return playButton;
@@ -86,6 +92,7 @@ namespace FeverDream.UI
             mainPanel.SetActive(next == Page.Main);
             levels.Show(next == Page.Levels);
             weapons.Show(next == Page.Weapons);
+            abilities.Show(next == Page.Abilities);
             controls.Show(next == Page.Controls);
             credits.Show(next == Page.Credits);
 
@@ -94,6 +101,7 @@ namespace FeverDream.UI
             {
                 case Page.Levels: first = levels.DefaultButton; break;
                 case Page.Weapons: first = weapons.DefaultButton; break;
+                case Page.Abilities: first = abilities.DefaultButton; break;
                 case Page.Controls: first = controls.BackButton; break;
                 case Page.Credits: first = credits.BackButton; break;
                 default: first = ButtonFor(previous); break;

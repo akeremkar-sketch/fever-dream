@@ -8,7 +8,7 @@ using UnityEngine;
 namespace FeverDream.Progression
 {
     /// <summary>
-    /// One per level scene, under --- GAMEPLAY ---. Gives the player the weapon equipped in the menu, keeps the run's
+    /// One per level scene, under --- GAMEPLAY ---. Gives the player the weapon and abilities chosen in the menu, keeps the run's
     /// statistics and, when the goal is reached, turns the level's Aura into stars and banks it.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -96,6 +96,15 @@ namespace FeverDream.Progression
             {
                 player.Weapon.Equip(weapon.form, weapon.viewPrefab);
             }
+            GrantAbilities();
+        }
+
+        private void GrantAbilities()
+        {
+            player.Movement.DoubleJumpUnlocked = GameProgress.IsAbilityActive(PlayerAbility.DoubleJump);
+            player.Movement.BunnyHopUnlocked = GameProgress.IsAbilityActive(PlayerAbility.BunnyHop);
+            player.Movement.LongWallRunUnlocked = GameProgress.IsAbilityActive(PlayerAbility.LongWallRun);
+            player.Dodge.DoubleDashUnlocked = GameProgress.IsAbilityActive(PlayerAbility.DoubleDash);
         }
 
         private void Announce()

@@ -52,8 +52,16 @@ namespace FeverDream.Player
         private float lungeTimer;
         private bool lungeApplied;
 
+        private bool airJumpUsed;
+        private bool hopping;
+
+        private Vector3 drift;
+        private float slipperyUntil;
+
         public event Action<MovementState, MovementState> StateChanged;
         public event Action Jumped;
+        /// <summary>The second jump of the double jump ability (raised together with <see cref="Jumped"/>).</summary>
+        public event Action AirJumped;
         public event Action Landed;
 
         public PlayerMovementSettings Settings => settings;
@@ -73,6 +81,12 @@ namespace FeverDream.Player
         /// <summary>False until the Zincirli Kama is picked up in a level that hands it over (<see cref="ChainSicklePickup"/>).</summary>
         public bool GrappleUnlocked { get; set; } = true;
 
+        // Abilities bought in the main menu; LevelSession switches them on when the level starts.
+        public bool DoubleJumpUnlocked { get; set; }
+        public bool BunnyHopUnlocked { get; set; }
+        public bool LongWallRunUnlocked { get; set; }
+
+        private float WallRunScale => LongWallRunUnlocked ? settings.longWallRunScale : 1f;
         private bool WantsSprint => input.SprintHeld && input.Move.y > 0.1f;
         private bool PushingForward => input.Move.y > 0.1f;
         private float JumpSpeed => Mathf.Sqrt(2f * settings.jumpHeight * -settings.gravity);
@@ -190,6 +204,12 @@ namespace FeverDream.Player
             lungeTimer = duration;
         }
 
+        /// <summary>Carries the player along for this frame on top of their own movement (suction, conveyor). Call it every frame.</summary>
+        public void AddDrift(Vector3 horizontalVelocity) => drift += Flat(horizontalVelocity);
+
+        /// <summary>The ground has almost no grip for the next <paramref name="seconds"/>: the player keeps sliding the way they were going.</summary>
+        public void SetSlippery(float seconds) => slipperyUntil = Mathf.Max(slipperyUntil, Time.time + seconds);
+
         /// <summary>Stops a running lunge, e.g. when a dodge takes over the horizontal velocity.</summary>
         public void CancelLunge()
         {
@@ -214,6 +234,7 @@ namespace FeverDream.Player
             velocity = Vector3.zero;
             grappleTarget = null;
             lastWall = null;
+            airJumpUsed = false;
             CancelLunge();
             ApplyCrouch(false);
             SetState(MovementState.Airborne);
@@ -227,6 +248,7 @@ namespace FeverDream.Player
         {
             coyoteTimer = settings.coyoteTime;
             lastWall = null;
+            airJumpUsed = false;
             bool landedThisFrame = justLanded;
             justLanded = false;
 
@@ -249,9 +271,15 @@ namespace FeverDream.Player
                 ApplyCrouch(wantsCrouch);
             }
 
-            if (jumpBufferTimer > 0f && CanStand())
+            // Bunny hop: jumping again on the very frame of the landing skips all ground braking. Holding jump is enough.
+            bool hop = hopping = BunnyHopUnlocked && landedThisFrame && (jumpBufferTimer > 0f || input.JumpHeld);
+            if ((hop || jumpBufferTimer > 0f) && CanStand())
             {
                 ApplyCrouch(false);
+                if (hop)
+                {
+                    AddHopSpeed();
+                }
                 DoJump();
                 return;
             }
@@ -282,12 +310,15 @@ namespace FeverDream.Player
                     return;
                 }
             }
-            if (TryStartMantle() || TryStartWallRun())
+            if (TryStartMantle() || TryStartWallRun() || TryAirJump())
             {
                 return;
             }
 
-            ApplyAirMovement(dt);
+            if (!TryAirStrafe(dt))
+            {
+                ApplyAirMovement(dt);
+            }
         }
 
         private void StartSlide()
@@ -361,6 +392,7 @@ namespace FeverDream.Player
                 wallNormal = hit.normal;
                 currentWall = hit.collider;
                 wallSide = side;
+                airJumpUsed = false;
                 velocity.y = Mathf.Clamp(velocity.y, settings.wallRunMinEntryUpSpeed, Mathf.Max(settings.wallRunMinEntryUpSpeed, settings.wallRunEntryUpSpeed));
                 SetState(MovementState.WallRunning);
                 return true;
@@ -397,7 +429,7 @@ namespace FeverDream.Player
                 wallNormal = hit.normal;
                 currentWall = hit.collider;
             }
-            if (!onWall || !PushingForward || stateTime > settings.wallRunMaxDuration)
+            if (!onWall || !PushingForward || stateTime > settings.wallRunMaxDuration * WallRunScale)
             {
                 ExitWallRun();
                 return;
@@ -579,6 +611,7 @@ namespace FeverDream.Player
             grappleTarget = GrappleCandidate;
             jumpBufferTimer = 0f;
             lastWall = null;
+            airJumpUsed = false;
             if (velocity.y < 0f)
             {
                 velocity.y *= settings.grappleFallDamping;
@@ -637,6 +670,8 @@ namespace FeverDream.Player
             ApplyGravity(dt);
             Vector3 step = velocity * dt;
             step.y = (startVerticalSpeed + velocity.y) * 0.5f * dt;
+            step += drift * dt;
+            drift = Vector3.zero;
             lastCollision = controller.Move(step);
             if ((lastCollision & CollisionFlags.Above) != 0 && velocity.y > 0f)
             {
@@ -684,7 +719,8 @@ namespace FeverDream.Player
 
         private void ApplyGroundMovement(float dt, float speed)
         {
-            Vector3 horizontal = Vector3.MoveTowards(Flat(velocity), WishDirection() * speed, settings.groundAcceleration * dt);
+            float grip = Time.time < slipperyUntil ? settings.slipperyGrip : 1f;
+            Vector3 horizontal = Vector3.MoveTowards(Flat(velocity), WishDirection() * speed, settings.groundAcceleration * grip * dt);
             if (lungeTimer > 0f)
             {
                 // Only the lunge time left in this frame counts, so a long frame never overshoots the lunge distance.
@@ -733,7 +769,7 @@ namespace FeverDream.Player
             float gravity = state switch
             {
                 MovementState.Airborne => settings.gravity,
-                MovementState.WallRunning => settings.wallRunGravity,
+                MovementState.WallRunning => settings.wallRunGravity / WallRunScale,
                 _ => 0f,
             };
             if (gravity != 0f)
@@ -750,6 +786,75 @@ namespace FeverDream.Player
             coyoteTimer = 0f;
             SetState(MovementState.Airborne);
             Jumped?.Invoke();
+        }
+
+        private bool TryAirJump()
+        {
+            if (!DoubleJumpUnlocked || airJumpUsed || jumpBufferTimer <= 0f)
+            {
+                return false;
+            }
+            // About to touch down: leave the press in the buffer, so it becomes a normal jump (or a hop) off the ground.
+            if (velocity.y < 0f && HasGroundWithin(-velocity.y * jumpBufferTimer))
+            {
+                return false;
+            }
+
+            airJumpUsed = true;
+            jumpBufferTimer = 0f;
+            Vector3 wish = WishDirection();
+            if (wish.sqrMagnitude > 0.01f)
+            {
+                Vector3 horizontal = Flat(velocity);
+                horizontal = Vector3.RotateTowards(horizontal, wish.normalized * horizontal.magnitude, settings.airJumpTurnDegrees * Mathf.Deg2Rad, 0f);
+                velocity.x = horizontal.x;
+                velocity.z = horizontal.z;
+            }
+            velocity.y = Mathf.Max(velocity.y, Mathf.Sqrt(2f * settings.airJumpHeight * -settings.gravity));
+            Jumped?.Invoke();
+            AirJumped?.Invoke();
+            return true;
+        }
+
+        /// <summary>A little speed for every hop that keeps moving forward, so chaining pays off even without strafing.</summary>
+        private void AddHopSpeed()
+        {
+            Vector3 horizontal = Flat(velocity);
+            float speed = horizontal.magnitude;
+            if (speed < settings.airStrafeMinSpeed || speed >= settings.hopBoostMaxSpeed)
+            {
+                return;
+            }
+            horizontal *= Mathf.Min(speed + settings.hopSpeedBoost, settings.hopBoostMaxSpeed) / speed;
+            velocity.x = horizontal.x;
+            velocity.z = horizontal.z;
+        }
+
+        /// <summary>
+        /// Counter-Strike air strafing: acceleration is limited by the speed along the pressed direction only, so pressing
+        /// A or D at a right angle to the flight and turning with it keeps adding speed. Only while hopping or holding jump,
+        /// so a plain jump still steers freely with A and D.
+        /// </summary>
+        private bool TryAirStrafe(float dt)
+        {
+            Vector2 move = input.Move;
+            Vector3 horizontal = Flat(velocity);
+            float speed = horizontal.magnitude;
+            if (!BunnyHopUnlocked || !(hopping || input.JumpHeld) || Mathf.Abs(move.x) < 0.5f || Mathf.Abs(move.y) > 0.1f || speed < settings.airStrafeMinSpeed)
+            {
+                return false;
+            }
+
+            Vector3 wish = WishDirection().normalized;
+            float missing = settings.airStrafeCap - Vector3.Dot(horizontal, wish);
+            if (missing > 0f)
+            {
+                horizontal += wish * Mathf.Min(settings.airStrafeAcceleration * dt, missing);
+                horizontal = Vector3.ClampMagnitude(horizontal, Mathf.Max(speed, settings.airStrafeMaxSpeed));
+                velocity.x = horizontal.x;
+                velocity.z = horizontal.z;
+            }
+            return true;
         }
 
         private Vector3 WishDirection()

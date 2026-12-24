@@ -34,6 +34,7 @@ namespace FeverDream.Player
         public bool LookFromMouse => look.activeControl == null || look.activeControl.device is Pointer;
 
         public bool JumpPressed => !GameplayBlocked && jump.WasPressedThisFrame();
+        public bool JumpHeld => !GameplayBlocked && jump.IsPressed();
         public bool SprintHeld => !GameplayBlocked && sprint.IsPressed();
         public bool SlidePressed => !GameplayBlocked && slide.WasPressedThisFrame();
         public bool SlideHeld

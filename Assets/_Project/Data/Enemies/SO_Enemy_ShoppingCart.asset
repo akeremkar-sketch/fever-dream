@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85af579d5b2a434e9c4249f33992680, type: 3}
+  m_Name: SO_Enemy_ShoppingCart
+  m_EditorClassIdentifier: FeverDream.Runtime::FeverDream.Enemies.EnemySettings
+  displayName: "Al\u0131\u015Fveri\u015F Arabas\u0131"
+  maxHealth: 70
+  moveSpeed: 3.4
+  acceleration: 20
+  groundFriction: 14
+  turnSpeed: 540
+  detectionRange: 30
+  gravity: -25
+  bodyRadius: 1.1
+  attackRange: 13
+  dodgeLeniency: 2.5
+  attackWindup: 0.8
+  attackRecovery: 0.5
+  attackCooldown: 2.6
+  attackDamage: 18
+  attackKnockback: 12
+  staggerDuration: 0.35
+  knockbackResistance: 0.5
+  launchResistance: 0.35
+  juggleUpSpeed: 2.5
+  airHoldDuration: 0.6
+  airHoldGravityScale: 0.1
+  windupInterruptStaggerMultiplier: 1
+  guardBreakDuration: 2.5
+  guardFrontArc: 0.3
+  preferredDistance: 11
+  projectileSpeed: 15
+  projectileGravity: -5
+  projectileLifetime: 6
+  strafeSwitchInterval: 1.6
+  aimLeadFactor: 0.5
+  projectileCount: 1
+  projectileFanAngle: 0
+  strikeSpeed: 15
+  strikeAcceleration: 90
+  strikeSeconds: 1.3
+  strikeSteering: 16
+  contactRadius: 1.6
+  contactHeight: 1.6
+  wallStunSeconds: 2.4
+  leapUpSpeed: 9
+  suctionSpeed: 0
+  suctionRange: 9

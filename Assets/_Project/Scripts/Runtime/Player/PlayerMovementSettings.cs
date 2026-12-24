@@ -22,6 +22,8 @@ namespace FeverDream.Player
         [Min(0f)] public float crouchSpeed = 3.5f;
         [Min(0f)] public float groundAcceleration = 70f;
         [Min(0f)] public float groundStickSpeed = 2f;
+        [Tooltip("Share of the ground acceleration left on a slippery floor (soap).")]
+        [Range(0f, 1f)] public float slipperyGrip = 0.09f;
 
         [Header("Air")]
         [Min(0f)] public float jumpHeight = 1.4f;
@@ -30,6 +32,26 @@ namespace FeverDream.Player
         [Min(0f)] public float airAcceleration = 22f;
         [Min(0f)] public float coyoteTime = 0.12f;
         [Min(0f)] public float jumpBufferTime = 0.12f;
+
+        [Header("Double Jump (ability)")]
+        [Tooltip("Height of the second jump, measured from where it is pressed.")]
+        [Min(0f)] public float airJumpHeight = 1.4f;
+        [Tooltip("The second jump turns the flight towards the input by up to this many degrees, without losing speed.")]
+        [Range(0f, 180f)] public float airJumpTurnDegrees = 60f;
+
+        // Works like Counter-Strike: a hop that leaves the ground at once keeps all speed, and strafing (A or D without W)
+        // while turning the view the same way adds more.
+        [Header("Bunny Hop (ability)")]
+        [Tooltip("Speed each chained hop adds along the current direction, up to hopBoostMaxSpeed.")]
+        [Min(0f)] public float hopSpeedBoost = 0.6f;
+        [Min(0f)] public float hopBoostMaxSpeed = 13f;
+        [Tooltip("Air strafing starts at this horizontal speed; below it A and D steer as usual.")]
+        [Min(0f)] public float airStrafeMinSpeed = 8f;
+        [Tooltip("Speed that strafing can add along the pressed direction. Higher gains speed faster when turning.")]
+        [Min(0f)] public float airStrafeCap = 1.4f;
+        [Min(0f)] public float airStrafeAcceleration = 90f;
+        [Tooltip("Strafing never pushes the horizontal speed above this.")]
+        [Min(0f)] public float airStrafeMaxSpeed = 18f;
 
         [Header("Slide")]
         [Tooltip("Minimum horizontal speed to start a slide instead of crouching.")]
@@ -59,6 +81,8 @@ namespace FeverDream.Player
         [Range(0f, 1f)] public float wallRunMaxEntryDot = 0.8f;
         [Min(0f)] public float wallRunMaxDuration = 1.8f;
         [Min(0f)] public float wallStickSpeed = 2f;
+        [Tooltip("Ability: a wall run lasts this many times longer. Its gravity shrinks by the same factor.")]
+        [Min(1f)] public float longWallRunScale = 1.6f;
 
         // A wall that was run along or kicked off cannot be used again until the player touches the ground.
         // Walls facing the same way count as the same wall, so seams between coplanar blocks are not a loophole.

@@ -7,7 +7,7 @@ namespace FeverDream.EditorTools.Import
     /// Import settings for every model under Art/Models, so a newly added FBX needs no manual setup.
     /// Materials named FD_X in the file use the shared palette material Art/Materials/Palette/M_FD_X.
     /// Static models (SM_) import without animation. Skinned models (SK_) get a Generic rig and their takes as clips,
-    /// named without Blender's "Rig|" prefix; looping moves (idle, walk, run, float, fly) loop.
+    /// named without Blender's "Rig|" prefix; looping moves (idle, walk, move, run, float, fly) loop.
     /// Applied on the first import only, so later changes made in the Inspector are kept.
     /// </summary>
     public sealed class ModelImportRules : AssetPostprocessor
@@ -16,7 +16,7 @@ namespace FeverDream.EditorTools.Import
         private const string PaletteFolder = "Assets/_Project/Art/Materials/Palette";
         private const string PalettePrefix = "M_";
         private const string SkinnedPrefix = "SK_";
-        private static readonly string[] LoopingTakes = { "Idle", "Walk", "Run", "Float", "Fly" };
+        private static readonly string[] LoopingTakes = { "Idle", "Walk", "Move", "Run", "Float", "Fly" };
 
         private bool IsSkinned => System.IO.Path.GetFileName(assetPath).StartsWith(SkinnedPrefix);
 

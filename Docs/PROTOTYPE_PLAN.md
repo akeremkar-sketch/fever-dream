@@ -1,11 +1,11 @@
-# Fever Dream: Prototip Planı (v0.3)
+# Fever Dream: Prototip Planı (v0.4)
 
 **Kanıtlanacak şey (GDD):** Parkur ve dövüş akıcı biçimde birleşiyor mu?
 
 Bu prototip çekirdek mekanikleri oynanabilir hâle getirir. v0.1 yer tutucu geometriyle başladı; v0.2'de düşmanlar,
 Katana, kontrol noktası, hedef tuvalet ve dekor için ilk sanat kiti (rüyadaki dev apartman) geldi ve bir ana menü ile
 duraklatma menüsü eklendi. v0.3'te oyun beş bölüme, yıldızlara, kalıcı bir Aura cüzdanına ve silah mağazasına
-kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_STRUCTURE.md`).
+kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve alter ego'yla final dövüşü geldi. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_STRUCTURE.md`).
 
 ## Verilen kararlar
 
@@ -16,10 +16,11 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 | Aura | Kombo boyunca birikir, kombo bitince toplu verilir, hasar/boşluk komboyu sıfırlar. Ekranda gösterilir, harcama yok | Proje sahibi + GDD 1.4 |
 | Klasör yapısı | Tür bazlı, `_Project/` altında, önekli | Proje sahibi |
 | Alter ego | Yalnızca altyazı (metin). Tonu toplam Aura'ya göre alaycı → tedirgin → panik | GDD 1.2 + tek sayfa özet |
-| Bölümler | 5 lineer bölüm: Rüya Evi, Apartman, Ofis, Çarşı, Dev Tuvalet; sırayla açılır | GDD 1.2 + proje sahibi (v0.3) |
+| Bölümler | 10 lineer bölüm: Rüya Evi, Apartman, Ofis, Çarşı, Dev Tuvalet, Gece Mutfağı, Bitmeyen Koridor, Gece Mesaisi, Rüya AVM, Son Tuvalet; sırayla açılır | GDD 1.2 + proje sahibi (v0.4: 10 bölüm) |
 | Yıldızlar | Bölümde kazanılan Aura üç eşikle 0-3 yıldıza çevrilir (GDD'deki "skor yok" kuralının yerine) | Proje sahibi (v0.3) |
 | Aura harcama | Bölüm sonunda kazanılan Aura kalıcı cüzdana eklenir; ana menüdeki mağazada harcanır (kontrol noktası dükkânı yerine) | Proje sahibi (v0.3) |
 | Silahlar | Tsunagi'nin Zincirli Kama, Orak ve Devasa Kılıç formları mağazadan alınır; bölüme kuşanılan form ile girilir | GDD (Tsunagi formları) + proje sahibi (v0.3) |
+| Yetenekler | Bunny hop (CS tarzı) ve çift zıplama gibi hareket yetenekleri ana menüden Aura Puanı ile açılır; bölümler onlarsız da bitirilebilir | Proje sahibi (v0.4) |
 
 ## Varsayımlar (onay bekliyor, kolayca değiştirilebilir)
 
@@ -30,6 +31,8 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - **Tsunagi formları:** Bölüm içinde formlar arası geçiş (ve geçiş bonusu) henüz yok; oyuncu bölüme tek bir formla girer.
 - **Aura ölçümü (GDD açık sorusu):** vuruş başına puan + hamle çeşitliliği çarpanı + havada vuruş, fırlatma, bitirici,
   öldürme ve son an kaçınma bonusları. Tüm değerler `SO_Aura_Default` üzerinden ayarlanır.
+- **Alter ego finalde düşman (v0.4):** GDD'de alter ego oynanışı etkilemez ve finalde Jack ona dönüşür. Yeni kitteki
+  roketli model için Bölüm 10'a bir boss dövüşü önerildi; dönüşüm sahnesi hâlâ yapılacak. Bölüm 1-9'da yalnızca konuşur.
 - **Kenara tutunma:** Prototipte "tutun ve otomatik tırman" (mantle). Asılı kalma ve kenarda yan yürüme sonraki adım.
 
 ## Kontroller (klavye/fare, gamepad)
@@ -103,6 +106,12 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 | Alarm Saatli Ofis Çalışanı | Yakın dövüş, saldırmadan önce "çalar" (kırmızı uyarı) | Çalarken vurulursa uzun süre sersemler |
 | Klozet Kapaklı Kalkan | Önden gelen hafif vuruşları kapakla engeller | Önden ağır saldırı (fırlatma, bitirici, çakılma) kalkanı kırar; arkadan ve havadan hafif vuruşlar geçer |
 | Turta Atan Palyaço | Mesafeyi korur, yan adımlar, turta fırlatır | Az canlı; turtalar kılıçla kesilebilir |
+| Alışveriş Arabası (v0.4) | Şaha kalkar, arenayı boydan boya koşar | Duramaz: duvara çarparsa uzun süre sersemler |
+| Robot Süpürge (v0.4) | Oyuncuyu kendine çeker, sonra atılır | Yana kaçmak ya da kaçınma çekimi keser; alçaktır, çakılma iyi işler |
+| Tostçu (v0.4) | Uzaktan yelpaze gibi yanık tost atar | Yavaş doldurur; tostlar kesilebilir |
+| Sabun (v0.4) | Kayarak geçer, arkasında kaygan köpük bırakır | Az canlı; köpükte tutunma düşer |
+| Zımba (v0.4) | Oyuncunun durduğu yere sıçrar, inerken ısırır | Havada yön değiştiremez; yana çekilince açıkta kalır |
+| Alter Ego (boss, v0.4) | Uçarak döner, Aura mermisi yelpazesi atar, sonra pike yapar. Can her üçte bir azalışta yelpaze genişler, bir pike eklenir | Pikelerden sonra motoru tekler ve alçakta kalır; havada üç isabet de tekletir |
 
 - **Saldırı sırası:** Bir arenada aynı anda en fazla 2 düşman saldırı hazırlığında olabilir (`EnemyArena`
   üzerinde ayarlanır); diğerleri yaklaşıp bekler. Böylece oyuncu kalabalıkta da kombo kurabilir.
@@ -124,6 +133,12 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - Olaylara altyazıyla tepki: bölüm başı, küçük/büyük/dev kombo, kombo bozulması, boşluğa düşme, ölüm, son an kaçınma,
   düşman yenilmesi (boşluğa düşme dahil), kontrol noktası, bölüm sonu. Replikler toplam Aura arttıkça alaycıdan
   paniğe kayar. Bölüm bitince kombo replikleri bölüm sonu repliğinin üstüne konuşmaz.
+
+- **Görünüş:** roketli diskin üstünde, güneş gözlüğü burnuna kaymış dev bir güvercin kafası (GDD 1.2). Kafasını gerçek
+  güvercin gibi kesik kesik oynatır, göz kırpar, konuşurken gagası açılır, kayan gözlüğünü kafa atıp geri oturtur.
+  Boss dövüşünde kaşlarını çatar, motoru tekleyince sersemler. Ana menüde oyuncuya ve seçilen düğmeye bakar.
+- **Alter ego görünür (v0.4, `AlterEgoCompanion`):** konuşurken roketli diskiyle balonun yanına uçar, replik bitince
+  gider. Çarpıştırıcısı yoktur. Bölüm 10'da kapalıdır; orada boss kendi replikleriyle konuşur (`SO_AlterEgo_Boss`).
 
 ### HUD (`HudView`, `PF_HUD`)
 - Can çubuğu, nişangâh, kanca işaretçisi, kombo sayacı ve süre çubuğu, bekleyen Aura ve çarpan, toplam Aura,
@@ -166,6 +181,15 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 - **Cüzdan:** her bitiriş bölümün bütün Aura'sını cüzdana ekler (tekrar oynamak hem yıldız hem para kazandırır).
 - **Mağaza (ana menü > Silahlar):** Katana (baştan), Zincirli Kama 1200, Orak 2800, Devasa Kılıç 5000 Aura. Alınan silah
   kuşanılır; sahip olunanlar arasında geçiş ücretsizdir.
+- **Yetenekler (ana menü > Yetenekler):** alınan yetenek her bölümde çalışır, kartından ücretsiz açılıp kapatılır.
+  Fiyatlar ilk değerdir, oynayarak ayarlanacak.
+
+| Yetenek | Aura | Ne yapar |
+| --- | --- | --- |
+| Çift Zıplama | 1500 | Havada bir zıplama daha (+1.4 m), basılan yöne döner. Yere, duvar koşusuna veya kancaya geçince yenilenir |
+| Bunny Hop | 3000 | Space basılıyken yere değer değmez yeniden zıplar, hız düşmez; düz sekiş 13 m/s'ye, havada A/D + fareyle dönüş (strafe) 18 m/s'ye kadar hızlandırır |
+| Çift Atılma | 2000 | Kaçınmanın hemen ardından bekleme olmadan bir atılma daha |
+| Duvar Ustası | 1800 | Duvar koşusu 1.6 kat uzun sürer (1.8 sn yerine ~2.9 sn) |
 
 | Form | Karakter |
 | --- | --- |
@@ -186,6 +210,11 @@ kavuştu. Ses yok. Yapı baştan üretim temizliğindedir (bkz. `Docs/PROJECT_ST
 | 3 | `L_03_Office` | Lobi arenası, turnike → dosya dolabı merdiveni → kablo kanalında iki kanca → toplantı odası camında duvar koşusu, kayma → açık ofis arenası, turnike → personel tuvaleti | 11 |
 | 4 | `L_04_Downtown` | Vitrinli cadde → reyonlarda çift duvar koşusu → market arenası, güvenlik bariyeri → yürüyen merdiven → hastane yatağı adaları → koğuş arenası, bariyer → müşteri tuvaleti | 14 |
 | 5 | `L_05_GiantToilet` | Fayanslı giriş → dev rulolar altında üç kanca → lavabo meydanı arenası → 8 m boru bacası, duvar koşusu → büyük banyo (son dövüş), bariyer → dev tuvalet | 17 |
+| 6 | `L_06_NightKitchen` | Gider → tezgâhlar, kayma, kanca → dev mutfak arenası, pencere açılır → cephede duvar koşusu ve kanca → kiler arenası → Aura asansörü | 13 |
+| 7 | `L_07_EndlessCorridor` | Lobi → 8 m baca → duvar koşusu → dar apartman koridorunda süpürgeler → çatıda üç kanca → çamaşırhane arenası → Aura asansörü | 16 |
+| 8 | `L_08_NightShift` | Resepsiyon → dosya platformları → sağ-sol duvar koşusu → ofis arenası → baca, kayma, iki kanca → çatı arenası → Aura asansörü | 16 |
+| 9 | `L_09_MallAtrium` | Vitrinler → basamaklar, kanca → AVM atriyumu arenası → reyonda araba pususu → tabelada duvar koşusu, kanca → yemek katı arenası → Aura asansörü | 18 |
+| 10 | `L_10_LastToilet` | Üç kanca → sabunlu yıkama odası arenası → 8 m baca, çift duvar koşusu → alter ego dövüşü; tuvalet boss düşünce ortaya çıkar | 8 + boss |
 
 ## Test seviyesi: `L_01_DreamHome`
 
@@ -223,9 +252,9 @@ Havada ışık zerrecikleri süzülür. Ayrıntılar `Docs/PROJECT_STRUCTURE.md`
 
 ## Kapsam dışı (sonraki adımlar)
 
-Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack ve alter
-ego modelleri (`Char_Jack` ve `Char_AlterEgo` dosyalarında iskelet ve animasyon yok), ses ve
-seslendirme, ayarlar menüsü, kaydetme, tuvalet arayışının hikâye akışı.
+Bölüm içinde Tsunagi form geçişi ve geçiş bonusu, kombo ve yetenek satın alma, uçan palyaço düşmanı, Jack'in
+animasyonları (`SM_Char_Jack` iskeletsizdir ve şu an hiçbir sahnede yoktur), ses ve
+seslendirme, ayarlar menüsü, tuvalet arayışının hikâye akışı.
 
 ## Test durumu (v0.1)
 
@@ -294,6 +323,21 @@ Henüz elle oynanarak denenmeyenler: yeni dekorun parkur hissi (kanepe, tezgâh 
 holü ve banyo bölümlerinin akışı, menülerin gerçek klavye, fare ve gamepad ile gezilmesi (menü akışı kod üzerinden
 tetiklenerek denendi), yeni ışıkta dövüşün okunabilirliği (düşmanların ve turtaların hareket halindeyken seçilmesi).
 
+## Test durumu (v0.4)
+
+Play modunda botla (sanal klavye ve fare) doğrulananlar:
+
+- Bölüm 6-10 başlangıçtan hedefe kadar geçilebiliyor: zıplama, kayma, tırmanma, duvar koşusu, baca ve kanca zincirleri.
+  Bu turda düşmanlar kodla düşürüldü, parkur gerçek girdiyle oynandı.
+- Bölüm 6-9'un arenaları (Bölüm 9'daki reyon pususu dahil) ve Bölüm 10'un yıkama odası gerçek vuruşlarla ayrıca oynandı: beş yeni düşman kovalıyor,
+  saldırıyor, hasar veriyor ve ölüyor. Palyaço, ortak `RangedEnemy` koduna taşındıktan sonra Bölüm 5'te de turta atıyor.
+- Boss baştan sona yenildi. Oyuncu ölünce boss yerine dönüyor, canı doluyor, çubuğu gizleniyor. Tuvalet yalnızca boss
+  düşünce görünüyor.
+- Bölüm 5 artık "Sonraki Bölüm" gösteriyor, "Rüya Bitti" Bölüm 10'da. Eski kayıt dosyası bozulmadan Bölüm 6'yı açıyor.
+
+Henüz denenmeyenler: insan eliyle denge ve zorluk (bot canı azalınca iyileşiyordu), yıldız eşikleri, gamepad ve
+derlenmiş sürüm.
+
 ## Oynanış testi kontrol listesi
 
 - [ ] Kanepenin altından kayarak geçilebiliyor.
@@ -312,6 +356,9 @@ tetiklenerek denendi), yeni ışıkta dövüşün okunabilirliği (düşmanları
 - [ ] Sonuç ekranı yıldızları, rekoru ve cüzdana eklenen Aura'yı doğru gösteriyor; Sonraki Bölüm bir sonraki sahneyi açıyor.
 - [ ] Ana menüde bitirilen bölümün yıldızları görünüyor, sonraki bölüm açılıyor.
 - [ ] Mağazada yeterli Aura ile silah alınıyor ve kuşanılıyor; bölümde o silahla dövüşülüyor.
+- [ ] Yetenekler sayfasında Aura ile yetenek alınıyor, kapatılıp açılıyor; bölümde çalışıyor.
 - [ ] Turnike, bariyer ve asansör arena temizlenince açılıyor.
 - [ ] Enerji içeceği canı dolduruyor ve Aura çarpanını gösteriyor.
-- [ ] Bölüm 2-5 baştan sona oynanabiliyor.
+- [ ] Bölüm 2-10 baştan sona oynanabiliyor.
+- [ ] Araba duvara çarptırılabiliyor, süpürgenin çekimi ve köpüğün kayganlığı okunuyor.
+- [ ] Alter ego dövüşünde pike ve "motor tekledi" anı anlaşılıyor, zorluk adil.
