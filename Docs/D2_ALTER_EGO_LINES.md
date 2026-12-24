@@ -24,22 +24,22 @@ Bölüm 1'de oyuncu çoğunlukla sakin tondadır; tedirgin ton bölüm sonuna do
 | `PerfectDodge` | Son an kaçınma | Var | 1.0 | 5 / 2 / 1 |
 | `EnemyKilled` | Düşman ölür | Var | 0.3 | 6 / 2 / 1 |
 | `LevelComplete` | Tuvalete varış | Var | 1.0 | 3 / 1 / 1 |
-| `FirstEnemySeen` | Bölümdeki ilk Piyade görüş alanına girer | **Öneri** | 1.0 | 3 |
-| `FirstShieldSeen` | İlk Kalkanlı | **Öneri** | 1.0 | 3 |
-| `FirstClownSeen` | İlk Palyaço | **Öneri** | 1.0 | 4 |
-| `FirstWallRun` | Oyuncunun ilk duvar koşusu | **Öneri** | 1.0 | 4 |
-| `FirstSlide` | İlk kayma (posta kutularının altı) | **Öneri** | 1.0 | 3 |
-| `ChainSicklePickup` | Zincirli Kama alınır | **Öneri** | 1.0 | 3 |
-| `FirstGrapple` | İlk kanca çekişi | **Öneri** | 1.0 | 3 |
-| `EnergyDrink` | Enerji içeceği alınır | **Öneri** | 0.7 | 4 |
-| `LowHealth` | Can %25'in altına iner | **Öneri** | 0.6 | 3 / 1 / 1 |
-| `Idle` | Oyuncu 20 sn hareket etmez | **Öneri** | 1.0 | 5 |
-| `RepeatedDeath` | Aynı kontrol noktasından 3. kez dönüş | **Öneri** | 1.0 | 5 |
-| `ArenaSkipped` | Oyuncu düşmanları atlayıp arenadan çıkar | **Öneri** | 0.8 | 3 |
-| `SecretFound` | Gizli sabunluk (veya başka gizli köşe) | **Öneri** | 1.0 | 3 |
-| `ShowerShaft` | Duş kabini bacasına giriş | **Öneri** | 1.0 | 2 |
+| `FirstEnemySeen` | Bölümdeki ilk Piyade görüş alanına girer | Var | 1.0 | 3 |
+| `FirstShieldSeen` | İlk Kalkanlı | Var | 1.0 | 3 |
+| `FirstClownSeen` | İlk Palyaço | Var | 1.0 | 4 |
+| `FirstWallRun` | Oyuncunun ilk duvar koşusu | Var | 1.0 | 4 |
+| `FirstSlide` | İlk kayma (posta kutularının altı) | Var | 1.0 | 3 |
+| `ChainSicklePickup` | Zincirli Kama alınır | Var | 1.0 | 3 |
+| `FirstGrapple` | İlk kanca çekişi | Var | 1.0 | 3 |
+| `EnergyDrink` | Enerji içeceği alınır | Var | 0.7 | 4 |
+| `LowHealth` | Can %25'in altına iner | Var | 0.6 | 3 / 1 / 1 |
+| `Idle` | Oyuncu 20 sn hareket etmez | Var | 1.0 | 5 |
+| `RepeatedDeath` | Aynı kontrol noktasından 3. kez dönüş | Var | 1.0 | 5 |
+| `ArenaSkipped` | Oyuncu düşmanları atlayıp arenadan çıkar | Var | 0.8 | 3 |
+| `SecretFound` | Gizli sabunluk (veya başka gizli köşe) | Var (`SB_L01`, `AlterEgoZone_01`) | 1.0 | 3 |
+| `ShowerShaft` | Duş kabini bacasında ilk sıçrayış | Var (`SB_L01`, `AlterEgoZone_02`) | 1.0 | 2 |
 
-"Öneri" olanlar `AlterEgoEvent`'e yeni sayılarla (11, 12, ...) eklenir ve sahnede tetikleyici ister (Y3-3).
+Hepsi kodda. Yere bağlı olanlar (`SecretFound`, `ShowerShaft`) sahnede bir `AlterEgoZone` kutusu ister.
 
 ## Replikler
 
