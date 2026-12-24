@@ -21,4 +21,4 @@ MonoBehaviour:
   accent: {r: 0.55, g: 0.35, b: 1, a: 1}
   preview: {fileID: 0}
   goalMessage: TUVALET BULUNDU!
-  starThresholds: 58020000dc050000f00a0000
+  starThresholds: 20030000d0070000d80e0000

@@ -51,12 +51,12 @@ y(m)
 
 | Arena | Boyut | Düşmanlar | Kurgu |
 | --- | --- | --- | --- |
-| A, mutfak | 24×32 | 3 Piyade | Önde 1 Piyade tek başına, 2'si arkada (tipi tanıtır) |
-| B, salon | 26×40 | 2 Piyade + 1 Kalkanlı | Kalkanlı ilk kez, ortada; üstte kaçış için kanca noktası |
-| C, çatı katı | 26×40 | 2 Piyade + 1 Kalkanlı + 2 Palyaço | Palyaçolar arkadaki çamaşır makinelerinin üstünde; üç tip birlikte |
-| D, kiler | 18×30 | 3 Piyade + 1 Kalkanlı | Dar alan, raf sütunlarının arasında yakın dövüş |
+| A, mutfak | 24×32 | 4 Piyade | Önde 1 Piyade tek başına, 3'ü arkada (tipi tanıtır) |
+| B, salon | 26×40 | 4 Piyade + 2 Kalkanlı | Kalkanlı ilk kez, ortada; üstte kaçış için kanca noktası |
+| C, çatı katı | 26×40 | 4 Piyade + 2 Kalkanlı + 2 Palyaço | Palyaçolar arkadaki çamaşır makinelerinin üstünde; üç tip birlikte |
+| D, kiler | 18×30 | 5 Piyade + 2 Kalkanlı | Dar alan, raf sütunlarının arasında yakın dövüş |
 
-Toplam 15 düşman (önceki sürümde 9). GDD 4.2.2 Bölüm 1'de yalnızca Piyade der; ekibin Bölüm 1'i üç tipi kullandığı
+Toplam 25 düşman (Playtest 1'den sonra 15'ten çıkarıldı, `Docs/D6_BALANCE.md`). GDD 4.2.2 Bölüm 1'de yalnızca Piyade der; ekibin Bölüm 1'i üç tipi kullandığı
 için tipler bölüm içinde sırayla tanıtılır.
 
 ## Eşya ve oynanış nesneleri
@@ -74,5 +74,4 @@ için tipler bölüm içinde sırayla tanıtılır.
 
 - Yeni geçişler (çift duvar koşusu, baca, kanca zinciri, makine duvarı, raf basamakları) ölçülere göre kuruldu ama
   oynanarak denenmedi.
-- Yıldız eşikleri (`SO_Level_01_DreamHome`: 350 / 900 / 1700) düşman sayısı 9'dan 15'e çıktığı için gözden geçirilmeli.
 - Eşyalar şimdilik renkli bloklar (`Prop_`), kitte modeli olmayanlar için yer tutucudur; modelciye liste olarak verilebilir.

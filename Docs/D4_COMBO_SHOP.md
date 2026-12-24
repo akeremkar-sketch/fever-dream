@@ -21,7 +21,7 @@ turunda (D6) ayarlanır.
 | --- | --- |
 | Bölüm 1, sade oynanış (bütün düşmanlar) | ~1650 |
 | Bölüm 1, usta oynanış | ~3300 |
-| Bölüm 1 yıldız eşikleri | 600 / 1500 / 2800 |
+| Bölüm 1 yıldız eşikleri | 800 / 2000 / 3800 (D6) |
 | Silahlar (mevcut mağaza) | Zincirli Kama 1200, Orak 2800, Devasa Kılıç 5000 |
 
 Hedef: oyuncu Bölüm 1'in ilk yarısında ilk diziyi, bölüm sonunda ikinci ya da üçüncüyü alabilsin; dizilerle silahlar

@@ -36,8 +36,8 @@ Can değerleri değişmedi: GDD aralıklarının içindeler.
 
 | GDD değeri | Değer | Not |
 | --- | --- | --- |
-| Enemies per Area | **5** | Arena başına en fazla; denenmiş en kalabalık arena 26×40 m'de 5 düşman. Bölüm 1 arenaları 3-5 |
-| Max Simultaneous Attackers | **2** | `EnemyArena` (sahnede) |
+| Enemies per Area | **8** | Arena başına en fazla (D6). Bölüm 1 arenaları 4-8; ilk arena 4 |
+| Max Simultaneous Attackers | **2-3** | `EnemyArena` (sahnede). Bölüm 1: ilk arena 2, sonrakiler 3 (D6) |
 | Checkpoints per Chapter | **10-15** | Kural: her arenadan önce ve sonra, her zor geçişten sonra. `L_01_DreamHome` 15, `SB_L01_FurnitureIslands` 11 |
 | Max Distance Between Checkpoints | **60 sn** | Bölüm 1'de en uzun aralık ~25 sn (yaklaşık 35 m) |
 | Aura Gate Position | Bölüm 1'de yok | GDD 4.2.3; Bölüm 2-4 için D3 kapsamı dışında |
@@ -49,6 +49,8 @@ Can değerleri değişmedi: GDD aralıklarının içindeler.
 Bölüm 1 artık 15 düşman (10 Piyade, 3 Kalkanlı, 2 Palyaço) taşıyor; eski eşikler 9 düşmana göreydi. Sade oyuncunun
 bütün düşmanları yenmesi ~1650 Aura (2 yıldız), usta oyuncunun ~3300 Aura (3 yıldız) eder; düşmanların üçte birini yenen
 oyuncu 1 yıldız alır. Bölüm 2-5'in eşiklerine dokunulmadı.
+
+D6'da düşman sayısı artınca eşikler **800 / 2000 / 3800** oldu; ayrıntı `Docs/D6_BALANCE.md`.
 
 ## Kapsam dışı
 

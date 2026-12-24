@@ -79,7 +79,7 @@ Rotanın iki yanında, ulaşılamayan yerlerde eğik açılarla süzülen 14 mob
 
 ## Sayılar
 
-14 düşman (9 Piyade, 3 Kalkanlı, 2 Palyaço; tipler sırayla tanıtılır), 11 kontrol noktası, 3 kanca noktası,
+21 düşman (15 Piyade, 4 Kalkanlı, 2 Palyaço; tipler sırayla tanıtılır), 11 kontrol noktası, 3 kanca noktası,
 4 enerji içeceği (biri gizli), 1 Zincirli Kama, 16 ipucu. Rota yaklaşık 420 m, kapladığı alan 103×300 m; en yüksek
 nokta 28.7 m (duş kabininin üstü).
 

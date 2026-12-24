@@ -173,7 +173,7 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
 
 ## İlerleme (v0.3)
 
-- **Yıldızlar:** her bölümün üç Aura eşiği `SO_Level_<NN>_<Ad>` içindedir (bölüm 1: 350 / 900 / 1700, bölüm 5: 750 /
+- **Yıldızlar:** her bölümün üç Aura eşiği `SO_Level_<NN>_<Ad>` içindedir (bölüm 1: 800 / 2000 / 3800, bölüm 5: 750 /
   1800 / 3200; düşman sayısıyla büyür, oynayarak ayarlanacak). HUD'da Aura sayacının altında kazanılan yıldızlar ve bir
   sonrakine kalan çubuk görünür.
 - **Bölüm sonu:** hedefe varınca 2.5 sn sonra sonuç ekranı açılır: Aura sayarak dolar, yıldızlar tek tek yanar, rekor
