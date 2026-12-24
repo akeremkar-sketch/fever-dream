@@ -48,9 +48,9 @@ namespace FeverDream.AlterEgo
 
         private void HandleLine(string line, AuraTier tier)
         {
-            talkUntil = Time.time + commentator.Lines.lineDuration;
+            talkUntil = Time.time + commentator.CurrentLineDuration;
             // Closes its beak a little before the bubble goes.
-            face.Speak(commentator.Lines.lineDuration * 0.8f);
+            face.Speak(commentator.CurrentLineDuration * 0.8f);
         }
 
         /// <summary>After the camera has moved this frame, or the model would tremble against the view.</summary>

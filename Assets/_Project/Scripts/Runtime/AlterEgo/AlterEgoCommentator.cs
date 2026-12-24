@@ -160,7 +160,8 @@ namespace FeverDream.AlterEgo
                 return;
             }
 
-            if (Time.time >= nextLineTime || (set.interrupt && !currentImportant))
+            // The results screen pauses the game soon after the goal, so the last line of a level never waits.
+            if (Time.time >= nextLineTime || (set.interrupt && !currentImportant) || trigger == AlterEgoEvent.LevelComplete)
             {
                 Speak(set);
                 return;
@@ -344,7 +345,8 @@ namespace FeverDream.AlterEgo
             // Whatever was waiting to be said is stale once Jack is down.
             queue.Clear();
             downsSinceCheckpoint++;
-            if (lines != null && downsSinceCheckpoint % lines.repeatedDeathCount == 0)
+            if (lines != null && downsSinceCheckpoint % lines.repeatedDeathCount == 0
+                && lines.Find(AlterEgoEvent.RepeatedDeath) != null)
             {
                 Say(AlterEgoEvent.RepeatedDeath);
                 return;

@@ -55,7 +55,7 @@ namespace FeverDream.AlterEgo
             }
         }
 
-        private void HandleLine(string line, AuraTier tier) => face.Speak(commentator.Lines.lineDuration * 0.8f);
+        private void HandleLine(string line, AuraTier tier) => face.Speak(commentator.CurrentLineDuration * 0.8f);
 
         private void HandleHealthChanged(float current)
         {
