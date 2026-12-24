@@ -49,7 +49,8 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
 | Zincirli Kama kancası | E | LB |
 | Silahı incele (yalnızca gösteriş; basılı tutunca döngü) | Y | D-pad yukarı |
 | Duraklat / menü | Esc | Start |
-| Kontrol listesi (duraklatır) | F1 | Select |
+| Kontrol listesi (duraklatır) | F2 | Select |
+| Playtest kısayolu: cüzdana 1000 Aura (`PlaytestCheats`, yayın sürümünde silinir) | F1 | yok |
 
 ## Sistemler
 
@@ -166,7 +167,7 @@ kavuştu. v0.4'te ikinci sanat kitiyle beş bölüm daha, beş yeni düşman ve 
 - **Duraklatma (`PF_PauseMenu`):** Esc / Start açar. Devam Et, Kontroller, Yeniden Başla, Ana Menü, Çıkış. Açıkken zaman
   durur (`TimeEffects` üzerinden, vuruş duraksamasıyla çakışmaz), imleç serbest kalır ve oyun girdisi yok sayılır. Devam
   ettiren tıklama veya gamepad A, aynı karede saldırı ya da zıplama olarak okunmaz.
-- **Kontroller (`PF_ControlsPanel`):** iki menünün de gösterdiği tek kontrol listesi. Oyunda F1 menüyü doğrudan bu
+- **Kontroller (`PF_ControlsPanel`):** iki menünün de gösterdiği tek kontrol listesi. Oyunda F2 menüyü doğrudan bu
   sayfada açar; oradan Geri, Esc ya da gamepad B oyuna döndürür. Menüden açıldıysa menüye döndürür.
 - **Bölüm sonu:** tuvalete ulaştıktan 4 sn sonra aynı menü "Bölüm tamamlandı" başlığı ve toplam Aura ile, Devam Et
   olmadan açılır. Kendi açıldığı için ilk 0.5 sn girdi almaz: o anda yapılan saldırı tıklaması bir düğmeye basmaz.
@@ -306,7 +307,7 @@ Play modunda doğrulananlar:
 - Yeni düşman modelleri: vuruş parlaması bütün malzeme yuvalarında çalışıp temizleniyor, kalkan kırılınca yana
   açılıyor, palyaçolar çamaşır makinelerinin üstünde kalıp turta atıyor, düşmanlar kovalıyor ve vuruyor.
 - Arayüz gerçek oyun ekranından alınan görüntülerle kontrol edildi: HUD, duraklatma, kontroller, bölüm sonu, ana menü.
-- Menü akışı: Esc açıp kapatıyor; F1 doğrudan kontrol listesini açıyor ve Geri oyuna döndürüyor; menüden açılan kontrol
+- Menü akışı: Esc açıp kapatıyor; F2 doğrudan kontrol listesini açıyor ve Geri oyuna döndürüyor; menüden açılan kontrol
   listesinden Geri/Esc menüye döndürüyor. Esc hem Duraklat hem UI Cancel olarak geldiğinde kare başına bir kez işleniyor.
 - Menü açıldığında duran imleç seçimi değiştirmiyor, fare oynayınca altındaki düğme seçiliyor. Bölüm sonu menüsü kendi
   açıldığında 0.5 sn girdi almıyor.

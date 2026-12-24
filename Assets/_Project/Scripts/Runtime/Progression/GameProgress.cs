@@ -66,6 +66,13 @@ namespace FeverDream.Progression
                 bestCombo, downs);
         }
 
+        /// <summary>Puts Aura straight into the bank, outside a level (playtest shortcut). Records and stars do not change.</summary>
+        public static void AddAura(int amount)
+        {
+            Data.auraBank += Mathf.Max(0, amount);
+            Save();
+        }
+
         public static bool CanBuy(WeaponDefinition weapon) => !OwnsWeapon(weapon.id) && Data.auraBank >= weapon.price;
 
         public static bool Buy(WeaponDefinition weapon)

@@ -14,6 +14,10 @@ namespace FeverDream.UI
         [SerializeField] private LevelCard[] cards = new LevelCard[0];
         [SerializeField] private Text totalStarsText;
         [SerializeField] private Button backButton;
+        [Header("Enemy test arena")]
+        [Tooltip("Always open and outside the chapter order: it has no goal, stars or record.")]
+        [SerializeField] private Button testArenaButton;
+        [SerializeField] private string testArenaScene = "L_TestArena";
         [Tooltip("{0} stars earned, {1} stars possible.")]
         [SerializeField] private string totalStarsFormat = "★ {0} / {1}";
 
@@ -26,6 +30,10 @@ namespace FeverDream.UI
             {
                 var bound = card;
                 card.Button.onClick.AddListener(() => SceneFlow.Load(bound.Level.sceneName));
+            }
+            if (testArenaButton != null)
+            {
+                testArenaButton.onClick.AddListener(() => SceneFlow.Load(testArenaScene));
             }
         }
 

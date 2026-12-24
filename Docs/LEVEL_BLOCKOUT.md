@@ -259,7 +259,7 @@ arenanın ortasından alır.
 
 ## Deneme ve teslim
 
-- Play'e bas ve bölümü baştan sona oyna. Kontrol listesini F1 (gamepad: Select) açar; Esc duraklatma menüsüdür.
+- Play'e bas ve bölümü baştan sona oyna. Kontrol listesini F2 (gamepad: Select) açar; Esc duraklatma menüsüdür.
   Konsolda hata olmamalı.
 - Sahneyi ve `.meta` dosyasını birlikte commit et; Bake Sky Reflection çalıştırdıysan `Art/Textures/T_Env_<Sahne>.exr`
   ve `.meta` dosyasını da ekle. Dalını push edip `main`'e PR aç.

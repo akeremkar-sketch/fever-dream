@@ -60,7 +60,8 @@ Docs/                       GDD, yapı, plan ve blockout belgeleri (Assets dış
 `Önek_Alan_Ad_Varyant`, PascalCase, boşluksuz, Türkçe karaktersiz. Örnek: `PF_Enemy_ToiletLidShield`,
 `M_Proto_WallRun`, `SO_Enemy_ClownThrower`, `L_01_DreamHome`.
 
-Bölüm sahneleri oynanış sırasıyla numaralanır: `L_<NN>_<Ad>` (`L_01_DreamHome` … `L_10_LastToilet`). Menüler
+Bölüm sahneleri oynanış sırasıyla numaralanır: `L_<NN>_<Ad>` (`L_01_DreamHome` … `L_10_LastToilet`). `L_TestArena` numarasızdır: bölüm
+sırasının dışındaki düşman deneme arenası, bölüm listesinin altındaki düğmeden açılır. Menüler
 sahneyi `SO_Level_<NN>_<Ad>` içindeki adla yükler; sahne yeniden adlandırılırsa o alan da güncellenir.
 
 | Tür | Önek | Tür | Önek |
@@ -364,6 +365,9 @@ kombo için patlama, alter ego için konuşma balonu. Yeni bir ekran eklerken ay
 
 ## Editör araçları
 
+- **Fever Dream > Build > Windows Playtest** (`Scripts/Editor/Build/PlaytestBuild.cs`): build listesindeki sahneleri
+  `Builds/FeverDream_Playtest/` altına derler (git'e girmez).
+- `Scripts/Runtime/Playtest/`: yalnızca test için olanlar. `PlaytestCheats` (F1, 1000 Aura) ve `EnemyTestArena`.
 - **Fever Dream > Setup > Create Missing Data** (`Scripts/Editor/Setup/ProjectDataSetup.cs`): katman adlarını ve çarpışma
   kurallarını, eksik `SO_` veri dosyalarını ilk değerleriyle ve `VP_Dream` volume profile'ını oluşturur. Var olan hiçbir
   asset'e, prefab'a veya sahneye dokunmaz. Katman adları yalnızca boşsa yazılır; başka bir ad kullanılıyorsa uyarır.

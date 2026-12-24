@@ -38,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/L_10_LastToilet.unity
     guid: 84e741366e5237a40ae2e4d42020526f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/L_TestArena.unity
+    guid: f5ff14be4b7592c448f46e2843455f38
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4e87b44814bb03942822ce884ef8627a, type: 3}
   m_UseUCBPForAssetBundles: 0

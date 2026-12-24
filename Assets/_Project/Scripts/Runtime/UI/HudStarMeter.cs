@@ -28,7 +28,7 @@ namespace FeverDream.UI
         private void Start()
         {
             level = LevelSession.Current != null ? LevelSession.Current.Level : null;
-            gameObject.SetActive(level != null);
+            gameObject.SetActive(level != null && level.MaxStars > 0);
         }
 
         private void Update()
